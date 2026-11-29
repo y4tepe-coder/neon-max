@@ -24,7 +24,7 @@ export const sections: Section[] = [
       { key: 'address', label: 'Geschäftsanschrift', hint: 'Straße, Hausnummer, Postleitzahl und Ort für Ihr Impressum.', required: true },
       { key: 'publicEmail', label: 'Öffentliche E-Mail-Adresse', type: 'email', hint: 'Welche Adresse soll im Impressum stehen? Eine Wunschadresse können Sie bereits angeben.' },
       { key: 'contact', label: 'Öffentliche Telefonnummer', type: 'text', hint: 'Freiwillig, wenn Sie telefonisch erreichbar sein möchten.' },
-      { key: 'company', label: 'Angaben zum Unternehmen', hint: 'Bei einer Gesellschaft bitte Firmennamen, Rechtsform und Vertretung nennen. Register, Registergericht, Registernummer, USt-IdNr. oder W-IdNr. nur ergänzen, soweit vorhanden. Bitte keine persönliche Steuer-ID oder Steuernummer eintragen.', wide: true, folded: true },
+      { key: 'company', label: 'Angaben zum Unternehmen', hint: 'Bei einer Gesellschaft bitte Firmennamen, Rechtsform und Vertretung nennen. Register, Registergericht, Registernummer, Umsatzsteuer-Identifikationsnummer (USt-IdNr.) und Wirtschafts-Identifikationsnummer (W-IdNr.) bitte ergänzen, soweit vorhanden. Bitte keine persönliche Steuer-ID oder Steuernummer eintragen.', wide: true, folded: true },
     ],
   },
   {
@@ -32,6 +32,7 @@ export const sections: Section[] = [
     fields: [
       { key: 'email', label: 'E-Mail-Adresse für Rückfragen', type: 'email', required: true, wide: true, hint: 'Über diese Adresse erreicht NEON BW Sie während des Projekts.' },
       { key: 'recipient', label: 'Wer bearbeitet Ihre Website-Anfragen?', hint: '„Nur ich“ genügt. Falls Sie Anfragen weiterleiten, geben Sie bitte an, wer sie erhält.' },
+      { key: 'privacyServices', label: 'Welche Dienste nutzen Sie für Website-Anfragen?', hint: 'Zum Beispiel Ihr E-Mail-Anbieter, ein Buchungskalender oder ein Dienst, an den Sie Anfragen weiterleiten. Falls Sie eine eigene Datenschutzerklärung verwenden möchten, können Sie diese unter „Weitere Dokumente“ hochladen.', wide: true },
       { key: 'retention', label: 'Wann löschen Sie Anfragen ohne Auftrag?', hint: 'Eine ungefähre Frist oder Ihr übliches Vorgehen genügt. Offene Fragen klären wir gemeinsam.' },
     ],
   },
@@ -250,7 +251,7 @@ export function render(values: Values = {}, errors: Values = {}, notice = '', se
     <div class="trap" aria-hidden="true"><label>Bitte frei lassen<input name="address2" tabindex="-1" autocomplete="off"></label></div>
     ${notice ? `<div role="alert" class="notice">${escapeHtml(notice)}</div>` : ''}
     ${panels}
-    <p class="privacy">NEON BW speichert Ihre Angaben und Dateien für die Bearbeitung Ihres Projekts in einem privaten Ordner bei Hostinger. Eine kurze Nachricht an unser Projektpostfach bei Gmail ordnet den Eingang über Ihre Kontakt- und Projektangaben zu. Ihre hochgeladenen Dateien bleiben im Projektordner. Auf Ihrer Website veröffentlichen wir nur freigegebene Inhalte. <a href="/datenschutz">Datenschutzhinweise</a></p>
+    <p class="privacy">Die mit * gekennzeichneten Angaben werden benötigt, um die Abgabe Ihrem Projekt zuzuordnen. Ohne sie kann das Formular nicht übermittelt werden. NEON BW speichert Ihre Angaben und Dateien zur Vorbereitung oder Durchführung Ihres Auftrags (Art. 6 Abs. 1 Buchst. b DSGVO) in einem privaten Ordner bei Hostinger. Eine kurze Nachricht an unser Projektpostfach bei Gmail ordnet den Eingang über Ihre Kontakt- und Projektangaben zu. Ihre hochgeladenen Dateien bleiben im Projektordner. Auf Ihrer Website veröffentlichen wir nur freigegebene Inhalte. <a href="/datenschutz">Datenschutzhinweise</a></p>
     <button class="submit" type="submit">${filesOnly ? 'An NEON BW übermitteln' : 'Angaben an NEON BW übermitteln'}</button>
   </form></main>`
   const thanks = `<main class="thanks"><h1>Vielen Dank!</h1><p>Ihre Angaben sind bei NEON BW eingegangen. Bei Rückfragen erreichen wir Sie unter der angegebenen E-Mail-Adresse.</p><a href="${filesPath}">Weitere Unterlagen oder eine Nachricht nachreichen</a></main>`
