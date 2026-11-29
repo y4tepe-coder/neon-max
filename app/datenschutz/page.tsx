@@ -11,7 +11,7 @@ export default function DatenschutzPage() {
       <section className="py-24 md:py-32 bg-off-white">
         <div className="max-w-3xl mx-auto px-6 lg:px-8">
           <h1 className="text-4xl font-bold text-text-dark mb-2">Datenschutzerklärung</h1>
-          <p className="text-text-muted text-sm mb-10">Stand: Juli 2026</p>
+          <p className="text-text-muted text-sm mb-10">Stand: November 2026</p>
 
           <div className="space-y-8 text-text-muted">
 
@@ -147,6 +147,25 @@ export default function DatenschutzPage() {
                 ausschließlich technisch notwendige Cookies eingesetzt, die für den Betrieb
                 der Website erforderlich sind und keine personenbezogenen Daten an Dritte
                 übermitteln.
+              </p>
+            </div>
+
+            <div id="kundenportal">
+              <h2 className="text-lg font-semibold text-text-dark mb-2">Kundenportal und Projektunterlagen</h2>
+              <p className="leading-relaxed mb-3">
+                Wenn Sie uns Unterlagen über das Kundenportal übermitteln, verarbeiten wir Ihre
+                Kontaktangaben, Antworten und ausgewählten Dateien zur Vorbereitung oder Durchführung
+                Ihres Websiteauftrags (Art. 6 Abs. 1 Buchst. b DSGVO). Die im jeweiligen Formular
+                gekennzeichneten Pflichtangaben werden für die Zuordnung der Abgabe benötigt.
+                Sie können uns Unterlagen auch direkt per E-Mail übermitteln.
+              </p>
+              <p className="leading-relaxed">
+                Hostinger speichert die Abgabe in einem privaten Projektordner. An unser Projektpostfach
+                bei Gmail (Google) geht eine Eingangsmitteilung mit Rückfrageadresse, gegebenenfalls
+                Projektname, Zeitpunkt, Dateianzahl und Ordnerverweis. Die hochgeladenen Dateien
+                werden dieser Mitteilung nicht angehängt. Für die Aufbewahrung sind die Dauer
+                der Projektbearbeitung, vereinbarte Folgeleistungen und gegebenenfalls gesetzliche
+                Aufbewahrungspflichten für einzelne Geschäftsunterlagen maßgeblich.
               </p>
             </div>
 
