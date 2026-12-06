@@ -11,5 +11,9 @@ export const metadata: Metadata = {
 }
 
 export default function KontaktPage() {
-  return <div className="pt-16"><h1 className="sr-only">Kontakt zu NEON BW</h1><ClosingCTA /></div>
+  return (
+    <div className="bg-[#0A0A0A] pt-16 md:pt-20" data-nav-theme="dark">
+      <ClosingCTA headingLevel={1} />
+    </div>
+  )
 }
