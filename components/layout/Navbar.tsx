@@ -77,7 +77,7 @@ export default function Navbar() {
             <Link
               href="/"
               className="group flex items-center gap-1"
-              aria-label="NEON BW Webdesign – Startseite"
+              aria-label="NEON BW – Webdesign & Automation – Startseite"
             >
               <span
                 className={`text-[26px] font-black tracking-tight leading-none transition-colors duration-300 ease-out ${
@@ -93,7 +93,7 @@ export default function Navbar() {
                   showDark ? 'group-hover:text-off-white' : 'group-hover:text-text-dark'
                 }`}
               >
-                .
+                .BW
               </span>
               <div className="flex flex-col ml-1.5">
                 <span
@@ -101,14 +101,7 @@ export default function Navbar() {
                     showDark ? 'text-neon/70 group-hover:text-off-white' : 'text-neon-dim group-hover:text-text-dark'
                   }`}
                 >
-                  Webdesign
-                </span>
-                <span
-                  className={`text-[10px] font-semibold uppercase tracking-[0.12em] leading-none mt-0.5 transition-colors duration-300 ease-out ${
-                    showDark ? 'text-white/35 group-hover:text-neon/80' : 'text-text-muted/50 group-hover:text-neon-dim'
-                  }`}
-                >
-                  BW
+                  Webdesign &amp; Automation
                 </span>
               </div>
             </Link>

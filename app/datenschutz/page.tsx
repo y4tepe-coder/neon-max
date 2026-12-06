@@ -90,9 +90,9 @@ export default function DatenschutzPage() {
             <div>
               <h2 className="text-lg font-semibold text-text-dark mb-2">6. Calendly (Terminbuchung)</h2>
               <p className="leading-relaxed">
-                Für die Buchung von Terminen nutzen wir Calendly (Calendly LLC, 271 17th St NW,
-                Atlanta, GA 30363, USA). Wenn Sie einen Termin über Calendly buchen, werden Ihre
-                Daten an Calendly übertragen und dort verarbeitet. Weitere Informationen finden
+                Für frühere Terminbuchungen haben wir Calendly genutzt (Calendly LLC, 271 17th St NW,
+                Atlanta, GA 30363, USA). Bei diesen Buchungen wurden die Angaben an
+                Calendly übertragen und dort verarbeitet. Weitere Informationen finden
                 Sie in der Datenschutzerklärung von Calendly:{' '}
                 <a
                   href="https://calendly.com/privacy"
@@ -102,8 +102,7 @@ export default function DatenschutzPage() {
                 >
                   calendly.com/privacy
                 </a>
-                . Beim Aufruf der Terminseite wird das Calendly-Widget geladen. Dabei kann
-                Calendly bereits technische Verbindungsdaten wie Ihre IP-Adresse erhalten.
+                . Über diese Website werden derzeit keine Termine über Calendly gebucht.
               </p>
             </div>
 

@@ -3,11 +3,9 @@
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import Link from 'next/link'
-import { Phone, Mail } from 'lucide-react'
+import { Phone } from 'lucide-react'
 import { HandWrittenTitle } from '@/components/ui/hand-writing-text'
 import ContactMessageForm from './ContactMessageForm'
-
-const address = 'mailto:y4tepe@gmail.com'
 
 export default function ClosingCTA({ automation = false }: { automation?: boolean }) {
   const ref = useRef(null)
@@ -48,39 +46,17 @@ export default function ClosingCTA({ automation = false }: { automation?: boolea
             title={automation ? 'Was möchten Sie automatisieren?' : 'Fragen zu Ihrer Website?'}
             subtitle={automation
               ? 'Wir schauen gemeinsam, welche Routine Ihr Team abgeben kann.'
-              : undefined}
+              : 'Schreiben Sie mir kurz, worum es geht.'}
           />
 
-          <div className="mx-auto mt-4 grid max-w-xl grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
-            <Link
-              href={`${address}?subject=${automation ? 'Anfrage%20zu%20Automationen' : 'Anfrage%20f%C3%BCr%20eine%20Website'}`}
-              className="flex min-h-[72px] items-center gap-3 rounded-2xl bg-neon px-4 py-3 text-left text-text-dark hover:bg-neon-dim
-                         transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon"
-            >
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-black/10">
-                <Mail size={20} aria-hidden="true" />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-base font-bold">{automation ? 'Automation anfragen' : 'E-Mail schreiben'}</span>
-                <span className="block break-words text-sm text-text-dark/80">y4tepe@gmail.com</span>
-              </span>
-            </Link>
-            <Link
-              href="tel:+4917620170133"
-              className="flex min-h-[72px] items-center gap-3 rounded-2xl border border-white/20 bg-dark-card px-4 py-3 text-left text-off-white
-                         hover:border-neon transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon"
-            >
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-neon/10 text-neon">
-                <Phone size={20} aria-hidden="true" />
-              </span>
-              <span>
-                <span className="block text-base font-bold">Anrufen</span>
-                <span className="block text-sm text-white/75">+49 176 20170133</span>
-              </span>
-            </Link>
-          </div>
-
           <ContactMessageForm topic={automation ? 'automationen' : 'webdesign'} />
+          <p className="mt-5 flex flex-wrap items-center justify-center gap-2 text-sm text-white/75">
+            <Phone size={15} aria-hidden="true" />
+            Lieber direkt sprechen?
+            <Link href="tel:+4917620170133" className="font-semibold text-off-white underline underline-offset-4 hover:text-neon">
+              +49 176 20 17 01 33
+            </Link>
+          </p>
         </motion.div>
       </div>
     </section>

@@ -4,7 +4,6 @@ import { usePathname } from 'next/navigation'
 import type { ReactNode } from 'react'
 import Footer from '@/components/layout/Footer'
 import Navbar from '@/components/layout/Navbar'
-import { CalendlyBadge as LegacyCalendlyBadge } from '@/components/ui/calendly-badge'
 import { PreviewContactBadge } from '@/components/ui/contact-badge'
 import { ScrollProgress } from '@/components/ui/scroll-progress'
 
@@ -12,7 +11,6 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname()
   const isDigitalProfile = pathname.startsWith('/v/')
   const cleanPath = pathname.replace(/\/$/, '') || '/'
-  const isNfcProduct = cleanPath === '/nfc-visitenkarte'
   const isAutomation = cleanPath === '/automationen'
   const isMarketing = cleanPath === '/' || isAutomation
 
@@ -37,7 +35,7 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
       <Footer />
       {isMarketing
         ? <PreviewContactBadge label={isAutomation ? 'Automation anfragen' : 'Website anfragen'} />
-        : !isNfcProduct && <LegacyCalendlyBadge />}
+        : null}
     </>
   )
 }

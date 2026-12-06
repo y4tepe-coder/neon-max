@@ -46,10 +46,6 @@ export default function RootLayout({
       <head>
         <link rel="preload" href="/fonts/13971731025ec697-s.p.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/46bdd75a3ff56824-s.p.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://assets.calendly.com/assets/external/widget.css"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

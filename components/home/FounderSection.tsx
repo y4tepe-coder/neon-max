@@ -40,7 +40,7 @@ export default function FounderSection() {
 
           <div className="space-y-4 text-text-muted text-base leading-relaxed mb-6">
             <p>
-              Ich gestalte Ihre Website und bin persönlich für Sie erreichbar.
+              Bei NEON BW sprechen Sie direkt mit mir. Ich gestalte Websites für Selbstständige und kleine Unternehmen. Gemeinsam schauen wir, was Ihre Kundinnen und Kunden auf Ihrer Website finden sollen. Sie sehen den Entwurf, bevor etwas online geht.
             </p>
           </div>
 
@@ -50,7 +50,7 @@ export default function FounderSection() {
               className="inline-flex items-center gap-2 bg-neon text-text-dark font-semibold px-6 py-3 rounded-full
                          hover:bg-neon-dim transition-all duration-200 cursor-pointer text-sm"
             >
-              Kontakt aufnehmen
+              Mit mir Kontakt aufnehmen
               <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </div>
