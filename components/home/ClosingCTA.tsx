@@ -3,15 +3,17 @@
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import Link from 'next/link'
-import { Calendar, Mail } from 'lucide-react'
+import { Phone, Mail } from 'lucide-react'
 import { HandWrittenTitle } from '@/components/ui/hand-writing-text'
 
-export default function ClosingCTA() {
+const address = 'mailto:y4tepe@gmail.com'
+
+export default function ClosingCTA({ automation = false }: { automation?: boolean }) {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-80px' })
 
   return (
-    <section className="section-pad bg-dark-bg overflow-hidden relative" aria-label="Abschluss – Jetzt starten">
+    <section id="kontakt" className="neon-home-contact py-16 md:py-24 bg-dark-bg overflow-hidden relative" aria-label={automation ? 'Kontakt für Automationen' : 'Kontakt zu NEON BW'}>
       {/* Background accent */}
       <div
         className="absolute inset-0 opacity-5"
@@ -37,50 +39,46 @@ export default function ClosingCTA() {
           transition={{ duration: 0.7 }}
           className="text-center max-w-3xl mx-auto"
         >
-          <span className="inline-flex items-center gap-2 bg-neon/10 border border-neon/20 rounded-full px-4 py-2 mb-8">
-            <span className="w-1.5 h-1.5 rounded-full bg-neon" aria-hidden="true" />
-            <span className="text-neon/80 text-sm font-medium">
-              Kostenlose Website- & Ablauf-Analyse
-            </span>
-          </span>
+          <p className="text-neon text-sm font-semibold uppercase tracking-widest">
+            {automation ? 'Kontakt für Automationen' : 'Kontakt zu NEON BW'}
+          </p>
 
           <HandWrittenTitle
-            title="Bereit, Routine abzugeben?"
-            subtitle="In der kostenlosen Analyse klären wir, welche 2-3 Hebel Ihrem Betrieb am schnellsten Zeit zurückgeben."
+            title={automation ? 'Was möchten Sie automatisieren?' : 'Fragen zu Ihrer Website?'}
+            subtitle={automation
+              ? 'Wir schauen gemeinsam, welche Routine Ihr Team abgeben kann.'
+              : undefined}
           />
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12 -mt-4">
+          <div className="mx-auto mt-4 grid max-w-xl grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
             <Link
-              href="/termin"
-              className="inline-flex items-center justify-center gap-2 bg-neon text-text-dark font-semibold px-7 py-4 rounded-full
-                         hover:bg-neon-dim transition-all duration-200 cursor-pointer text-base"
+              href={`${address}?subject=${automation ? 'Anfrage%20zu%20Automationen' : 'Anfrage%20f%C3%BCr%20eine%20Website'}`}
+              className="flex min-h-[72px] items-center gap-3 rounded-2xl bg-neon px-4 py-3 text-left text-text-dark hover:bg-neon-dim
+                         transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon"
             >
-              <Calendar size={18} aria-hidden="true" />
-              Website kostenlos prüfen lassen
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-black/10">
+                <Mail size={20} aria-hidden="true" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-base font-bold">{automation ? 'Automation anfragen' : 'E-Mail schreiben'}</span>
+                <span className="block break-words text-sm text-text-dark/80">y4tepe@gmail.com</span>
+              </span>
             </Link>
             <Link
-              href="mailto:y4tepe@gmail.com"
-              className="inline-flex items-center justify-center gap-2 border border-white/20 text-white font-semibold px-7 py-4 rounded-full
-                         hover:border-neon hover:text-neon transition-all duration-200 cursor-pointer text-base"
+              href="tel:+4917620170133"
+              className="flex min-h-[72px] items-center gap-3 rounded-2xl border border-white/20 bg-dark-card px-4 py-3 text-left text-off-white
+                         hover:border-neon transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon"
             >
-              <Mail size={18} aria-hidden="true" />
-              y4tepe@gmail.com
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-neon/10 text-neon">
+                <Phone size={20} aria-hidden="true" />
+              </span>
+              <span>
+                <span className="block text-base font-bold">Anrufen</span>
+                <span className="block text-sm text-white/75">+49 176 20170133</span>
+              </span>
             </Link>
           </div>
 
-          {/* Trust strip */}
-          <div className="flex flex-wrap justify-center gap-x-8 gap-y-3">
-            {[
-              'Kostenlos & unverbindlich',
-              'Antwort innerhalb 24h',
-              'Kein Verkaufsdruck',
-            ].map((item) => (
-              <span key={item} className="text-white/30 text-sm flex items-center gap-2">
-                <span className="w-1 h-1 rounded-full bg-neon/40" aria-hidden="true" />
-                {item}
-              </span>
-            ))}
-          </div>
         </motion.div>
       </div>
     </section>

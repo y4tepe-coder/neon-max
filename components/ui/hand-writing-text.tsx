@@ -9,7 +9,7 @@ interface HandWrittenTitleProps {
 
 function HandWrittenTitle({
   title = 'Hand Written',
-  subtitle = 'Optional subtitle',
+  subtitle,
 }: HandWrittenTitleProps) {
   const draw = {
     hidden: { pathLength: 0, opacity: 0 },
@@ -51,7 +51,7 @@ function HandWrittenTitle({
           />
         </motion.svg>
       </div>
-      <div className="relative z-10 flex flex-col items-center justify-center py-16 text-center">
+      <div className="relative z-10 flex flex-col items-center justify-center px-1 py-8 md:py-11 text-center">
         <motion.h2
           className="text-4xl md:text-5xl lg:text-6xl text-off-white font-bold tracking-tight leading-tight"
           initial={{ opacity: 0, y: 20 }}

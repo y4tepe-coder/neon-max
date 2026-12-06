@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import Link from 'next/link'
-import { ArrowRight, CheckCircle2 } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
 const fadeUp = (delay = 0) => ({
   initial:    { opacity: 0, y: 28 },
@@ -10,19 +10,13 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.65, delay, ease: [0.16, 1, 0.3, 1] as const },
 })
 
-const badges = [
-  'Region Stuttgart / BW',
-  'DSGVO & self-hosted',
-  'Festpreis vor Start',
-  '2-3 konkrete Hebel',
-] as const
-
-export default function Hero() {
+export default function Hero({ automation = false }: { automation?: boolean }) {
   return (
     <section
-      className="relative min-h-screen flex items-center overflow-hidden"
+      className="neon-home-hero relative min-h-screen flex items-center overflow-hidden"
+      id="start"
       style={{ background: '#0A1400' }}
-      aria-label="Hero Bereich"
+      aria-label="Einstieg"
     >
       {/* Neon radial glow – right side */}
       <div
@@ -42,12 +36,12 @@ export default function Hero() {
       />
 
       {/* Content */}
-      <div className="relative z-10 w-full max-w-5xl mx-auto px-6 sm:px-10 lg:px-16 pt-36 pb-24">
+      <div className="neon-home-hero-content relative z-10 w-full max-w-5xl mx-auto px-6 sm:px-10 lg:px-16 pt-36 pb-24">
 
-        {/* Badge */}
-        <motion.div {...fadeUp(0)}>
+        {/* Badge is reserved for the separate automation page. */}
+        {automation && <motion.div {...fadeUp(0)}>
           <span
-            className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-widest border mb-10"
+            className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-widest border mb-10 neon-home-hero-badge"
             style={{
               background:  'rgba(197,247,79,0.08)',
               borderColor: 'rgba(197,247,79,0.25)',
@@ -59,40 +53,39 @@ export default function Hero() {
               style={{ background: '#C5F74F' }}
               aria-hidden="true"
             />
-            WENIGER HANDARBEIT — KLARERE ANFRAGEN
+            FÜR KLEINE BETRIEBE
           </span>
-        </motion.div>
+        </motion.div>}
 
         {/* Headline */}
         <motion.h1
           {...fadeUp(0.1)}
-          className="font-bold leading-[1.08] tracking-tight"
+          className="neon-home-hero-title font-bold leading-[1.08] tracking-tight"
           style={{ fontSize: 'clamp(2.25rem, 7vw, 5.5rem)', color: '#F8FAFC' }}
         >
-          Ihr unfairer
+          {automation ? 'Abläufe' : 'Webdesign für'}
           <br />
-          <span style={{ color: '#C5F74F' }}>Wettbewerbsvorteil.</span>
+          <span style={{ color: '#C5F74F' }}>{automation ? 'automatisieren.' : 'Selbstständige.'}</span>
         </motion.h1>
 
         {/* Subtext */}
         <motion.p
           {...fadeUp(0.2)}
-          className="mt-6 md:mt-7 text-base md:text-xl leading-relaxed max-w-2xl"
-          style={{ color: 'rgba(248,250,252,0.55)' }}
+          className="neon-home-hero-subtitle mt-6 md:mt-7 text-base md:text-xl leading-relaxed max-w-2xl"
+          style={{ color: 'rgba(248,250,252,0.79)' }}
         >
-          NEON baut für lokale Betriebe den digitalen Erstkontakt: eine klare
-          Website, strukturierte Anfragen, vorbereitete Rückfragen und Termine,
-          die ohne Hin und Her funktionieren. KI läuft nur dort mit, wo sie
-          messbar Zeit spart.
+          {automation
+            ? 'Weniger Routine bei Anfragen, Terminen und Rückrufen.'
+            : 'Aus Leinfelden-Echterdingen, in der Region Stuttgart.'}
         </motion.p>
 
         {/* CTAs */}
         <motion.div
           {...fadeUp(0.3)}
-          className="mt-10 flex flex-col sm:flex-row gap-4"
+          className="neon-home-hero-actions mt-10 flex flex-col sm:flex-row gap-4"
         >
           <Link
-            href="/termin"
+            href="#kontakt"
             className="group inline-flex items-center justify-center gap-2.5 rounded-full px-8 py-4 text-base font-bold transition-all duration-200 hover:opacity-90 hover:-translate-y-0.5 active:scale-95"
             style={{
               background: '#C5F74F',
@@ -100,12 +93,12 @@ export default function Hero() {
               boxShadow:  '0 4px 28px rgba(197,247,79,0.3)',
             }}
           >
-            Website kostenlos prüfen lassen
+            {automation ? 'Automation besprechen' : 'Website anfragen'}
             <ArrowRight size={17} className="transition-transform duration-200 group-hover:translate-x-0.5" />
           </Link>
 
           <Link
-            href="/#zeit-sparen"
+            href={automation ? '#telefonbeispiel' : '#projekte'}
             className="inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-base font-semibold border transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
             style={{
               borderColor: 'rgba(248,250,252,0.2)',
@@ -120,29 +113,10 @@ export default function Hero() {
               e.currentTarget.style.color = 'rgba(248,250,252,0.75)'
             }}
           >
-            Zeitfresser finden
+            {automation ? 'Telefonbeispiel ansehen' : 'Projekt ansehen'}
           </Link>
         </motion.div>
 
-        {/* Trust badges */}
-        <motion.div
-          {...fadeUp(0.4)}
-          className="mt-12 flex flex-wrap gap-x-8 gap-y-3"
-          role="list"
-          aria-label="Leistungsmerkmale"
-        >
-          {badges.map((label) => (
-            <div
-              key={label}
-              role="listitem"
-              className="flex items-center gap-2 text-sm font-medium"
-              style={{ color: 'rgba(248,250,252,0.45)' }}
-            >
-              <CheckCircle2 size={14} style={{ color: '#C5F74F' }} aria-hidden="true" />
-              {label}
-            </div>
-          ))}
-        </motion.div>
       </div>
 
       {/* Scroll indicator */}
@@ -150,7 +124,7 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 1.2 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+        className="neon-home-scroll-indicator absolute bottom-8 left-1/2 -translate-x-1/2"
         aria-hidden="true"
       >
         <motion.div

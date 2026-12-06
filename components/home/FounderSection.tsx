@@ -10,7 +10,7 @@ export default function FounderSection() {
   const isInView = useInView(ref, { once: true, margin: '-80px' })
 
   return (
-    <section className="section-pad bg-warm-gray" aria-labelledby="founder-heading">
+    <section id="ueber-neon" className="section-pad bg-warm-gray" aria-labelledby="founder-heading">
       <div className="container-xl">
         <motion.div
           ref={ref}
@@ -20,7 +20,7 @@ export default function FounderSection() {
           className="max-w-2xl"
         >
           <p className="text-neon-dim text-sm font-semibold uppercase tracking-widest mb-3">
-            Wer steckt dahinter
+            Ihr Ansprechpartner
           </p>
 
           <div className="flex flex-wrap items-center gap-3 mb-2">
@@ -32,50 +32,26 @@ export default function FounderSection() {
             </h2>
             <div className="inline-flex items-center gap-1.5 bg-white border border-border-light rounded-xl px-3 py-1.5 shadow-sm">
               <MapPin size={12} className="text-neon-dim" aria-hidden="true" />
-              <span className="text-text-dark font-semibold text-xs">Region Stuttgart / LE</span>
+              <span className="text-text-dark font-semibold text-xs">Leinfelden-Echterdingen</span>
             </div>
           </div>
 
-          <p className="text-neon-dim font-semibold text-base mb-5">NEON Webdesign & KI</p>
+          <p className="text-neon-dim font-semibold text-base mb-5">NEON BW Webdesign</p>
 
           <div className="space-y-4 text-text-muted text-base leading-relaxed mb-6">
             <p>
-              Ich baue Websites und digitale Anfragewege für Inhaberinnen und
-              Inhaber aus Leinfelden-Echterdingen, Filderstadt, Stuttgart und Umgebung.
-            </p>
-            <p>
-              Wenig Bling, viel Ruhe im Postfach. Ich erkläre offen, was Sinn ergibt
-              und was nicht. Technik ist nur dann gut, wenn sie Ihnen im Alltag
-              Zeit zurückgibt.
+              Ich gestalte Ihre Website und bin persönlich für Sie erreichbar.
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2 mb-7">
-            {['Lokal in BW', 'Persönlich erreichbar', 'Festpreis vor Start', 'DSGVO & self-hosted'].map((val) => (
-              <span
-                key={val}
-                className="bg-white border border-border-light text-text-dark text-xs font-medium px-3 py-1.5 rounded-full"
-              >
-                {val}
-              </span>
-            ))}
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-start gap-3">
+          <div>
             <Link
-              href="/termin"
+              href="#kontakt"
               className="inline-flex items-center gap-2 bg-neon text-text-dark font-semibold px-6 py-3 rounded-full
                          hover:bg-neon-dim transition-all duration-200 cursor-pointer text-sm"
             >
-              Website kostenlos prüfen lassen
+              Kontakt aufnehmen
               <ArrowRight size={15} aria-hidden="true" />
-            </Link>
-            <Link
-              href="/ueber-uns"
-              className="inline-flex items-center gap-2 text-text-muted font-medium hover:text-text-dark transition-colors duration-200 cursor-pointer group text-sm py-3"
-            >
-              Mehr über NEON
-              <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true" />
             </Link>
           </div>
         </motion.div>

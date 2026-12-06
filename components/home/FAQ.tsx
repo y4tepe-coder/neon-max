@@ -6,29 +6,29 @@ import { Plus, Minus } from 'lucide-react'
 
 const faqs = [
   {
-    question: 'Was bringt mir das konkret im Alltag?',
+    question: 'Bauen Sie auch kleine Websites?',
     answer:
-      'Weniger Nachfassen, weniger Sucherei, weniger Hin und Her. Anfragen werden sauber aufgenommen, wichtige Punkte sortiert, Standardrückfragen vorbereitet und Termine bestätigt. Sie entscheiden am Ende nur noch das, was wirklich Ihre Entscheidung braucht.',
+      'Ja. Wir richten den Umfang danach aus, was Sie zeigen möchten und was Ihre Kunden wissen müssen.',
   },
   {
-    question: 'Was kostet das Ganze?',
+    question: 'Was kostet meine Website?',
     answer:
-      'Wir nennen den Festpreis vor Projektstart, nicht erst auf der Rechnung. In der kostenlosen Analyse klären wir Umfang und Aufwand und Sie bekommen eine klare Range, bevor irgendetwas gebaut wird.',
+      'Der Preis hängt davon ab, wie viele Seiten Sie brauchen und ob Funktionen wie eine Terminbuchung dazukommen. Sie erhalten ein Angebot, sobald klar ist, was Sie brauchen.',
   },
   {
-    question: 'Wie läuft die kostenlose Analyse ab?',
+    question: 'Muss ich schon Texte und Bilder haben?',
     answer:
-      'Kostenlos, ohne Verpflichtung, in rund 30 Minuten. Wir schauen auf Ihre Website und auf den Weg der Anfrage: Wo kommt sie rein, wer sortiert sie, wo bleibt Arbeit liegen? Danach bekommen Sie 2-3 konkrete Hebel – auch wenn NEON nicht passt.',
+      'Nein. Eine kurze Beschreibung Ihres Angebots reicht für den Anfang. Wir klären, was schon da ist und welche Texte oder Bilder noch fehlen.',
   },
   {
-    question: 'Wie schnell kann das live sein?',
+    question: 'Kann ich meine Website vorher sehen?',
     answer:
-      'Eine klare Website ist meist in rund 14 Tagen live. Zusätzliche Bausteine für Anfrageaufnahme, Terminfluss oder Assistenz kommen je nach Umfang in 2–6 Wochen dazu. Den Zeitplan halten wir vor Start fest.',
+      'Ja. Sie bekommen eine Vorschau und können Änderungen besprechen. Online geht die Website erst nach Ihrer Freigabe.',
   },
   {
-    question: 'Ist das DSGVO-konform?',
+    question: 'Kann ich später Texte oder Bilder selbst ändern?',
     answer:
-      'Ja. Wir hosten in Deutschland und arbeiten möglichst self-hosted. Daten bleiben dort, wo sie hingehören, alles wird sauber dokumentiert.',
+      'Wenn Sie Texte und Bilder selbst ändern möchten, können wir das von Anfang an einplanen.',
   },
 ]
 
@@ -74,7 +74,7 @@ export default function FAQ() {
   const isInView = useInView(ref, { once: true, margin: '-80px' })
 
   return (
-    <section className="section-pad bg-off-white" aria-labelledby="faq-heading">
+    <section id="fragen" className="section-pad bg-off-white" aria-labelledby="faq-heading">
       <div className="container-xl">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
           {/* Left header */}
@@ -85,25 +85,19 @@ export default function FAQ() {
             transition={{ duration: 0.6 }}
             className="lg:col-span-2"
           >
-            <p className="text-neon-dim text-sm font-semibold uppercase tracking-widest mb-4">
-              Häufige Fragen
-            </p>
             <h2
               id="faq-heading"
               className="heading-section text-text-dark mb-5 text-balance"
             >
-              Direkte Antworten.
+              Häufige Fragen
             </h2>
-            <p className="text-body">
-              Kein Kleingedrucktes, kein Vertriebsdruck. Erst verstehen, dann entscheiden.
-            </p>
             <p className="mt-4 text-text-muted text-sm">
-              Noch mehr Fragen?{' '}
+              Noch Fragen?{' '}
               <a
-                href="mailto:y4tepe@gmail.com"
-                className="text-neon-dim font-semibold hover:underline cursor-pointer"
+                href="#kontakt"
+                className="text-neon-dim font-semibold underline underline-offset-4 hover:text-text-dark"
               >
-                y4tepe@gmail.com
+                Kontakt aufnehmen
               </a>
             </p>
           </motion.div>

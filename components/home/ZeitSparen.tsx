@@ -2,32 +2,32 @@
 
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
-import { Inbox, FolderOpen, MessageSquareText, CalendarClock } from 'lucide-react'
+import { BriefcaseBusiness, Rocket, Handshake, Users } from 'lucide-react'
 
 const cards = [
   {
-    icon: Inbox,
-    title: 'Anfragen aufnehmen',
+    icon: BriefcaseBusiness,
+    title: 'Freelancer',
     text:
-      'Formulare, E-Mails und Telefonnotizen landen sortiert an einem Ort – mit den richtigen Pflichtangaben, ohne Rückruf-Schleifen.',
+      'Zeigen Sie Ihre Arbeit und erhalten Sie Anfragen.',
   },
   {
-    icon: FolderOpen,
-    title: 'Informationen sortieren',
+    icon: Rocket,
+    title: 'Gründer',
     text:
-      'Wichtige Punkte werden automatisch markiert, dem richtigen Vorgang zugeordnet und in Ihre bestehenden Systeme übergeben.',
+      'Machen Sie Ihr erstes Angebot sichtbar.',
   },
   {
-    icon: MessageSquareText,
-    title: 'Rückfragen vorbereiten',
+    icon: Handshake,
+    title: 'Selbstständige',
     text:
-      'Standardfragen werden vorab geklärt oder als sauberer Vorschlag formuliert – Sie geben nur noch frei.',
+      'Zeigen Sie Ihre Leistungen und wie Sie arbeiten.',
   },
   {
-    icon: CalendarClock,
-    title: 'Termine erleichtern',
+    icon: Users,
+    title: 'Handwerk & kleine Betriebe',
     text:
-      'Verfügbarkeiten, Erinnerungen und Bestätigungen laufen ruhig im Hintergrund – statt Tabelle und Telefon.',
+      'Zeigen Sie Ihre Leistungen und wo Sie tätig sind.',
   },
 ]
 
@@ -47,9 +47,9 @@ export default function ZeitSparen() {
 
   return (
     <section
-      id="zeit-sparen"
+      id="fuer-wen"
       className="section-pad bg-off-white"
-      aria-labelledby="zeit-sparen-heading"
+      aria-labelledby="fuer-wen-heading"
     >
       <div className="container-xl">
         <motion.div
@@ -59,18 +59,12 @@ export default function ZeitSparen() {
           transition={{ duration: 0.6 }}
           className="max-w-2xl mb-12 md:mb-14"
         >
-          <p className="text-neon-dim text-sm font-semibold uppercase tracking-widest mb-4">
-            Was im Hintergrund passiert
-          </p>
           <h2
-            id="zeit-sparen-heading"
+            id="fuer-wen-heading"
             className="heading-section text-text-dark mb-5 text-balance"
           >
-            Was ein gutes System Ihnen abnimmt.
+            Für wen wir arbeiten
           </h2>
-          <p className="text-body">
-            Nicht als Technikshow, sondern als ruhiger Ablauf im Hintergrund.
-          </p>
         </motion.div>
 
         <motion.div
@@ -85,11 +79,13 @@ export default function ZeitSparen() {
               variants={itemVariants}
               className="bg-white rounded-2xl p-6 border border-border-light"
             >
-              <div className="w-10 h-10 rounded-xl bg-neon/10 flex items-center justify-center mb-4">
-                <Icon size={18} className="text-neon-dim" aria-hidden="true" />
+              <div className="flex items-center gap-3 mb-3">
+                <div className="w-12 h-12 shrink-0 rounded-xl bg-neon/10 flex items-center justify-center">
+                  <Icon size={23} className="text-neon-dim" aria-hidden="true" />
+                </div>
+                <h3 className="font-semibold text-text-dark text-lg leading-snug">{title}</h3>
               </div>
-              <h3 className="font-semibold text-text-dark mb-2 text-base">{title}</h3>
-              <p className="text-text-muted text-sm leading-relaxed">{text}</p>
+              <p className="text-text-muted text-base leading-relaxed">{text}</p>
             </motion.div>
           ))}
         </motion.div>

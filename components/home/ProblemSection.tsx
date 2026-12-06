@@ -3,30 +3,29 @@
 import { motion } from 'framer-motion'
 import { useRef } from 'react'
 import { useInView } from 'framer-motion'
-import { Clock, Inbox, RefreshCw, ArrowRight } from 'lucide-react'
-import Link from 'next/link'
+import { Smartphone, LayoutList, MessageCircle } from 'lucide-react'
 
 const problems = [
   {
-    icon: Inbox,
+    icon: LayoutList,
     color: 'bg-orange-50 text-orange-500',
-    title: 'Postfach voll, Kopf voll',
+    title: 'Ihr Angebot auf einen Blick',
     description:
-      'Anfragen, Rückfragen, Erinnerungen, Bestätigungen. Jede E-Mail kostet kurz Zeit – und in Summe ist der halbe Tag weg.',
+      'Besucher verstehen auf Anhieb, was Sie anbieten.',
   },
   {
-    icon: RefreshCw,
+    icon: Smartphone,
     color: 'bg-lime-50 text-lime-600',
-    title: 'Dieselben Handgriffe, immer wieder',
+    title: 'Wichtiges schnell finden',
     description:
-      'Daten in Tabellen pflegen, Termine bestätigen, Standardantworten tippen. Routinearbeit, die niemand sehen will – und keiner gerne macht.',
+      'Besucher finden die Informationen, die sie für ihre Entscheidung brauchen.',
   },
   {
-    icon: Clock,
+    icon: MessageCircle,
     color: 'bg-amber-50 text-amber-500',
-    title: 'Abends fehlt die Zeit fürs Wesentliche',
+    title: 'Einfach Kontakt aufnehmen',
     description:
-      'Statt Kunden zu betreuen, Angebote zu schreiben oder einfach Feierabend zu machen, bleibt Verwaltung übrig.',
+      'Interessierte müssen nicht nach Ihren Kontaktdaten suchen.',
   },
 ]
 
@@ -45,7 +44,7 @@ export default function ProblemSection() {
   const isInView = useInView(ref, { once: true, margin: '-80px' })
 
   return (
-    <section className="section-pad bg-warm-gray" aria-labelledby="problem-heading">
+    <section className="neon-home-benefits section-pad bg-warm-gray" aria-labelledby="problem-heading">
       <div className="container-xl">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -55,15 +54,11 @@ export default function ProblemSection() {
           className="max-w-2xl mb-14"
         >
           <p className="text-neon-dim text-sm font-semibold uppercase tracking-widest mb-4">
-            Was Zeit kostet
+            Vorteile
           </p>
           <h2 id="problem-heading" className="heading-section text-text-dark mb-5 text-balance">
-            Kunden wollen Antwort. Ihr Team braucht Luft.
+            Schnell verstehen. Einfach anfragen.
           </h2>
-          <p className="text-body text-balance">
-            In vielen Betrieben geht nicht der große Auftrag verloren, sondern
-            die kleine Anfrage dazwischen. Genau dort muss der Ablauf besser werden.
-          </p>
         </motion.div>
 
         <motion.div
@@ -90,29 +85,6 @@ export default function ProblemSection() {
           })}
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="mt-10 p-5 md:p-6 bg-dark-bg rounded-2xl flex flex-col md:flex-row items-center justify-between gap-6"
-        >
-          <div className="flex items-center gap-4">
-            <div className="hidden md:block w-1 min-h-[40px] bg-neon rounded-full shrink-0" aria-hidden="true" />
-            <p className="text-white/70 text-base md:text-lg text-center md:text-left leading-relaxed">
-              <span className="text-neon font-semibold">Genau dafür ist NEON da.</span>{' '}
-              In der kostenlosen Analyse schauen wir gemeinsam, an welchen
-              Stellen ein digitaler Ablauf Sie spürbar entlasten kann.
-            </p>
-          </div>
-          <Link
-            href="/termin"
-            className="shrink-0 inline-flex items-center gap-2 bg-neon text-text-dark font-semibold px-6 py-3 rounded-full
-                       hover:bg-neon-dim transition-all duration-200 cursor-pointer text-sm whitespace-nowrap"
-          >
-            Ablauf prüfen lassen
-            <ArrowRight size={15} aria-hidden="true" />
-          </Link>
-        </motion.div>
       </div>
     </section>
   )

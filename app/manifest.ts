@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'NEON Webdesign & KI',
+    name: 'NEON BW Webdesign & Automation',
     short_name: 'NEON',
     description: 'Moderne Websites für lokale Unternehmen in Baden-Württemberg.',
     start_url: '/',

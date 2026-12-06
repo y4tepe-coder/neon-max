@@ -3,9 +3,10 @@
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import Link from 'next/link'
-import { Globe2, Cpu, Workflow, LifeBuoy, ArrowRight, Nfc, type LucideIcon } from 'lucide-react'
+import { Globe2, Smartphone, PanelsTopLeft, MessageSquare, ArrowRight, type LucideIcon } from 'lucide-react'
 
 interface Service {
+  id: string
   icon: LucideIcon
   title: string
   text: string
@@ -13,28 +14,32 @@ interface Service {
 
 const services: Service[] = [
   {
+    id: 'websites',
     icon: Globe2,
-    title: 'Website als Eingang',
+    title: 'Neue Website',
     text:
-      'Ein schneller, glaubwürdiger erster Eindruck mit Formularen, die die wichtigsten Angaben direkt sauber abfragen.',
+      'Wir gestalten und bauen Ihre Website.',
   },
   {
-    icon: Cpu,
-    title: 'Sortieren & vorbereiten',
+    id: 'neuer-auftritt',
+    icon: PanelsTopLeft,
+    title: 'Website erneuern',
     text:
-      'Anfragen zusammenfassen, wichtige Punkte markieren, Standardrückfragen vorbereiten – ruhig im Hintergrund.',
+      'Wir verbessern Aufbau, Texte und Design.',
   },
   {
-    icon: Workflow,
-    title: 'Anfrage- & Terminfluss',
+    id: 'mobile-websites',
+    icon: Smartphone,
+    title: 'Für Handy und Computer',
     text:
-      'Von der ersten Nachricht bis zum bestätigten Termin: ein Ablauf statt Zettelwirtschaft, mit Erinnerung und Übergabe in Ihre Tools.',
+      'Ihre Website bleibt auf kleinen Bildschirmen gut lesbar.',
   },
   {
-    icon: LifeBuoy,
-    title: 'Betreuung & Optimierung',
+    id: 'kontaktwege',
+    icon: MessageSquare,
+    title: 'Kontakt und Termine',
     text:
-      'Kein Set-and-forget. Wir schauen mit, justieren nach echten Anfragen nach – persönlicher Ansprechpartner aus BW.',
+      'Mit Kontaktformular oder Terminbuchung, wenn Sie das möchten.',
   },
 ]
 
@@ -43,6 +48,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
 
   return (
     <motion.div
+      id={service.id}
       initial={{ opacity: 0, y: 32 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
@@ -86,7 +92,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
             {service.title}
           </h3>
           <p
-            className="text-sm leading-relaxed"
+            className="neon-home-service-text text-sm leading-relaxed"
             style={{ color: 'rgba(248,250,252,0.6)' }}
           >
             {service.text}
@@ -131,7 +137,7 @@ export default function ServicesOverview() {
               color:        '#C5F74F',
             }}
           >
-            Was wir bauen
+            Leistungen
           </motion.span>
 
           <motion.h2
@@ -142,25 +148,15 @@ export default function ServicesOverview() {
             className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight"
             style={{ color: '#F8FAFC' }}
           >
-            Ein System, das für Sie{' '}
+            Ihre Website.{' '}
             <span
               className="relative inline-block"
               style={{ color: '#C5F74F' }}
             >
-              mitarbeitet.
+              Neu oder neu gedacht.
             </span>
           </motion.h2>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={headingInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.16 }}
-            className="mt-4 text-base md:text-lg max-w-xl mx-auto"
-            style={{ color: 'rgba(248,250,252,0.55)' }}
-          >
-            Vier Bausteine, die zusammen einen Ablauf ergeben. Nicht mehr Tools,
-            sondern weniger manuelle Nacharbeit.
-          </motion.p>
         </div>
 
         <div className="grid sm:grid-cols-2 gap-5">
@@ -170,39 +166,6 @@ export default function ServicesOverview() {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.6 }}
-          className="mt-6 grid overflow-hidden border border-neon/35 bg-[#C5F74F] md:grid-cols-[1fr_auto]"
-        >
-          <div className="flex gap-5 p-6 sm:p-8">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#142000] text-neon">
-              <Nfc size={23} aria-hidden="true" />
-            </span>
-            <div>
-              <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#425500]">
-                Neues Produkt für kleine Teams
-              </p>
-              <h3 className="mt-2 text-2xl font-black tracking-tight text-[#142000]">
-                Digitale Visitenkarten am Schlüsselbund.
-              </h3>
-              <p className="mt-2 max-w-2xl text-sm leading-6 text-[#344400]">
-                5 NFC-Anhänger, 5 persönliche Profile und Einrichtung durch NEON – als
-                Einführungspaket für 99,99 €.
-              </p>
-            </div>
-          </div>
-          <Link
-            href="/nfc-visitenkarte"
-            className="group flex min-h-16 items-center justify-center gap-3 border-t border-[#142000]/20 bg-[#142000] px-8 text-sm font-black text-white md:border-l md:border-t-0"
-          >
-            Paket ansehen
-            <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-          </Link>
-        </motion.div>
-
-        <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
@@ -210,13 +173,10 @@ export default function ServicesOverview() {
           className="mt-12 text-center"
         >
           <Link
-            href="/leistungen"
-            className="inline-flex items-center gap-2 text-sm font-medium transition-colors duration-200"
-            style={{ color: 'rgba(248,250,252,0.4)' }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = 'rgba(248,250,252,0.75)')}
-            onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(248,250,252,0.4)')}
+            href="#kontakt"
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-neon px-7 py-3 text-base font-bold text-text-dark transition-colors hover:bg-neon-dim focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon"
           >
-            Alle Leistungen im Detail
+            Website anfragen
             <ArrowRight size={14} />
           </Link>
         </motion.div>

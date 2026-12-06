@@ -5,22 +5,20 @@ const footerLinks = [
   {
     title: 'Leistungen',
     links: [
-      { href: '/nfc-visitenkarte',          label: 'NFC-Visitenkarten' },
-      { href: '/leistungen',                 label: 'Alle Leistungen' },
-      { href: '/leistungen#websites',         label: 'Websites' },
-      { href: '/leistungen#automatisierung',  label: 'Anfragefluss' },
-      { href: '/leistungen#ki-integration',   label: 'Ablauf-Automation' },
-      { href: '/leistungen#chatbot',          label: 'Chatbot & Telefonhilfe' },
-      { href: '/kundenportal',                label: 'Kundenportal' },
+      { href: '/#leistungen', label: 'Alle Leistungen' },
+      { href: '/#websites', label: 'Neue Website' },
+      { href: '/#neuer-auftritt', label: 'Website erneuern' },
+      { href: '/#mobile-websites', label: 'Für Handy und Computer' },
+      { href: '/automationen/', label: 'Automationen' },
     ],
   },
   {
     title: 'Agentur',
     links: [
-      { href: '/ueber-uns',     label: 'Über NEON' },
-      { href: '/#zeit-sparen',  label: 'Zeitfresser finden' },
-      { href: '/termin',        label: 'Kostenlose Analyse' },
-      { href: '/kontakt',       label: 'Kontakt' },
+      { href: '/#ueber-neon', label: 'Über NEON' },
+      { href: '/#projekte', label: 'Projekt' },
+      { href: '/#kontakt', label: 'Kontakt' },
+      { href: '/kundenportal', label: 'Kundenportal' },
     ],
   },
   {
@@ -34,7 +32,7 @@ const footerLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-dark-bg text-off-white">
+    <footer className="neon-home-footer bg-dark-bg text-off-white">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Top */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 py-16 border-b border-dark-border">
@@ -46,8 +44,7 @@ export default function Footer() {
               <span className="text-xs font-semibold uppercase tracking-widest text-neon/50 ml-1">BW</span>
             </Link>
             <p className="text-white/55 text-sm leading-relaxed max-w-xs mb-6">
-              Klare Websites und digitale Anfragewege – aus Baden-Württemberg,
-              persönlich, zum Festpreis und DSGVO-konform.
+              Webdesign und Automationen aus Leinfelden-Echterdingen.
             </p>
             <div className="flex flex-col gap-3">
               <a
@@ -62,7 +59,7 @@ export default function Footer() {
                 className="flex items-center gap-2.5 text-white/55 hover:text-neon transition-colors duration-200 text-sm cursor-pointer"
               >
                 <Phone size={15} />
-                0176 20 17 01 33
+                +49 176 20170133
               </a>
               <div className="flex items-center gap-2.5 text-white/55 text-sm">
                 <MapPin size={15} />
@@ -79,7 +76,7 @@ export default function Footer() {
               </p>
               <ul className="flex flex-col gap-3">
                 {group.links.map((link) => {
-                  const FooterLink = link.href === '/kundenportal' ? 'a' : Link
+                  const FooterLink = link.href.startsWith('https://') ? 'a' : Link
                   return (
                     <li key={link.href}>
                       <FooterLink
@@ -96,17 +93,10 @@ export default function Footer() {
           ))}
         </div>
 
-        {/* Ländle-Spruch */}
-        <div className="py-8 border-b border-dark-border text-center">
-          <p className="text-2xl md:text-3xl font-bold tracking-tight text-white/80">
-            Gemacht mit <span className="text-neon">Herz</span> im Ländle.
-          </p>
-        </div>
-
         {/* Bottom */}
         <div className="flex flex-col md:flex-row justify-between items-center py-6 gap-4">
           <p className="text-white/35 text-sm">
-            © {new Date().getFullYear()} NEON Webdesign & KI. Alle Rechte vorbehalten.
+            © {new Date().getFullYear()} NEON BW Webdesign. Alle Rechte vorbehalten.
           </p>
           <p className="text-white/25 text-sm">neon-bw.de</p>
         </div>

@@ -7,16 +7,16 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, Phone, ChevronDown } from 'lucide-react'
 
 const leistungenItems = [
-  { href: '/leistungen#websites',        label: 'Website' },
-  { href: '/leistungen#automatisierung', label: 'Anfragefluss' },
-  { href: '/leistungen#ki-integration',  label: 'Ablauf-Automation' },
-  { href: '/leistungen#chatbot',         label: 'Chatbot & Telefonhilfe' },
+  { href: '/#websites', label: 'Neue Website' },
+  { href: '/#neuer-auftritt', label: 'Website erneuern' },
+  { href: '/#mobile-websites', label: 'Für Handy und Computer' },
+  { href: '/#kontaktwege', label: 'Kontakt und Termine' },
 ]
 
 const navLinks = [
-  { href: '/#zeit-sparen', label: 'Zeitfresser' },
-  { href: '/ueber-uns',    label: 'Über uns' },
-  { href: '/nfc-visitenkarte', label: 'NFC-Visitenkarte' },
+  { href: '/#fuer-wen', label: 'Für wen' },
+  { href: '/#projekte', label: 'Projekt' },
+  { href: '/#ueber-neon', label: 'Über uns' },
 ]
 
 export default function Navbar() {
@@ -27,6 +27,8 @@ export default function Navbar() {
   const [isMobileLeistungenOpen, setIsMobileLeistungenOpen] = useState(false)
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const pathname = usePathname()
+  const isAutomation = pathname.startsWith('/automationen')
+  const contactLabel = isAutomation ? 'Automation anfragen' : 'Website anfragen'
 
   const openLeistungen = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current)
@@ -46,16 +48,14 @@ export default function Navbar() {
     }
 
     // Set initial dark state based on page
-    const isHomePage = pathname === '/'
-    setIsDark(isHomePage && window.scrollY < window.innerHeight * 0.7)
+    const isHeroPage = pathname === '/' || pathname.startsWith('/automationen')
+    setIsDark(isHeroPage && window.scrollY < window.innerHeight * 0.7)
 
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [pathname])
 
-  // On non-home pages, always show light nav
-  const isHome = pathname === '/'
-  const showDark = isHome && isDark && !isScrolled
+  const showDark = (pathname === '/' || isAutomation) && isDark && !isScrolled
 
   return (
     <>
@@ -63,7 +63,7 @@ export default function Navbar() {
         initial={{ y: -10, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5, ease: 'easeOut' }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`neon-home-header fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
             ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-border-light'
             : showDark
@@ -77,7 +77,7 @@ export default function Navbar() {
             <Link
               href="/"
               className="group flex items-center gap-1"
-              aria-label="NEON Webdesign & KI – Startseite"
+              aria-label="NEON BW Webdesign – Startseite"
             >
               <span
                 className={`text-[26px] font-black tracking-tight leading-none transition-colors duration-300 ease-out ${
@@ -108,13 +108,13 @@ export default function Navbar() {
                     showDark ? 'text-white/35 group-hover:text-neon/80' : 'text-text-muted/50 group-hover:text-neon-dim'
                   }`}
                 >
-                  & KI
+                  BW
                 </span>
               </div>
             </Link>
 
             {/* Desktop nav */}
-            <nav className="hidden md:flex items-center gap-8" role="navigation" aria-label="Hauptnavigation">
+            <nav className="hidden lg:flex items-center gap-5 xl:gap-8" role="navigation" aria-label="Hauptnavigation">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
@@ -138,7 +138,7 @@ export default function Navbar() {
                 onMouseLeave={scheduleCloseLeistungen}
               >
                 <Link
-                  href="/leistungen"
+                  href="/#leistungen"
                   className={`flex items-center gap-1 text-sm font-medium transition-colors duration-200 ${
                     pathname.startsWith('/leistungen')
                       ? 'text-[#526b10]'
@@ -183,10 +183,20 @@ export default function Navbar() {
                   )}
                 </AnimatePresence>
               </div>
+
+              <Link
+                href="/automationen/"
+                aria-current={isAutomation ? 'page' : undefined}
+                className={`text-sm font-bold transition-colors duration-200 ${
+                  showDark ? 'text-neon hover:text-off-white' : 'text-[#526b10] hover:text-text-dark'
+                }`}
+              >
+                Automationen
+              </Link>
             </nav>
 
             {/* Desktop CTA */}
-            <div className="hidden md:flex items-center gap-4">
+            <div className="hidden lg:flex items-center gap-4">
               <a
                 href="tel:+4917620170133"
                 className={`flex items-center gap-2 text-sm font-medium transition-colors duration-200 ${
@@ -195,21 +205,21 @@ export default function Navbar() {
                 aria-label="Jetzt anrufen"
               >
                 <Phone size={15} />
-                0176 20 17 01 33
+                +49 176 20170133
               </a>
               <Link
-                href={pathname === '/nfc-visitenkarte' ? '/nfc-visitenkarte#konfigurator' : '/termin'}
+                href="#kontakt"
                 className="bg-neon text-text-dark text-sm font-semibold px-5 py-2.5 rounded-full
                            hover:bg-neon-dim transition-all duration-200 cursor-pointer"
               >
-                {pathname === '/nfc-visitenkarte' ? 'NFC-Paket anfragen' : 'Kostenlos prüfen lassen'}
+                {contactLabel}
               </Link>
             </div>
 
             {/* Mobile menu button */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className={`md:hidden p-2 rounded-lg transition-colors duration-200 cursor-pointer ${
+              className={`neon-home-menu-toggle lg:hidden p-2 rounded-lg transition-colors duration-200 cursor-pointer ${
                 showDark
                   ? 'text-white/70 hover:text-white hover:bg-white/10'
                   : 'text-text-muted hover:text-text-dark hover:bg-warm-gray'
@@ -231,9 +241,9 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="fixed inset-x-0 top-16 z-40 bg-white border-b border-border-light shadow-lg md:hidden"
+            className="neon-home-menu fixed inset-x-0 top-16 z-40 bg-white border-b border-border-light shadow-lg lg:hidden"
           >
-            <nav className="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-4">
+            <nav className="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-4" aria-label="Mobiles Hauptmenü">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
@@ -274,7 +284,7 @@ export default function Navbar() {
                     >
                       <div className="pl-3 pb-2 flex flex-col">
                         <Link
-                          href="/leistungen"
+                          href="/#leistungen"
                           onClick={() => setIsMenuOpen(false)}
                           className="text-sm font-medium py-2 text-text-muted hover:text-text-dark"
                         >
@@ -296,21 +306,30 @@ export default function Navbar() {
                 </AnimatePresence>
               </div>
 
+              <Link
+                href="/automationen/"
+                aria-current={isAutomation ? 'page' : undefined}
+                onClick={() => setIsMenuOpen(false)}
+                className="text-base font-bold py-2 border-b border-border-light/50 text-[#526b10] hover:text-text-dark transition-colors duration-200"
+              >
+                Automationen
+              </Link>
+
               <a
                 href="tel:+4917620170133"
                 onClick={() => setIsMenuOpen(false)}
                 className="flex items-center gap-2 text-base font-medium py-2 border-b border-border-light/50 text-text-muted hover:text-text-dark transition-colors duration-200"
               >
                 <Phone size={17} />
-                0176 20 17 01 33
+                +49 176 20170133
               </a>
               <Link
-                href={pathname === '/nfc-visitenkarte' ? '/nfc-visitenkarte#konfigurator' : '/termin'}
+                href="#kontakt"
                 onClick={() => setIsMenuOpen(false)}
                 className="mt-2 w-full text-center bg-neon text-text-dark font-semibold px-6 py-3 rounded-full
                            hover:bg-neon-dim transition-all duration-200 cursor-pointer"
               >
-                {pathname === '/nfc-visitenkarte' ? 'NFC-Paket anfragen' : 'Website kostenlos prüfen lassen'}
+                {contactLabel}
               </Link>
             </nav>
           </motion.div>

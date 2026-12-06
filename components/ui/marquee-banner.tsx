@@ -1,20 +1,11 @@
 'use client'
 
 const items = [
-  'Klare Websites',
-  'Anfragen sauber aufnehmen',
-  'Informationen vorsortieren',
-  'Rückfragen vorbereiten',
-  'Termine ohne Hin und Her',
-  'Weniger manuelle Nacharbeit',
-  'KI nur, wo sie hilft',
-  'Lokal in BW',
-  'DSGVO & self-hosted',
-  'Server in Deutschland',
-  'Festpreis vor Start',
-  'Persönlich erreichbar',
-  '30-Minuten-Analyse',
-  'Region Stuttgart · LE · Filderstadt',
+  'Neue Websites',
+  'Website erneuern',
+  'Für Handy und Computer',
+  'Direkter Kontakt',
+  'Region Stuttgart',
 ]
 
 export function MarqueeBanner() {
