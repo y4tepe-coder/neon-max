@@ -1,6 +1,7 @@
 'use client'
 
-import { useState, useRef } from 'react'
+import { useState, useRef, type ReactNode } from 'react'
+import Link from 'next/link'
 import { motion, useInView } from 'framer-motion'
 import { Plus, Minus } from 'lucide-react'
 
@@ -32,7 +33,7 @@ const faqs = [
   },
 ]
 
-function FAQItem({ question, answer }: { question: string; answer: string }) {
+export function FAQItem({ question, answer }: { question: string; answer: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
@@ -60,9 +61,9 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
         style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}
       >
         <div className="overflow-hidden">
-          <p className="text-text-muted text-sm leading-relaxed pb-5 pr-8">
+          <div className="text-text-muted text-sm leading-relaxed pb-5 pr-8">
             {answer}
-          </p>
+          </div>
         </div>
       </div>
     </div>
@@ -99,6 +100,14 @@ export default function FAQ() {
               >
                 Kontakt aufnehmen
               </a>
+            </p>
+            <p className="mt-3 text-text-muted text-sm">
+              <Link
+                href="/faq"
+                className="text-neon-dim font-semibold underline underline-offset-4 hover:text-text-dark"
+              >
+                Alle Fragen ansehen
+              </Link>
             </p>
           </motion.div>
 

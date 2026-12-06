@@ -17,6 +17,7 @@ const footerLinks = [
     links: [
       { href: '/#ueber-neon', label: 'Über NEON' },
       { href: '/#projekte', label: 'Projekt' },
+      { href: '/faq', label: 'Häufige Fragen' },
       { href: '/#kontakt', label: 'Kontakt' },
       { href: '/kundenportal', label: 'Kundenportal' },
     ],
