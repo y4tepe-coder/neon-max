@@ -1,25 +1,16 @@
 'use client'
 
-import { motion, useReducedMotion } from 'framer-motion'
-import Link from 'next/link'
+import { useEffect, useRef, useState } from 'react'
+import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 import {
-  ArrowRight, BellRing, Bot, CalendarCheck, ClipboardList, FileText, FlaskConical,
+  BellRing, Bot, CalendarCheck, Check, ClipboardList, FileText, FlaskConical,
   FolderOpen, Handshake, Inbox, Lightbulb, ListChecks, MailCheck, Mails,
   MonitorCheck, Newspaper, Phone, PhoneForwarded, Share2, Sparkles, Star, UserPlus, Wrench,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-
-const easeOut = [0.16, 1, 0.3, 1] as const
-
-function useFadeUp() {
-  const reduced = useReducedMotion()
-  return (delay = 0) => ({
-    initial: reduced ? false : { opacity: 0, y: 24 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: '-40px' },
-    transition: { duration: reduced ? 0 : 0.55, delay: reduced ? 0 : delay, ease: easeOut },
-  } as const)
-}
+import { Eyebrow, Reveal } from '@/components/premium/Reveal'
+import { GridPattern } from '@/components/ui/grid-pattern'
+import { OrbitCTA } from '@/components/ui/orbit-cta'
 
 /* ── Ablauf ─────────────────────────────────────────────── */
 
@@ -52,39 +43,50 @@ const processSteps: { icon: LucideIcon; title: string; body: string }[] = [
 ]
 
 export function AutomationProcess() {
-  const fadeUp = useFadeUp()
+  const ref = useRef<HTMLDivElement>(null)
+  const reduced = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 75%', 'end 55%'] })
+  const line = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 })
   return (
-    <section id="ablauf" className="section-pad bg-off-white" aria-labelledby="ablauf-heading">
-      <div className="container-xl">
-        <motion.div {...fadeUp()} className="max-w-3xl mb-9 md:mb-14">
-          <p className="text-neon-dim text-sm font-semibold uppercase tracking-widest mb-4">Ablauf</p>
-          <h2 id="ablauf-heading" className="heading-section text-text-dark mb-5 text-balance">
-            So läuft ein Automations-Projekt ab
-          </h2>
-          <p className="text-body">
-            Viele Anfragen, Termine und Erinnerungen laufen immer gleich ab. Diese Schritte lassen sich so einrichten,
-            dass sie zuverlässig im Hintergrund laufen. Sie sehen und geben alles frei, bevor etwas in Ihrem Alltag startet.
-          </p>
-        </motion.div>
+    <section id="ablauf" className="relative bg-off-white py-24 md:py-32" aria-labelledby="ablauf-heading">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <GridPattern width={56} height={56} className="fill-transparent stroke-text-dark/[0.05] [mask-image:radial-gradient(700px_circle_at_10%_0%,#000,transparent_70%)]" />
+      </div>
+      <div className="relative mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-5">
+          <Reveal className="lg:sticky lg:top-32">
+            <Eyebrow>Ablauf</Eyebrow>
+            <h2 id="ablauf-heading" className="mt-6 text-balance text-[2.3rem] font-bold leading-[1.02] tracking-[-0.035em] text-text-dark sm:text-5xl md:text-6xl">
+              In fünf Schritten zum laufenden Ablauf.
+            </h2>
+            <p className="mt-6 max-w-md text-pretty text-lg leading-relaxed text-text-muted">
+              Anfragen, Termine und Erinnerungen laufen oft immer gleich ab. Diese Schritte lassen sich so einrichten, dass sie im Hintergrund laufen – und Sie geben alles frei, bevor es startet.
+            </p>
+          </Reveal>
+        </div>
 
-        <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-5 lg:gap-5">
+        <div ref={ref} role="list" aria-label="Ablauf in fünf Schritten" className="relative flex flex-col gap-4 lg:col-span-7">
+          <div aria-hidden="true" className="pointer-events-none absolute bottom-10 left-[2.6rem] top-10 w-px bg-text-dark/10 sm:left-[2.85rem]" />
+          <motion.div
+            aria-hidden="true"
+            style={reduced ? undefined : { scaleY: line }}
+            className="pointer-events-none absolute bottom-10 left-[2.6rem] top-10 w-px origin-top bg-text-dark sm:left-[2.85rem]"
+          />
           {processSteps.map(({ icon: StepIcon, title, body }, i) => (
-            <motion.li
-              key={title}
-              {...fadeUp(i * 0.06)}
-              className="rounded-2xl border border-border-light bg-white p-6"
-            >
-              <div className="mb-4 flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-neon/15 text-neon-dim">
+            <Reveal key={title} delay={i * 0.05}>
+              <div role="listitem" className="group relative flex gap-5 rounded-[24px] border border-text-dark/[0.08] bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,.04),0_24px_48px_-36px_rgba(0,0,0,.35)] transition-transform duration-500 hover:-translate-x-1 sm:gap-6 sm:p-6">
+                <span className="relative z-10 grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-text-dark text-neon shadow-[0_10px_20px_-10px_rgba(0,0,0,.6)] transition-transform duration-500 group-hover:-rotate-6">
                   <StepIcon size={19} aria-hidden="true" />
                 </span>
-                <span className="text-sm font-semibold text-text-muted">Schritt {i + 1}</span>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-text-muted">Schritt {String(i + 1).padStart(2, '0')}</p>
+                  <h3 className="mt-1 text-xl font-semibold leading-snug tracking-[-0.015em] text-text-dark">{title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-text-muted sm:text-base">{body}</p>
+                </div>
               </div>
-              <h3 className="text-lg font-semibold leading-snug text-text-dark mb-2">{title}</h3>
-              <p className="text-text-muted text-sm leading-relaxed">{body}</p>
-            </motion.li>
+            </Reveal>
           ))}
-        </ol>
+        </div>
       </div>
     </section>
   )
@@ -216,58 +218,102 @@ const groups: { title: string; examples: Example[] }[] = [
   },
 ]
 
-export function AutomationUseCases() {
-  const fadeUp = useFadeUp()
-  return (
-    <section id="einsatzbereiche" className="section-pad bg-off-white" aria-labelledby="automation-examples-heading">
-      <div className="container-xl">
-        <motion.div {...fadeUp()} className="max-w-3xl mb-10 md:mb-14">
-          <p className="text-neon-dim text-sm font-semibold uppercase tracking-widest mb-4">Einsatzbereiche</p>
-          <h2 id="automation-examples-heading" className="heading-section text-text-dark mb-5 text-balance">
-            Beispiele aus dem Alltag
-          </h2>
-          <p className="text-body">
-            Typische Abläufe für Selbstständige, kleine Betriebe und Website-Projekte – keine Standardpakete.
-            Was bei Ihnen sinnvoll ist, klären wir im Analyse-Talk.
-          </p>
-        </motion.div>
+const slug = (t: string) =>
+  'bereich-' + t.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
 
-        <div className="flex flex-col gap-12 md:gap-16">
-          {groups.map((group) => (
-            <div key={group.title}>
-              <motion.h3 {...fadeUp()} className="heading-card text-text-dark mb-5 flex items-center gap-3">
-                <span className="h-px w-6 bg-neon-dim" aria-hidden="true" />
-                {group.title}
-              </motion.h3>
-              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 md:gap-5">
-                {group.examples.map(({ icon: ExampleIcon, title, body, before, after }, i) => (
-                  <motion.article
-                    key={title}
-                    {...fadeUp(i * 0.05)}
-                    className="flex flex-col rounded-2xl border border-border-light bg-white p-6 card-hover"
-                  >
-                    <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-neon/15 text-neon-dim">
-                      <ExampleIcon size={19} aria-hidden="true" />
-                    </div>
-                    <h4 className="text-lg font-semibold leading-snug text-text-dark mb-2">{title}</h4>
-                    <p className="text-text-muted text-sm sm:text-base leading-relaxed">{body}</p>
-                    {before && after && (
-                      <dl className="mt-5 grid gap-2 border-t border-border-light pt-4 text-sm leading-relaxed">
-                        <div>
-                          <dt className="inline font-semibold text-text-dark">Vorher: </dt>
-                          <dd className="inline text-text-muted">{before}</dd>
-                        </div>
-                        <div>
-                          <dt className="inline font-semibold text-text-dark">Nachher: </dt>
-                          <dd className="inline text-text-muted">{after}</dd>
-                        </div>
-                      </dl>
-                    )}
-                  </motion.article>
-                ))}
+export function AutomationUseCases() {
+  const [active, setActive] = useState(groups[0].title)
+  useEffect(() => {
+    const els = groups.map((g) => document.getElementById(slug(g.title))).filter(Boolean) as HTMLElement[]
+    const io = new IntersectionObserver(
+      (entries) => {
+        const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]
+        if (hit) setActive(hit.target.getAttribute('data-group') || groups[0].title)
+      },
+      { rootMargin: '-30% 0px -60% 0px' },
+    )
+    els.forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [])
+
+  return (
+    <section id="einsatzbereiche" className="relative bg-off-white py-24 md:py-32" aria-labelledby="automation-examples-heading">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <Reveal className="lg:col-span-7">
+            <Eyebrow>Einsatzbereiche</Eyebrow>
+            <h2 id="automation-examples-heading" className="mt-6 text-balance text-[2.3rem] font-bold leading-[1.02] tracking-[-0.035em] text-text-dark sm:text-5xl md:text-6xl">
+              Beispiele aus dem Alltag.
+            </h2>
+          </Reveal>
+          <Reveal delay={0.1} className="lg:col-span-5">
+            <p className="text-pretty text-lg leading-relaxed text-text-muted">
+              Typische Abläufe für Selbstständige und kleine Betriebe – keine Standardpakete. Was bei Ihnen sinnvoll ist, klären wir im Analyse-Talk.
+            </p>
+          </Reveal>
+        </div>
+
+        <div className="mt-14 grid gap-10 md:mt-20 lg:grid-cols-12 lg:gap-12">
+          <nav aria-label="Einsatzbereiche" className="hidden lg:col-span-3 lg:block">
+            <ul className="sticky top-28 flex flex-col gap-1">
+              {groups.map((g, i) => {
+                const on = active === g.title
+                return (
+                  <li key={g.title}>
+                    <a
+                      href={`#${slug(g.title)}`}
+                      className={`group flex items-center gap-3 rounded-2xl px-4 py-3 text-[15px] font-semibold transition-colors ${
+                        on ? 'bg-text-dark text-off-white' : 'text-text-muted hover:bg-text-dark/[0.04] hover:text-text-dark'
+                      }`}
+                    >
+                      <span className={`text-xs tabular-nums ${on ? 'text-neon' : 'text-text-muted/70'}`}>{String(i + 1).padStart(2, '0')}</span>
+                      {g.title}
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
+          </nav>
+
+          <div className="flex flex-col gap-14 lg:col-span-9 md:gap-20">
+            {groups.map((group, gi) => (
+              <div key={group.title} id={slug(group.title)} data-group={group.title} className="scroll-mt-28">
+                <Reveal>
+                  <h3 className="mb-6 flex items-baseline gap-3 text-2xl font-bold tracking-[-0.02em] text-text-dark md:text-[1.75rem]">
+                    <span className="text-sm font-semibold tabular-nums text-text-muted">{String(gi + 1).padStart(2, '0')}</span>
+                    {group.title}
+                  </h3>
+                </Reveal>
+                <div className="grid gap-4 md:grid-cols-2 md:gap-5">
+                  {group.examples.map(({ icon: ExampleIcon, title, body, before, after }, i) => (
+                    <Reveal key={title} delay={(i % 2) * 0.08}>
+                      <article className="group flex h-full flex-col rounded-[24px] border border-text-dark/[0.08] bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,.04),0_24px_48px_-36px_rgba(0,0,0,.3)] transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-[0_1px_2px_rgba(0,0,0,.04),0_32px_64px_-36px_rgba(0,0,0,.4)] sm:p-7">
+                        <span className="mb-5 grid h-11 w-11 place-items-center rounded-2xl bg-text-dark text-neon transition-transform duration-500 group-hover:-rotate-6">
+                          <ExampleIcon size={19} aria-hidden="true" />
+                        </span>
+                        <h4 className="text-lg font-semibold leading-snug tracking-[-0.01em] text-text-dark">{title}</h4>
+                        <p className="mt-2 text-[15px] leading-relaxed text-text-muted">{body}</p>
+                        {before && after && (
+                          <dl className="mt-auto grid gap-2 pt-5 text-sm leading-relaxed">
+                            <div className="rounded-xl bg-warm-gray/70 px-4 py-3">
+                              <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-text-muted">Vorher</dt>
+                              <dd className="mt-0.5 text-text-dark/80">{before}</dd>
+                            </div>
+                            <div className="rounded-xl bg-text-dark px-4 py-3">
+                              <dt className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-neon">
+                                <Check size={12} strokeWidth={3} aria-hidden="true" /> Nachher
+                              </dt>
+                              <dd className="mt-0.5 text-off-white/90">{after}</dd>
+                            </div>
+                          </dl>
+                        )}
+                      </article>
+                    </Reveal>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -289,58 +335,57 @@ const talkResults = [
 ]
 
 export function AnalyseTalk() {
-  const fadeUp = useFadeUp()
   return (
-    <section id="analyse-talk" className="section-pad bg-warm-gray" aria-labelledby="analyse-talk-heading">
-      <div className="container-xl">
-        <div className="grid gap-10 lg:grid-cols-5 lg:gap-16">
-          <motion.div {...fadeUp()} className="lg:col-span-2">
-            <p className="text-neon-dim text-sm font-semibold uppercase tracking-widest mb-4">Analyse-Talk</p>
-            <h2 id="analyse-talk-heading" className="heading-section text-text-dark mb-5 text-balance">
-              Der Analyse-Talk für Ihr Unternehmen
-            </h2>
-            <p className="text-body mb-8">
-              Im Analyse-Talk schauen wir uns Ihren Betrieb an – nicht ein Standardpaket.
-              Schreiben Sie kurz, worum es geht, oder rufen Sie an.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link href="#kontakt" className="btn-primary justify-center whitespace-nowrap">
-                Analyse-Talk anfragen
-                <ArrowRight size={17} aria-hidden="true" />
-              </Link>
-              <a
-                href="tel:+4917620170133"
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-border-light bg-white px-6 py-3.5 font-semibold text-text-dark transition-colors hover:border-neon-dim"
-              >
-                <Phone size={16} aria-hidden="true" />
-                +49 176 20 17 01 33
-              </a>
+    <section id="analyse-talk" className="relative bg-warm-gray py-24 md:py-32" aria-labelledby="analyse-talk-heading">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <Reveal>
+          <div className="relative overflow-hidden rounded-[32px] bg-neon p-7 text-text-dark shadow-[0_40px_90px_-50px_rgba(74,122,16,.9)] sm:p-10 lg:p-14">
+            <GridPattern width={44} height={44} className="fill-transparent stroke-text-dark/[0.08] [mask-image:radial-gradient(600px_circle_at_100%_0%,#000,transparent_70%)]" />
+            <div className="relative grid gap-10 lg:grid-cols-12 lg:gap-14">
+              <div className="lg:col-span-5">
+                <span className="inline-flex items-center gap-2 rounded-full bg-text-dark px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-neon">
+                  <span className="h-1.5 w-1.5 rounded-full bg-neon" aria-hidden="true" /> Analyse-Talk
+                </span>
+                <h2 id="analyse-talk-heading" className="mt-6 text-balance text-[2.2rem] font-bold leading-[1.02] tracking-[-0.035em] sm:text-5xl">
+                  Erst verstehen, dann automatisieren.
+                </h2>
+                <p className="mt-5 max-w-md text-pretty text-lg leading-relaxed text-text-dark/75">
+                  Wir schauen uns Ihre Abläufe an – kein Standardpaket. Schreiben Sie kurz, worum es geht, oder rufen Sie an.
+                </p>
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                  <OrbitCTA href="#kontakt" variant="dark">Analyse-Talk anfragen</OrbitCTA>
+                  <a
+                    href="tel:+4917620170133"
+                    className="inline-flex h-14 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-text-dark/20 px-6 font-semibold transition-colors hover:bg-text-dark/5"
+                  >
+                    <Phone size={16} aria-hidden="true" /> 0176 20 17 01 33
+                  </a>
+                </div>
+              </div>
+              <div className="grid gap-4 md:grid-cols-2 lg:col-span-7">
+                {[
+                  { title: 'Was wir besprechen', items: talkTopics },
+                  { title: 'Was Sie danach haben', items: talkResults },
+                ].map(({ title, items }, i) => (
+                  <div key={title} className="rounded-[24px] bg-text-dark p-6 text-off-white sm:p-7">
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/50">0{i + 1}</p>
+                    <h3 className="mt-2 text-lg font-semibold">{title}</h3>
+                    <ul className="mt-5 flex flex-col gap-3.5">
+                      {items.map((item) => (
+                        <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-white/75">
+                          <span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-neon/15 text-neon">
+                            <Check size={12} strokeWidth={3} aria-hidden="true" />
+                          </span>
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
             </div>
-          </motion.div>
-
-          <div className="lg:col-span-3 grid gap-4 md:grid-cols-2 md:gap-5">
-            {[
-              { title: 'Was wir besprechen', items: talkTopics },
-              { title: 'Was Sie danach haben', items: talkResults },
-            ].map(({ title, items }, i) => (
-              <motion.div
-                key={title}
-                {...fadeUp(i * 0.08)}
-                className="rounded-2xl border border-border-light bg-white p-6"
-              >
-                <h3 className="text-lg font-semibold text-text-dark mb-4">{title}</h3>
-                <ul className="flex flex-col gap-3">
-                  {items.map((item) => (
-                    <li key={item} className="flex gap-3 text-sm sm:text-base leading-relaxed text-text-muted">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-neon-dim" aria-hidden="true" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   )
