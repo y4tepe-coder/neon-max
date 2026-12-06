@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'Moderne Websites für lokale Unternehmen in Baden-Württemberg.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#0a0a0a',
-    theme_color: '#E8FF00',
+    background_color: '#0A0A0A',
+    theme_color: '#C5F74F',
     icons: [
       {
         src: '/icon-192.png',

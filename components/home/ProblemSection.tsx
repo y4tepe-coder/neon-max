@@ -8,21 +8,21 @@ import { Smartphone, LayoutList, MessageCircle } from 'lucide-react'
 const problems = [
   {
     icon: LayoutList,
-    color: 'bg-orange-50 text-orange-500',
+    color: 'bg-neon/15 text-neon-dim',
     title: 'Ihr Angebot auf einen Blick',
     description:
       'Besucher verstehen auf Anhieb, was Sie anbieten.',
   },
   {
     icon: Smartphone,
-    color: 'bg-lime-50 text-lime-600',
+    color: 'bg-neon/15 text-neon-dim',
     title: 'Wichtiges schnell finden',
     description:
       'Besucher finden die Informationen, die sie für ihre Entscheidung brauchen.',
   },
   {
     icon: MessageCircle,
-    color: 'bg-amber-50 text-amber-500',
+    color: 'bg-neon/15 text-neon-dim',
     title: 'Einfach Kontakt aufnehmen',
     description:
       'Interessierte müssen nicht nach Ihren Kontaktdaten suchen.',
