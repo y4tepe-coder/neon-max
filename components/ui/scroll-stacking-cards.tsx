@@ -5,7 +5,7 @@
 // the sinking deck and the reduced-motion fallback. Changed: cards take arbitrary content
 // (NEON BW uses it for the project steps), the cut-out corner holds a label instead of a visit link,
 // imports come from framer-motion (already in the project) instead of motion/react.
-import { useRef, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { MotionConfig, motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'framer-motion'
 import { cn } from '@/lib/utils'
 
@@ -45,10 +45,30 @@ export function StackingDeck({
   ariaLabel?: string
 }) {
   const deck = useRef<HTMLElement | null>(null)
-  const reduce = useReducedMotion() ?? false
+  const prefersReduced = useReducedMotion() ?? false
+  // decided after mount so server and client markup match during hydration
+  const [reduce, setReduce] = useState(false)
+  useEffect(() => setReduce(prefersReduced), [prefersReduced])
   const count = cards.length
   const { scrollYProgress } = useScroll({ target: deck, offset: ['start start', 'end end'] })
   const progress = useSpring(scrollYProgress, { stiffness: 380, damping: 48, mass: 0.35 })
+
+  if (reduce) {
+    // reduced motion: no pinning, no scroll-driven motion – a plain list of the same cards
+    return (
+      <section ref={deck} className={cn('relative w-full px-4 pt-20 pb-16 sm:px-8 md:pt-24 lg:px-12', className)} style={{ background: ground }} aria-label={ariaLabel}>
+        {header ? <div className="relative">{header}</div> : null}
+        <div className="mx-auto mt-2 flex w-[min(100%,1180px)] flex-col gap-6">
+          {cards.map((c) => (
+            <article key={c.id} aria-label={c.label} className="relative overflow-hidden rounded-[28px] shadow-[0_50px_90px_-40px_rgba(10,12,20,0.55)] md:h-[560px]" style={{ background: c.background ?? '#131313' }}>
+              {c.content}
+              {c.corner ? <Corner ground={ground}>{c.corner}</Corner> : null}
+            </article>
+          ))}
+        </div>
+      </section>
+    )
+  }
 
   return (
     <MotionConfig reducedMotion="user">

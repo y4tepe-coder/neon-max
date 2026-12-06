@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function ImpressumPage() {
   return (
-    <div className="pt-16">
+    <div className="pt-20 md:pt-24">
       <section className="py-24 md:py-32 bg-off-white">
         <div className="max-w-3xl mx-auto px-6 lg:px-8">
           <h1 className="text-4xl font-bold text-text-dark mb-8">Impressum</h1>
@@ -31,7 +31,7 @@ export default function ImpressumPage() {
               <p>Telefon: +49 176 20170133</p>
               <p>
                 E-Mail:{' '}
-                <a href="mailto:y4tepe@gmail.com" className="text-neon-dim hover:underline">
+                <a href="mailto:y4tepe@gmail.com" className="font-medium text-text-dark underline decoration-neon decoration-2 underline-offset-4 hover:decoration-text-dark">
                   y4tepe@gmail.com
                 </a>
               </p>

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 
 export default function DatenschutzPage() {
   return (
-    <div className="pt-16">
+    <div className="pt-20 md:pt-24">
       <section className="py-24 md:py-32 bg-off-white">
         <div className="max-w-3xl mx-auto px-6 lg:px-8">
           <h1 className="text-4xl font-bold text-text-dark mb-2">Datenschutzerklärung</h1>
@@ -19,7 +19,7 @@ export default function DatenschutzPage() {
               <h2 className="text-lg font-semibold text-text-dark mb-2">1. Verantwortlicher</h2>
               <p>Yasin Tepe – NEON Webdesign & KI</p>
               <p>Egartstraße 2, 70771 Echterdingen</p>
-              <p>E-Mail: <a href="mailto:y4tepe@gmail.com" className="text-neon-dim hover:underline">y4tepe@gmail.com</a></p>
+              <p>E-Mail: <a href="mailto:y4tepe@gmail.com" className="font-medium text-text-dark underline decoration-neon decoration-2 underline-offset-4 hover:decoration-text-dark">y4tepe@gmail.com</a></p>
               <p>Telefon: +49 176 20170133</p>
             </div>
 
@@ -98,7 +98,7 @@ export default function DatenschutzPage() {
                   href="https://calendly.com/privacy"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-neon-dim hover:underline"
+                  className="font-medium text-text-dark underline decoration-neon decoration-2 underline-offset-4 hover:decoration-text-dark"
                 >
                   calendly.com/privacy
                 </a>
@@ -119,7 +119,7 @@ export default function DatenschutzPage() {
                   href="https://www.whatsapp.com/legal/privacy-policy"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-neon-dim hover:underline"
+                  className="font-medium text-text-dark underline decoration-neon decoration-2 underline-offset-4 hover:decoration-text-dark"
                 >
                   whatsapp.com/legal/privacy-policy
                 </a>
@@ -185,7 +185,7 @@ export default function DatenschutzPage() {
               </ul>
               <p className="leading-relaxed mt-3">
                 Zur Geltendmachung Ihrer Rechte wenden Sie sich bitte an:{' '}
-                <a href="mailto:y4tepe@gmail.com" className="text-neon-dim hover:underline">
+                <a href="mailto:y4tepe@gmail.com" className="font-medium text-text-dark underline decoration-neon decoration-2 underline-offset-4 hover:decoration-text-dark">
                   y4tepe@gmail.com
                 </a>
               </p>
