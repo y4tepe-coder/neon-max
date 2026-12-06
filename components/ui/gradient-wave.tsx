@@ -611,6 +611,7 @@ export function GradientWave({
       display: 'block',
     })
     containerRef.current.appendChild(canvas)
+    let io: IntersectionObserver | null = null
 
     try {
       const gradient = new Gradient(canvas, colors)
@@ -632,12 +633,25 @@ export function GradientWave({
       if (deform.noiseFlow !== undefined) vd.noiseFlow.value = deform.noiseFlow
       if (deform.noiseSeed !== undefined) vd.noiseSeed.value = deform.noiseSeed
 
-      if (isPlaying) gradient.start()
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (isPlaying) {
+        gradient.start()
+        // Reduced motion: keep a single still frame instead of a moving background.
+        if (reduce) requestAnimationFrame(() => requestAnimationFrame(() => gradient.stop()))
+      }
+      // Pause the WebGL loop while the hero is off-screen (battery / scroll performance).
+      if (!reduce && isPlaying && 'IntersectionObserver' in window && containerRef.current) {
+        io = new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting) { if (!gradient.isPlaying) gradient.start() } else gradient.stop()
+        })
+        io.observe(containerRef.current)
+      }
     } catch (error) {
       console.error('Failed to initialize gradient:', error)
     }
 
     return () => {
+      io?.disconnect()
       gradientRef.current?.stop()
       if (containerRef.current?.contains(canvas)) {
         containerRef.current.removeChild(canvas)
