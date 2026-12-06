@@ -22,20 +22,9 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
     <>
       <ScrollProgress />
       <Navbar />
-      <main>
-        {children}
-        {isMarketing && (
-        <div id="neon-abschluss" className="px-6 py-14 md:py-20 text-center">
-          <p className="text-off-white text-[clamp(2.15rem,6vw,4.75rem)] font-black leading-[1.08] tracking-tight text-balance">
-            Gemacht mit <span className="text-neon">Herz</span> im Ländle.
-          </p>
-        </div>
-        )}
-      </main>
+      <main>{children}</main>
       <Footer />
-      {isMarketing
-        ? <PreviewContactBadge label={isAutomation ? 'Automation anfragen' : 'Website anfragen'} />
-        : null}
+      {isMarketing ? <PreviewContactBadge label={isAutomation ? 'Analyse-Talk anfragen' : 'Gespräch anfragen'} /> : null}
     </>
   )
 }

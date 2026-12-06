@@ -1,31 +1,31 @@
 import Link from 'next/link'
-import { Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
 
 const footerLinks = [
   {
     title: 'Leistungen',
     links: [
-      { href: '/#leistungen', label: 'Alle Leistungen' },
       { href: '/#websites', label: 'Neue Website' },
       { href: '/#neuer-auftritt', label: 'Website erneuern' },
-      { href: '/#mobile-websites', label: 'Für Handy und Computer' },
-      { href: '/automationen/', label: 'Automationen' },
+      { href: '/#kontaktwege', label: 'Kontakt und Termine' },
+      { href: '/automationen', label: 'Automationen' },
     ],
   },
   {
-    title: 'Agentur',
+    title: 'NEON BW',
     links: [
-      { href: '/#ueber-neon', label: 'Über NEON' },
+      { href: '/#ueber-neon', label: 'Über NEON BW' },
+      { href: '/#ablauf', label: 'Ablauf' },
       { href: '/#projekte', label: 'Projekt' },
       { href: '/faq', label: 'Häufige Fragen' },
-      { href: '/#kontakt', label: 'Kontakt' },
+      { href: '/kontakt', label: 'Kontakt' },
       { href: '/kundenportal', label: 'Kundenportal' },
     ],
   },
   {
     title: 'Rechtliches',
     links: [
-      { href: '/impressum',   label: 'Impressum' },
+      { href: '/impressum', label: 'Impressum' },
       { href: '/datenschutz', label: 'Datenschutz' },
     ],
   },
@@ -33,73 +33,51 @@ const footerLinks = [
 
 export default function Footer() {
   return (
-    <footer className="neon-home-footer bg-dark-bg text-off-white">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Top */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 py-16 border-b border-dark-border">
-          {/* Brand */}
-          <div className="lg:col-span-2">
-            <Link href="/" className="flex items-center gap-1 mb-4">
-              <span className="text-2xl font-bold text-off-white">NEON</span>
-              <span className="text-2xl font-bold text-neon">.</span>
-              <span className="text-xs font-semibold uppercase tracking-widest text-neon/50 ml-1">BW</span>
+    <footer data-nav-theme="dark" className="relative overflow-hidden bg-[#0A0A0A] text-off-white">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="grid gap-12 py-16 md:grid-cols-12 md:py-20">
+          <div className="md:col-span-5">
+            <Link href="/" className="inline-flex items-baseline gap-0.5" aria-label="NEON BW – Startseite">
+              <span className="text-3xl font-extrabold tracking-tight">NEON</span>
+              <span className="text-3xl font-extrabold tracking-tight text-neon">.BW</span>
             </Link>
-            <p className="text-white/55 text-sm leading-relaxed max-w-xs mb-6">
-              Webdesign und Automationen aus Leinfelden-Echterdingen.
+            <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-white/55">
+              Websites für Gründer, Freelancer und Selbstständige. Und Automationen, wenn sie Zeit sparen.
             </p>
-            <div className="flex flex-col gap-3">
-              <a
-                href="mailto:y4tepe@gmail.com"
-                className="flex items-center gap-2.5 text-white/55 hover:text-neon transition-colors duration-200 text-sm cursor-pointer"
-              >
-                <Mail size={15} />
-                y4tepe@gmail.com
-              </a>
-              <a
-                href="tel:+4917620170133"
-                className="flex items-center gap-2.5 text-white/55 hover:text-neon transition-colors duration-200 text-sm cursor-pointer"
-              >
-                <Phone size={15} />
-                +49 176 20170133
-              </a>
-              <div className="flex items-center gap-2.5 text-white/55 text-sm">
-                <MapPin size={15} />
-                Region Stuttgart, Baden-Württemberg
-              </div>
-            </div>
+            <ul className="mt-8 flex flex-col gap-3 text-[15px]">
+              <li><a href="tel:+4917620170133" className="inline-flex items-center gap-3 text-white/70 transition-colors hover:text-neon"><Phone size={16} aria-hidden="true" /> +49 176 20 17 01 33</a></li>
+              <li><a href="mailto:y4tepe@gmail.com" className="inline-flex items-center gap-3 text-white/70 transition-colors hover:text-neon"><Mail size={16} aria-hidden="true" /> y4tepe@gmail.com</a></li>
+              <li className="inline-flex items-center gap-3 text-white/70"><MapPin size={16} aria-hidden="true" /> Leinfelden-Echterdingen, Region Stuttgart</li>
+            </ul>
           </div>
-
-          {/* Links */}
-          {footerLinks.map((group) => (
-            <div key={group.title}>
-              <p className="text-xs font-semibold uppercase tracking-widest text-white/35 mb-4">
-                {group.title}
-              </p>
-              <ul className="flex flex-col gap-3">
-                {group.links.map((link) => {
-                  const FooterLink = link.href.startsWith('https://') ? 'a' : Link
-                  return (
-                    <li key={link.href}>
-                      <FooterLink
-                        href={link.href}
-                        className="text-sm text-white/55 hover:text-white transition-colors duration-200"
-                      >
-                        {link.label}
-                      </FooterLink>
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 md:col-span-7">
+            {footerLinks.map((group) => (
+              <div key={group.title}>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/35">{group.title}</p>
+                <ul className="mt-5 flex flex-col gap-3">
+                  {group.links.map((l) => (
+                    <li key={l.href}>
+                      <Link href={l.href} className="text-[15px] text-white/65 transition-colors hover:text-white">{l.label}</Link>
                     </li>
-                  )
-                })}
-              </ul>
-            </div>
-          ))}
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* Bottom */}
-        <div className="flex flex-col md:flex-row justify-between items-center py-6 gap-4">
-          <p className="text-white/35 text-sm">
-            © {new Date().getFullYear()} NEON BW Webdesign. Alle Rechte vorbehalten.
+        <div className="border-t border-white/[0.08] py-10">
+          <p className="select-none text-balance text-[clamp(2.4rem,8vw,6.5rem)] font-extrabold leading-[0.95] tracking-[-0.05em] text-white/[0.92]">
+            Gemacht mit <span className="text-neon">Herz</span> im Ländle.
           </p>
-          <p className="text-white/25 text-sm">neon-bw.de</p>
+        </div>
+
+        <div className="flex flex-col gap-3 border-t border-white/[0.08] py-6 text-sm text-white/40 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} NEON BW Webdesign</p>
+          <Link href="/kontakt" className="inline-flex items-center gap-1.5 text-white/60 hover:text-neon">
+            Projekt anfragen <ArrowUpRight size={14} aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </footer>

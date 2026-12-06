@@ -1,330 +1,190 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, Phone, ChevronDown } from 'lucide-react'
-
-const leistungenItems = [
-  { href: '/#websites', label: 'Neue Website' },
-  { href: '/#neuer-auftritt', label: 'Website erneuern' },
-  { href: '/#mobile-websites', label: 'Für Handy und Computer' },
-  { href: '/#kontaktwege', label: 'Kontakt und Termine' },
-]
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { ArrowRight, Menu, Phone, X } from 'lucide-react'
+import { cn } from '@/lib/utils'
 
 const navLinks = [
-  { href: '/#fuer-wen', label: 'Für wen' },
+  { href: '/#leistungen', label: 'Leistungen' },
+  { href: '/#ablauf', label: 'Ablauf' },
   { href: '/#projekte', label: 'Projekt' },
-  { href: '/#ueber-neon', label: 'Über uns' },
+  { href: '/automationen', label: 'Automationen' },
+  { href: '/faq', label: 'FAQ' },
 ]
 
 export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [isDark, setIsDark] = useState(true)
-  const [isLeistungenOpen, setIsLeistungenOpen] = useState(false)
-  const [isMobileLeistungenOpen, setIsMobileLeistungenOpen] = useState(false)
-  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const pathname = usePathname()
-  const isAutomation = pathname.startsWith('/automationen')
-  const contactLabel = isAutomation ? 'Automation anfragen' : 'Website anfragen'
+  const clean = pathname.replace(/\/$/, '') || '/'
+  const isAutomation = clean === '/automationen'
+  const hasDarkHero = clean === '/' || isAutomation || clean === '/faq' || clean === '/kontakt'
+  const hasContactSection = clean === '/' || isAutomation || clean === '/kontakt' || clean === '/faq'
+  const contactHref = hasContactSection ? '#kontakt' : '/kontakt'
+  const contactLabel = isAutomation ? 'Analyse-Talk anfragen' : 'Gespräch anfragen'
+  const reduced = useReducedMotion()
 
-  const openLeistungen = () => {
-    if (closeTimer.current) clearTimeout(closeTimer.current)
-    setIsLeistungenOpen(true)
-  }
-  const scheduleCloseLeistungen = () => {
-    if (closeTimer.current) clearTimeout(closeTimer.current)
-    closeTimer.current = setTimeout(() => setIsLeistungenOpen(false), 120)
-  }
+  const [scrolled, setScrolled] = useState(false)
+  const [overHero, setOverHero] = useState(hasDarkHero)
+  const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY
-      setIsScrolled(scrollY > 20)
-      // Switch from dark to light nav after hero section (~100vh)
-      setIsDark(scrollY < window.innerHeight * 0.7)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12)
+      // pick the nav theme from the section currently under the bar (data-nav-theme="dark")
+      const hit = document
+        .elementsFromPoint(window.innerWidth / 2, 40)
+        .map((el) => (el as HTMLElement).closest('[data-nav-theme]'))
+        .find((el) => el && !el.closest('header'))
+      setOverHero(hit ? hit.getAttribute('data-nav-theme') === 'dark' : false)
     }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [hasDarkHero])
 
-    // Set initial dark state based on page
-    const isHeroPage = pathname === '/' || pathname.startsWith('/automationen')
-    setIsDark(isHeroPage && window.scrollY < window.innerHeight * 0.7)
+  useEffect(() => { setOpen(false) }, [pathname])
+  useEffect(() => {
+    document.documentElement.style.overflow = open ? 'hidden' : ''
+    return () => { document.documentElement.style.overflow = '' }
+  }, [open])
 
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [pathname])
-
-  const showDark = (pathname === '/' || isAutomation) && isDark && !isScrolled
+  const dark = overHero || open
 
   return (
     <>
-      <motion.header
-        initial={{ y: -10, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, ease: 'easeOut' }}
-        className={`neon-home-header fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-border-light'
-            : showDark
-            ? 'bg-transparent'
-            : 'bg-white/95 backdrop-blur-md shadow-sm border-b border-border-light'
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 md:h-18">
-            {/* Logo */}
-            <Link
-              href="/"
-              className="group flex items-center gap-1"
-              aria-label="NEON BW – Webdesign & Automation – Startseite"
-            >
-              <span
-                className={`text-[26px] font-black tracking-tight leading-none transition-colors duration-300 ease-out ${
-                  showDark
-                    ? 'text-off-white group-hover:text-neon'
-                    : 'text-text-dark group-hover:text-neon-dim'
-                }`}
-              >
-                NEON
-              </span>
-              <span
-                className={`text-[26px] font-black tracking-tight leading-none text-neon transition-colors duration-300 ease-out ${
-                  showDark ? 'group-hover:text-off-white' : 'group-hover:text-text-dark'
-                }`}
-              >
-                .BW
-              </span>
-              <div className="flex flex-col ml-1.5">
-                <span
-                  className={`text-[10px] font-bold uppercase tracking-[0.15em] leading-none transition-colors duration-300 ease-out ${
-                    showDark ? 'text-neon/70 group-hover:text-off-white' : 'text-neon-dim group-hover:text-text-dark'
-                  }`}
-                >
-                  Webdesign &amp; Automation
-                </span>
-              </div>
-            </Link>
+      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-5">
+        <motion.div
+          initial={reduced ? false : { y: -16, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className={cn(
+            'mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full pl-5 pr-2 transition-[background-color,border-color,box-shadow] duration-500 md:h-16 md:pl-6',
+            dark
+              ? scrolled || open
+                ? 'border border-white/10 bg-[#0d0d0d]/70 shadow-[0_10px_40px_-20px_rgba(0,0,0,.8)] backdrop-blur-xl'
+                : 'border border-white/[0.06] bg-white/[0.03] backdrop-blur-md'
+              : 'border border-black/[0.06] bg-off-white/80 shadow-[0_10px_40px_-24px_rgba(0,0,0,.35)] backdrop-blur-xl',
+          )}
+        >
+          <Link href="/" className="group flex items-baseline gap-0.5" aria-label="NEON BW – Startseite">
+            <span className={cn('text-[22px] font-extrabold leading-none tracking-tight transition-colors md:text-[24px]', dark ? 'text-off-white' : 'text-text-dark')}>
+              NEON
+            </span>
+            <span className={cn('text-[22px] font-extrabold leading-none tracking-tight md:text-[24px]', dark ? 'text-neon' : 'text-text-dark')}>
+              .BW
+            </span>
+            {!dark && <span className="ml-0.5 h-1.5 w-1.5 translate-y-[-1px] rounded-full bg-neon ring-1 ring-text-dark/10" aria-hidden="true" />}
+          </Link>
 
-            {/* Desktop nav */}
-            <nav className="hidden lg:flex items-center gap-5 xl:gap-8" role="navigation" aria-label="Hauptnavigation">
-              {navLinks.map((link) => (
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Hauptnavigation">
+            {navLinks.map((l) => {
+              const active = l.href === clean
+              return (
                 <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`text-sm font-medium transition-colors duration-200 ${
-                    pathname === link.href
-                      ? 'text-[#526b10]'
-                      : showDark
-                      ? 'text-white/70 hover:text-white'
-                      : 'text-text-muted hover:text-text-dark'
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              ))}
-
-              {/* Leistungen dropdown */}
-              <div
-                className="relative"
-                onMouseEnter={openLeistungen}
-                onMouseLeave={scheduleCloseLeistungen}
-              >
-                <Link
-                  href="/#leistungen"
-                  className={`flex items-center gap-1 text-sm font-medium transition-colors duration-200 ${
-                    pathname.startsWith('/leistungen')
-                      ? 'text-[#526b10]'
-                      : showDark
-                      ? 'text-white/70 hover:text-white'
-                      : 'text-text-muted hover:text-text-dark'
-                  }`}
-                  aria-haspopup="true"
-                  aria-expanded={isLeistungenOpen}
-                >
-                  Leistungen
-                  <ChevronDown
-                    size={14}
-                    className={`transition-transform duration-200 ${isLeistungenOpen ? 'rotate-180' : ''}`}
-                  />
-                </Link>
-
-                <AnimatePresence>
-                  {isLeistungenOpen && (
-                    <motion.div
-                      initial={{ opacity: 0, y: -6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.15, ease: 'easeOut' }}
-                      className="absolute right-0 top-full pt-3 w-64"
-                      role="menu"
-                    >
-                      <div className="bg-white border border-border-light rounded-2xl shadow-lg py-2 overflow-hidden">
-                        {leistungenItems.map((item) => (
-                          <Link
-                            key={item.href}
-                            href={item.href}
-                            onClick={() => setIsLeistungenOpen(false)}
-                            className="block px-5 py-2.5 text-sm font-medium text-text-muted hover:text-text-dark hover:bg-warm-gray transition-colors duration-150"
-                            role="menuitem"
-                          >
-                            {item.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </motion.div>
+                  key={l.href}
+                  href={l.href}
+                  aria-current={active ? 'page' : undefined}
+                  className={cn(
+                    'relative rounded-full px-4 py-2 text-sm font-medium transition-colors',
+                    dark ? 'text-white/70 hover:text-white' : 'text-text-muted hover:text-text-dark',
+                    active && (dark ? 'bg-white/10 text-white' : 'bg-text-dark/[0.06] text-text-dark'),
                   )}
-                </AnimatePresence>
-              </div>
+                >
+                  {l.label}
+                </Link>
+              )
+            })}
+          </nav>
 
-              <Link
-                href="/automationen/"
-                aria-current={isAutomation ? 'page' : undefined}
-                className={`text-sm font-bold transition-colors duration-200 ${
-                  showDark ? 'text-neon hover:text-off-white' : 'text-[#526b10] hover:text-text-dark'
-                }`}
-              >
-                Automationen
-              </Link>
-            </nav>
-
-            {/* Desktop CTA */}
-            <div className="hidden lg:flex items-center gap-4">
-              <a
-                href="tel:+4917620170133"
-                className={`flex items-center gap-2 text-sm font-medium transition-colors duration-200 ${
-                  showDark ? 'text-white/70 hover:text-white' : 'text-text-muted hover:text-text-dark'
-                }`}
-                aria-label="Jetzt anrufen"
-              >
-                <Phone size={15} />
-                +49 176 20170133
-              </a>
-              <Link
-                href="#kontakt"
-                className="bg-neon text-text-dark text-sm font-semibold px-5 py-2.5 rounded-full
-                           hover:bg-neon-dim transition-all duration-200 cursor-pointer"
-              >
-                {contactLabel}
-              </Link>
-            </div>
-
-            {/* Mobile menu button */}
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className={`neon-home-menu-toggle lg:hidden p-2 rounded-lg transition-colors duration-200 cursor-pointer ${
-                showDark
-                  ? 'text-white/70 hover:text-white hover:bg-white/10'
-                  : 'text-text-muted hover:text-text-dark hover:bg-warm-gray'
-              }`}
-              aria-label={isMenuOpen ? 'Menü schließen' : 'Menü öffnen'}
-              aria-expanded={isMenuOpen}
+          <div className="flex items-center gap-1.5">
+            <a
+              href="tel:+4917620170133"
+              aria-label="Anrufen: +49 176 20 17 01 33"
+              className={cn(
+                'hidden h-10 items-center gap-2 rounded-full px-3.5 text-sm font-medium transition-colors md:inline-flex',
+                dark ? 'text-white/75 hover:bg-white/10 hover:text-white' : 'text-text-muted hover:bg-text-dark/[0.05] hover:text-text-dark',
+              )}
             >
-              {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
+              <Phone size={15} aria-hidden="true" />
+              <span className="hidden xl:inline">0176 20 17 01 33</span>
+            </a>
+            <Link
+              href={contactHref}
+              className="group hidden h-10 items-center gap-2 rounded-full bg-neon pl-4 pr-1.5 text-sm font-semibold text-text-dark shadow-[0_6px_24px_-8px_rgba(197,247,79,.7)] transition-colors hover:bg-neon-dim sm:inline-flex"
+            >
+              {contactLabel}
+              <span className="grid h-7 w-7 place-items-center rounded-full bg-text-dark text-neon transition-transform duration-300 group-hover:translate-x-0.5">
+                <ArrowRight size={14} strokeWidth={2.4} aria-hidden="true" />
+              </span>
+            </Link>
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-label={open ? 'Menü schließen' : 'Menü öffnen'}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              className={cn(
+                'grid h-11 w-11 place-items-center rounded-full transition-colors lg:hidden',
+                dark ? 'text-off-white hover:bg-white/10' : 'text-text-dark hover:bg-text-dark/[0.06]',
+              )}
+            >
+              {open ? <X size={21} /> : <Menu size={21} />}
             </button>
           </div>
-        </div>
-      </motion.header>
+        </motion.div>
+      </header>
 
-      {/* Mobile menu */}
       <AnimatePresence>
-        {isMenuOpen && (
+        {open && (
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="neon-home-menu fixed inset-x-0 top-16 z-40 bg-white border-b border-border-light shadow-lg lg:hidden"
+            id="mobile-menu"
+            initial={reduced ? { opacity: 0 } : { opacity: 0, clipPath: 'circle(0% at 92% 4%)' }}
+            animate={reduced ? { opacity: 1 } : { opacity: 1, clipPath: 'circle(150% at 92% 4%)' }}
+            exit={reduced ? { opacity: 0 } : { opacity: 0, clipPath: 'circle(0% at 92% 4%)' }}
+            transition={{ duration: 0.55, ease: [0.65, 0, 0.25, 1] }}
+            className="fixed inset-0 z-40 overflow-y-auto bg-[#0A0A0A] px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-28 lg:hidden"
           >
-            <nav className="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-4" aria-label="Mobiles Hauptmenü">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setIsMenuOpen(false)}
-                  className={`text-base font-medium py-2 border-b border-border-light/50 transition-colors duration-200 ${
-                    pathname === link.href ? 'text-[#526b10]' : 'text-text-muted hover:text-text-dark'
-                  }`}
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse 80% 50% at 80% 0%, rgba(74,122,16,.45), transparent 70%)' }} />
+            <nav className="relative flex flex-col" aria-label="Mobiles Menü">
+              {[{ href: '/', label: 'Start' }, ...navLinks, { href: '/kontakt', label: 'Kontakt' }].map((l, i) => (
+                <motion.div
+                  key={l.href}
+                  initial={reduced ? false : { opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: reduced ? 0 : 0.12 + i * 0.045, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                 >
-                  {link.label}
-                </Link>
+                  <Link
+                    href={l.href}
+                    onClick={() => setOpen(false)}
+                    className="flex items-center justify-between border-b border-white/[0.08] py-4 text-[1.65rem] font-semibold tracking-tight text-off-white active:text-neon"
+                  >
+                    {l.label}
+                    <ArrowRight size={20} className="text-white/30" aria-hidden="true" />
+                  </Link>
+                </motion.div>
               ))}
-
-              {/* Leistungen — collapsible group */}
-              <div className="border-b border-border-light/50">
-                <button
-                  type="button"
-                  onClick={() => setIsMobileLeistungenOpen((v) => !v)}
-                  className={`w-full flex items-center justify-between text-base font-medium py-2 transition-colors duration-200 ${
-                    pathname.startsWith('/leistungen') ? 'text-[#526b10]' : 'text-text-muted hover:text-text-dark'
-                  }`}
-                  aria-expanded={isMobileLeistungenOpen}
-                >
-                  Leistungen
-                  <ChevronDown
-                    size={18}
-                    className={`transition-transform duration-200 ${isMobileLeistungenOpen ? 'rotate-180' : ''}`}
-                  />
-                </button>
-                <AnimatePresence initial={false}>
-                  {isMobileLeistungenOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.2, ease: 'easeOut' }}
-                      className="overflow-hidden"
-                    >
-                      <div className="pl-3 pb-2 flex flex-col">
-                        <Link
-                          href="/#leistungen"
-                          onClick={() => setIsMenuOpen(false)}
-                          className="text-sm font-medium py-2 text-text-muted hover:text-text-dark"
-                        >
-                          Übersicht
-                        </Link>
-                        {leistungenItems.map((item) => (
-                          <Link
-                            key={item.href}
-                            href={item.href}
-                            onClick={() => setIsMenuOpen(false)}
-                            className="text-sm font-medium py-2 text-text-muted hover:text-text-dark"
-                          >
-                            {item.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-
+            </nav>
+            <motion.div
+              initial={reduced ? false : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: reduced ? 0 : 0.45, duration: 0.45 }}
+              className="relative mt-10 flex flex-col gap-3"
+            >
               <Link
-                href="/automationen/"
-                aria-current={isAutomation ? 'page' : undefined}
-                onClick={() => setIsMenuOpen(false)}
-                className="text-base font-bold py-2 border-b border-border-light/50 text-[#526b10] hover:text-text-dark transition-colors duration-200"
-              >
-                Automationen
-              </Link>
-
-              <a
-                href="tel:+4917620170133"
-                onClick={() => setIsMenuOpen(false)}
-                className="flex items-center gap-2 text-base font-medium py-2 border-b border-border-light/50 text-text-muted hover:text-text-dark transition-colors duration-200"
-              >
-                <Phone size={17} />
-                +49 176 20170133
-              </a>
-              <Link
-                href="#kontakt"
-                onClick={() => setIsMenuOpen(false)}
-                className="mt-2 w-full text-center bg-neon text-text-dark font-semibold px-6 py-3 rounded-full
-                           hover:bg-neon-dim transition-all duration-200 cursor-pointer"
+                href={contactHref}
+                onClick={() => setOpen(false)}
+                className="flex h-14 items-center justify-center gap-2 rounded-full bg-neon text-base font-semibold text-text-dark"
               >
                 {contactLabel}
+                <ArrowRight size={18} aria-hidden="true" />
               </Link>
-            </nav>
+              <a href="tel:+4917620170133" className="flex h-14 items-center justify-center gap-2 rounded-full border border-white/15 text-base font-semibold text-off-white">
+                <Phone size={17} aria-hidden="true" /> 0176 20 17 01 33
+              </a>
+              <p className="mt-4 text-center text-sm text-white/45">NEON BW · Leinfelden-Echterdingen</p>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

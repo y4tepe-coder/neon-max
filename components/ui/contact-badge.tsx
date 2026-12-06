@@ -1,28 +1,37 @@
 'use client'
 
-import { Calendar } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ArrowRight } from 'lucide-react'
 
-export function PreviewContactBadge({ label = "Website anfragen" }: { label?: string }) {
+/** Floating CTA for phones: appears after the hero, hides again at the contact section. */
+export function PreviewContactBadge({ label = 'Gespräch anfragen' }: { label?: string }) {
+  const [show, setShow] = useState(false)
+  useEffect(() => {
+    const onScroll = () => {
+      const kontakt = document.getElementById('kontakt')
+      const nearContact = kontakt ? kontakt.getBoundingClientRect().top < window.innerHeight * 0.9 : false
+      const deck = document.getElementById('ablauf')
+      const r = deck?.getBoundingClientRect()
+      const inDeck = r ? r.top < window.innerHeight * 0.5 && r.bottom > window.innerHeight * 0.5 : false
+      setShow(window.scrollY > window.innerHeight * 0.8 && !nearContact && !inDeck)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
   return (
-      <a
-        href="#kontakt"
-        aria-label={label}
-        className="group fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-3 sm:right-5 z-40 flex items-center gap-2 overflow-hidden
-                   rounded-full bg-neon px-5 py-3 text-sm font-semibold text-text-dark
-                   shadow-[0_8px_24px_rgba(197,247,79,0.35)]
-                   transition-all duration-300 ease-out
-                   hover:shadow-[0_10px_32px_rgba(197,247,79,0.55)] hover:-translate-y-0.5
-                   active:scale-95 cursor-pointer"
-      >
-        <Calendar size={16} strokeWidth={2.5} className="shrink-0" />
-        <span className="relative z-10">{label}</span>
-        {/* Shine sweep — plays on hover */}
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/2
-                     bg-gradient-to-r from-transparent via-white/70 to-transparent
-                     opacity-0 group-hover:opacity-100 group-hover:animate-shine"
-        />
-      </a>
+    <a
+      href="#kontakt"
+      aria-label={label}
+      tabIndex={show ? 0 : -1}
+      className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-40 flex h-14 -translate-x-1/2 items-center gap-3 whitespace-nowrap rounded-full bg-neon pl-6 pr-2 text-[15px] font-semibold text-text-dark shadow-[0_16px_40px_-12px_rgba(197,247,79,.7),0_0_0_1px_rgba(0,0,0,.08)] transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)] md:hidden ${
+        show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-24 opacity-0'
+      }`}
+    >
+      {label}
+      <span className="grid h-10 w-10 place-items-center rounded-full bg-text-dark text-neon">
+        <ArrowRight size={17} strokeWidth={2.4} aria-hidden="true" />
+      </span>
+    </a>
   )
 }
