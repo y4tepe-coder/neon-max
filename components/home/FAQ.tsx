@@ -1,69 +1,54 @@
 'use client'
 
-import { useState, useRef, type ReactNode } from 'react'
+// Layout after 21st.dev "Centered Accordion FAQ" (faqs-01) by ln-dev7
+// https://21st.dev/@ln-dev7/components/faqs-01 – centered headline, accordion list, contact callout.
+import { useId, useState, type ReactNode } from 'react'
 import Link from 'next/link'
-import { motion, useInView } from 'framer-motion'
-import { Plus, Minus } from 'lucide-react'
+import { ArrowRight, MessageCircleQuestion, Plus } from 'lucide-react'
+import { Eyebrow, Reveal } from '@/components/premium/Reveal'
+import { cn } from '@/lib/utils'
 
 const faqs = [
-  {
-    question: 'Bauen Sie auch kleine Websites?',
-    answer:
-      'Ja. Wir richten den Umfang danach aus, was Sie zeigen möchten und was Ihre Kunden wissen müssen.',
-  },
-  {
-    question: 'Was kostet meine Website?',
-    answer:
-      'Der Preis hängt davon ab, wie viele Seiten Sie brauchen und ob Funktionen wie eine Terminbuchung dazukommen. Sie erhalten ein Angebot, sobald klar ist, was Sie brauchen.',
-  },
-  {
-    question: 'Muss ich schon Texte und Bilder haben?',
-    answer:
-      'Nein. Eine kurze Beschreibung Ihres Angebots reicht für den Anfang. Wir klären, was schon da ist und welche Texte oder Bilder noch fehlen.',
-  },
-  {
-    question: 'Kann ich meine Website vorher sehen?',
-    answer:
-      'Ja. Sie bekommen eine Vorschau und können Änderungen besprechen. Online geht die Website erst nach Ihrer Freigabe.',
-  },
-  {
-    question: 'Kann ich später Texte oder Bilder selbst ändern?',
-    answer:
-      'Wenn Sie Texte und Bilder selbst ändern möchten, können wir das von Anfang an einplanen.',
-  },
+  { question: 'Bauen Sie auch kleine Websites?', answer: 'Ja. Der Umfang richtet sich danach, was Sie zeigen möchten und was Ihre Kundinnen und Kunden für eine Anfrage wissen müssen. Eine kleine, klare Website ist oft der bessere Start.' },
+  { question: 'Was kostet meine Website?', answer: 'Der Preis hängt davon ab, wie viele Seiten Sie brauchen und ob Funktionen wie eine Terminbuchung dazukommen. Sie erhalten ein Angebot, sobald klar ist, was Sie brauchen.' },
+  { question: 'Muss ich schon Texte und Bilder haben?', answer: 'Nein. Eine kurze Beschreibung Ihres Angebots reicht für den Anfang. Wir klären gemeinsam, was schon da ist und welche Texte oder Bilder noch fehlen.' },
+  { question: 'Kann ich meine Website vorher sehen?', answer: 'Ja. Sie bekommen eine Vorschau und können Änderungen besprechen. Online geht die Website erst nach Ihrer Freigabe.' },
+  { question: 'Kann ich später Texte oder Bilder selbst ändern?', answer: 'Wenn Sie Texte und Bilder selbst ändern möchten, planen wir das von Anfang an ein.' },
+  { question: 'Brauche ich Automationen zwingend zur Website?', answer: 'Nein. Die Website steht für sich. Automationen kommen nur dazu, wenn sie Ihnen im Alltag wirklich Zeit sparen.' },
 ]
 
-export function FAQItem({ question, answer }: { question: string; answer: ReactNode }) {
-  const [isOpen, setIsOpen] = useState(false)
-
+export function FAQItem({ question, answer, defaultOpen = false }: { question: string; answer: ReactNode; defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(defaultOpen)
+  const id = useId()
   return (
-    <div className="border-b border-border-light last:border-0">
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-start justify-between gap-4 py-5 text-left cursor-pointer
-                   hover:text-neon-dim transition-colors duration-200
-                   focus-visible:outline-none focus-visible:text-neon-dim"
-        aria-expanded={isOpen}
-      >
-        <span className="text-text-dark font-semibold text-base leading-snug">{question}</span>
-        <span className="shrink-0 mt-0.5 w-6 h-6 rounded-full bg-warm-gray flex items-center justify-center transition-colors duration-200">
-          {isOpen ? (
-            <Minus size={14} className="text-neon-dim" aria-hidden="true" />
-          ) : (
-            <Plus size={14} className="text-text-muted" aria-hidden="true" />
-          )}
-        </span>
-      </button>
-
-      {/* CSS grid trick: no JS-driven height animation → no lag */}
+    <div className="border-b border-text-dark/[0.08] last:border-0">
+      <h3>
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls={id}
+          className="group flex w-full items-center justify-between gap-6 py-5 text-left md:py-6"
+        >
+          <span className="text-base font-semibold leading-snug text-text-dark md:text-lg">{question}</span>
+          <span
+            className={cn(
+              'grid h-9 w-9 shrink-0 place-items-center rounded-full border transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)]',
+              open ? 'rotate-45 border-text-dark bg-text-dark text-neon' : 'border-text-dark/15 text-text-dark group-hover:border-text-dark/40',
+            )}
+          >
+            <Plus size={16} strokeWidth={2.4} aria-hidden="true" />
+          </span>
+        </button>
+      </h3>
       <div
-        className="grid transition-all duration-200 ease-in-out"
-        style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}
+        id={id}
+        role="region"
+        className="grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(.16,1,.3,1)]"
+        style={{ gridTemplateRows: open ? '1fr' : '0fr', opacity: open ? 1 : 0 }}
       >
         <div className="overflow-hidden">
-          <div className="text-text-muted text-sm leading-relaxed pb-5 pr-8">
-            {answer}
-          </div>
+          <div className="pb-6 pr-12 text-[15px] leading-relaxed text-text-muted md:text-base">{answer}</div>
         </div>
       </div>
     </div>
@@ -71,60 +56,38 @@ export function FAQItem({ question, answer }: { question: string; answer: ReactN
 }
 
 export default function FAQ() {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: '-80px' })
-
   return (
-    <section id="fragen" className="section-pad bg-off-white" aria-labelledby="faq-heading">
-      <div className="container-xl">
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
-          {/* Left header */}
-          <motion.div
-            ref={ref}
-            initial={{ opacity: 0, y: 24 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-2"
-          >
-            <h2
-              id="faq-heading"
-              className="heading-section text-text-dark mb-5 text-balance"
-            >
-              Häufige Fragen
-            </h2>
-            <p className="mt-4 text-text-muted text-sm">
-              Noch Fragen?{' '}
-              <a
-                href="#kontakt"
-                className="text-neon-dim font-semibold underline underline-offset-4 hover:text-text-dark"
-              >
-                Kontakt aufnehmen
-              </a>
-            </p>
-            <p className="mt-3 text-text-muted text-sm">
-              <Link
-                href="/faq"
-                className="text-neon-dim font-semibold underline underline-offset-4 hover:text-text-dark"
-              >
-                Alle Fragen ansehen
-              </Link>
-            </p>
-          </motion.div>
+    <section id="fragen" className="bg-off-white py-24 md:py-32" aria-labelledby="faq-heading">
+      <div className="mx-auto max-w-3xl px-5 sm:px-8">
+        <Reveal className="text-center">
+          <Eyebrow>FAQ</Eyebrow>
+          <h2 id="faq-heading" className="mt-6 text-balance text-[2.3rem] font-bold leading-[1.02] tracking-[-0.035em] text-text-dark sm:text-5xl">
+            Häufige Fragen
+          </h2>
+          <p className="mx-auto mt-4 max-w-lg text-lg text-text-muted">Kurze Antworten auf das, was Gründer und Freelancer am häufigsten wissen wollen.</p>
+        </Reveal>
 
-          {/* Right FAQ list */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="lg:col-span-3"
-          >
-            <div className="bg-white rounded-2xl px-6 py-2 border border-border-light">
-              {faqs.map((faq) => (
-                <FAQItem key={faq.question} question={faq.question} answer={faq.answer} />
-              ))}
+        <Reveal delay={0.1} className="mt-12 rounded-[28px] border border-text-dark/[0.07] bg-white px-6 shadow-[0_30px_60px_-45px_rgba(0,0,0,.35)] md:px-9">
+          {faqs.map((f, i) => (
+            <FAQItem key={f.question} question={f.question} answer={f.answer} defaultOpen={i === 0} />
+          ))}
+        </Reveal>
+
+        <Reveal delay={0.15} className="mt-5 flex flex-col gap-4 rounded-[24px] border border-text-dark/[0.07] bg-warm-gray p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div className="flex items-center gap-4">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-text-dark text-neon">
+              <MessageCircleQuestion size={19} aria-hidden="true" />
+            </span>
+            <div>
+              <p className="font-semibold text-text-dark">Ihre Frage ist nicht dabei?</p>
+              <p className="text-sm text-text-muted">Alle Antworten auf einer Seite – oder fragen Sie mich direkt.</p>
             </div>
-          </motion.div>
-        </div>
+          </div>
+          <Link href="/faq" className="group inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-text-dark px-5 text-sm font-semibold text-off-white transition-colors hover:bg-black">
+            Alle Fragen ansehen
+            <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+          </Link>
+        </Reveal>
       </div>
     </section>
   )

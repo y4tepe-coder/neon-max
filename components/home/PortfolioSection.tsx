@@ -1,163 +1,93 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { ArrowRight, ExternalLink } from 'lucide-react'
-import { ContainerScroll } from '@/components/ui/container-scroll-animation'
+import { ArrowUpRight, Calculator, CalendarCheck, Globe2 } from 'lucide-react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { useRef } from 'react'
+import { BorderBeam } from '@/components/ui/border-beam'
+import { Eyebrow, Reveal } from '@/components/premium/Reveal'
+import { OrbitCTA } from '@/components/ui/orbit-cta'
 
 const project = {
   name: 'EnVT Energieberatung',
-  category: 'Energieberatung',
-  description:
-    'Besucher können ihren Energiebedarf berechnen und direkt einen Termin buchen.',
-  tags: ['Website', 'Terminbuchung', 'Energierechner'],
+  category: 'Energieberatung · Region Stuttgart',
+  description: 'Website für eine Energieberatung: Besucher können ihren Energiebedarf berechnen und direkt einen Termin buchen.',
+  features: [
+    { icon: Globe2, label: 'Website' },
+    { icon: CalendarCheck, label: 'Terminbuchung' },
+    { icon: Calculator, label: 'Energierechner' },
+  ],
   href: 'https://lavender-oryx-218223.hostingersite.com',
-} as const
+}
 
 export default function PortfolioSection() {
+  const ref = useRef<HTMLDivElement>(null)
+  const reduced = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
+  const rotateX = useTransform(scrollYProgress, [0, 0.45], reduced ? [0, 0] : [18, 0])
+  const scale = useTransform(scrollYProgress, [0, 0.45], reduced ? [1, 1] : [0.92, 1])
+  const y = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [40, -40])
+
   return (
-    <section id="projekte" className="neon-home-portfolio bg-warm-gray py-24 md:py-32" aria-labelledby="portfolio-heading">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="neon-portfolio-preview">
-          <ContainerScroll
-            titleComponent={
-              <div className="neon-portfolio-title text-left max-w-3xl mx-auto">
-                <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-neon-dim mb-4">
-                  Live-Projekt
-                </span>
-                <h2
-                  id="portfolio-heading"
-                  className="text-3xl md:text-5xl lg:text-6xl font-black tracking-tight text-text-dark leading-tight mb-5"
-                >
-                  EnVT Energieberatung
-                </h2>
-                <p className="text-text-muted text-base md:text-lg leading-relaxed">
-                  Website für eine Energieberatung.
-                </p>
-              </div>
-            }
-          >
-            {/* Browser-Chrome */}
-            <div className="flex items-center gap-2 px-2.5 md:px-4 py-1.5 md:py-3 bg-zinc-800 border-b border-zinc-700">
-              <span className="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-red-500/70" />
-              <span className="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-yellow-500/70" />
-              <span className="w-2 h-2 md:w-2.5 md:h-2.5 rounded-full bg-green-500/70" />
-              <div className="ml-2 md:ml-3 flex-1 h-5 md:h-6 rounded bg-zinc-700/60 flex items-center px-2 md:px-3 min-w-0">
-                <span className="text-[9px] md:text-xs text-zinc-300 font-mono tracking-wide truncate">
-                  {project.name} · Live-Projekt
-                </span>
-              </div>
-              <a
-                href={project.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Live-Projekt öffnen: ${project.name}`}
-                className="neon-project-chrome-action inline-flex items-center gap-1 text-[10px] md:text-xs font-semibold text-neon hover:text-neon-dim transition-colors shrink-0"
-              >
-                <ExternalLink size={11} aria-hidden="true" />
-                <span className="hidden sm:inline">Öffnen</span>
-              </a>
-            </div>
-
-            {/* Vorschau — Desktop: Live-Iframe. Mobile: CTA-Karte (Iframe ist auf
-                Mobile-Browsern unzuverlässig: Memory-Limits, third-party-Restrictions). */}
-            <div className="neon-project-window relative h-[calc(100%-1.75rem)] md:h-[calc(100%-2.75rem)] bg-white overflow-hidden">
-              {/* Desktop: echtes Iframe */}
-              <iframe
-                src={project.href}
-                title={`Live-Vorschau ${project.name}`}
-                loading="lazy"
-                className="hidden md:block absolute inset-0 w-full h-full border-0"
-                sandbox="allow-scripts allow-same-origin"
-                referrerPolicy="no-referrer"
-              />
-
-              {/* Mobile: Vorschau-Karte mit CTA */}
-              <div
-                className="absolute inset-0 flex flex-col items-center justify-center text-center px-5 py-6 md:hidden"
-                style={{
-                  background:
-                    'linear-gradient(135deg, #0e2a18 0%, #0a1a0f 100%)',
-                }}
-              >
-                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-neon/80 mb-3">
-                  {project.category}
-                </span>
-                <h4 className="text-2xl font-black text-white leading-tight mb-2">
-                  {project.name}
-                </h4>
-                <p className="text-white/60 text-xs mb-5 max-w-[18rem]">
-                  Mit Terminbuchung und Energierechner
-                </p>
-                <a
-                  href={project.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-neon text-text-dark text-sm font-bold px-5 py-2.5 rounded-full shadow-[0_8px_24px_-6px_rgba(197,247,79,0.5)] active:scale-95 transition-transform"
-                >
-                  <ExternalLink size={14} />
-                  Website öffnen
-                </a>
-                <span className="mt-4 text-[10px] text-white/40 uppercase tracking-[0.2em]">
-                  Live-Vorschau
-                </span>
-              </div>
-            </div>
-          </ContainerScroll>
+    <section id="projekte" data-nav-theme="dark" className="relative overflow-hidden bg-[#0A0A0A] py-24 text-off-white md:py-32" aria-labelledby="portfolio-heading">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse 70% 50% at 50% 100%, rgba(74,122,16,.35), transparent 70%)' }} />
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <Reveal className="lg:col-span-7">
+            <Eyebrow dark>Referenz</Eyebrow>
+            <h2 id="portfolio-heading" className="mt-6 text-balance text-[2.3rem] font-bold leading-[1.02] tracking-[-0.035em] sm:text-5xl md:text-6xl">
+              Live-Projekt: <span className="text-neon">EnVT Energieberatung.</span>
+            </h2>
+          </Reveal>
+          <Reveal delay={0.1} className="lg:col-span-5">
+            <p className="text-pretty text-lg leading-relaxed text-white/65">{project.description}</p>
+          </Reveal>
         </div>
 
-        {/* Projektbeschreibung */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, ease: 'easeOut' }}
-          className="neon-project-meta -mt-8 md:-mt-16 max-w-4xl mx-auto bg-white rounded-2xl border border-border-light shadow-sm p-6 md:p-8"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-2">
-            <span className="inline-block text-xs font-bold uppercase tracking-widest text-neon-dim">
-              {project.category}
-            </span>
-            <span className="flex items-center gap-1.5 bg-neon text-text-dark text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
-              <span className="w-1.5 h-1.5 rounded-full bg-text-dark animate-pulse" />
-              Live
-            </span>
-          </div>
+        <div ref={ref} className="mt-12 [perspective:1600px] md:mt-16">
+          <motion.div style={{ rotateX, scale, y }} className="relative mx-auto max-w-6xl origin-bottom">
+            <a
+              href={project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.name} live ansehen (öffnet in neuem Tab)`}
+              className="group relative block rounded-[28px] border border-white/10 bg-[#121212] p-2 shadow-[0_80px_140px_-60px_rgba(0,0,0,1)] md:p-3"
+            >
+              <BorderBeam size={260} duration={12} />
+              <div className="flex items-center gap-2 px-3 pb-3 pt-1.5 md:px-4">
+                <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                <span className="ml-3 hidden h-7 flex-1 items-center rounded-full bg-white/[0.05] px-4 text-xs text-white/50 sm:flex">{project.name} · Live-Projekt</span>
+                <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-neon px-3 py-1 text-xs font-bold text-text-dark sm:ml-3">
+                  Live ansehen <ArrowUpRight size={14} className="transition-transform duration-300 group-hover:rotate-45" aria-hidden="true" />
+                </span>
+              </div>
+              <div className="relative overflow-hidden rounded-[20px]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/projekte/envt-desktop.jpg" alt={`Startseite ${project.name}`} width={1440} height={810} loading="lazy" className="hidden aspect-[16/9] w-full object-cover object-top transition-transform duration-[1.2s] ease-out group-hover:scale-[1.02] sm:block" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/projekte/envt-mobile.jpg" alt={`Startseite ${project.name} auf dem Handy`} width={780} height={975} loading="lazy" className="block aspect-[4/5] w-full object-cover object-top sm:hidden" />
+              </div>
+            </a>
+          </motion.div>
+        </div>
 
-          <h3 className="text-xl md:text-2xl font-bold text-text-dark mb-2">
-            {project.name}
-          </h3>
-          <p className="text-text-muted text-sm md:text-base leading-relaxed mb-4">
-            {project.description}
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <span
-                key={tag}
-                className="text-xs font-medium px-2.5 py-1 rounded-full bg-warm-gray text-text-muted border border-border-light"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, ease: 'easeOut', delay: 0.2 }}
-          className="mt-12 text-center"
-        >
-          <p className="text-text-muted text-sm mb-4">Ihr Projekt könnte hier stehen.</p>
-          <a
-            href="#kontakt"
-            className="inline-flex items-center gap-2 bg-text-dark text-off-white text-sm font-semibold px-6 py-3 rounded-full hover:bg-text-dark/80 transition-all duration-200"
-          >
-            Website anfragen
-            <ArrowRight size={16} />
-          </a>
-        </motion.div>
+        <div className="mx-auto mt-10 grid max-w-6xl gap-4 md:mt-14 md:grid-cols-3">
+          <Reveal className="rounded-[24px] border border-white/[0.08] bg-white/[0.03] p-6 md:col-span-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/45">{project.category}</p>
+            <ul className="mt-4 flex flex-wrap gap-2.5">
+              {project.features.map(({ icon: Icon, label }) => (
+                <li key={label} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-medium text-off-white">
+                  <Icon size={15} className="text-neon" aria-hidden="true" /> {label}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal delay={0.1} className="flex flex-col justify-between gap-5 rounded-[24px] bg-neon p-6 text-text-dark">
+            <p className="text-xl font-bold leading-snug tracking-tight">Ihr Projekt könnte das nächste sein.</p>
+            <OrbitCTA href="#kontakt" variant="dark" size="md" className="self-start">Gespräch anfragen</OrbitCTA>
+          </Reveal>
+        </div>
       </div>
     </section>
   )

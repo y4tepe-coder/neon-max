@@ -1,63 +1,45 @@
 'use client'
 
-import { motion, useInView } from 'framer-motion'
-import { useRef } from 'react'
-import Link from 'next/link'
-import { Phone } from 'lucide-react'
-import { HandWrittenTitle } from '@/components/ui/hand-writing-text'
+import { Mail, MapPin } from 'lucide-react'
 import ContactMessageForm from './ContactMessageForm'
+import { RadialLines } from '@/components/ui/radial-lines'
+import { GlossyCallButton } from '@/components/ui/glossy-call-button'
+import { Eyebrow, Reveal } from '@/components/premium/Reveal'
 
-export default function ClosingCTA({ automation = false }: { automation?: boolean }) {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: '-80px' })
-
+export default function ClosingCTA({ automation = false, headingLevel = 2 }: { automation?: boolean; headingLevel?: 1 | 2 }) {
+  const H = headingLevel === 1 ? 'h1' : 'h2'
   return (
-    <section id="kontakt" className="neon-home-contact py-16 md:py-24 bg-dark-bg overflow-hidden relative" aria-label={automation ? 'Kontakt für Automationen' : 'Kontakt zu NEON BW'}>
-      {/* Background accent */}
-      <div
-        className="absolute inset-0 opacity-5"
-        style={{
-          backgroundImage: `
-            linear-gradient(rgba(197,247,79,0.1) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(197,247,79,0.1) 1px, transparent 1px)
-          `,
-          backgroundSize: '80px 80px',
-        }}
-        aria-hidden="true"
-      />
-      <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full blur-3xl opacity-5 pointer-events-none"
-        style={{ background: 'radial-gradient(circle, #C5F74F 0%, transparent 70%)' }}
-        aria-hidden="true"
-      />
-
-      <div className="container-xl relative z-10" ref={ref}>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-          className="text-center max-w-3xl mx-auto"
-        >
-          <p className="text-neon text-sm font-semibold uppercase tracking-widest">
-            {automation ? 'Kontakt für Automationen' : 'Kontakt zu NEON BW'}
+    <section id="kontakt" data-nav-theme="dark" className="relative isolate overflow-hidden bg-[#0A0A0A] py-24 text-off-white md:py-32" aria-labelledby="kontakt-heading">
+      <RadialLines className="-z-10 opacity-70" count={120} color="rgba(197,247,79,0.16)" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{ background: 'radial-gradient(ellipse 50% 40% at 50% 45%, rgba(74,122,16,.35), transparent 70%)' }} />
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
+        <Reveal className="lg:col-span-6">
+          <Eyebrow dark>{automation ? 'Analyse-Talk' : 'Kontakt'}</Eyebrow>
+          <H id="kontakt-heading" className="mt-6 text-balance text-[2.5rem] font-bold leading-[1] tracking-[-0.04em] sm:text-6xl md:text-7xl">
+            {automation ? (
+              <>Was möchten Sie <span className="text-neon">abgeben?</span></>
+            ) : (
+              <>Lassen Sie uns über Ihre <span className="text-neon">Website</span> sprechen.</>
+            )}
+          </H>
+          <p className="mt-6 max-w-md text-pretty text-lg leading-relaxed text-white/65">
+            {automation
+              ? 'Schreiben Sie kurz, welche Abläufe Sie Zeit kosten. Wir schauen gemeinsam, welche Routine Sie abgeben können.'
+              : 'Erzählen Sie mir kurz von Ihrem Vorhaben. Sie bekommen eine persönliche Antwort von mir.'}
           </p>
-
-          <HandWrittenTitle
-            title={automation ? 'Was möchten Sie automatisieren?' : 'Fragen zu Ihrer Website?'}
-            subtitle={automation
-              ? 'Wir schauen gemeinsam, welche Routine Sie abgeben können.'
-              : 'Schreiben Sie mir kurz, worum es geht.'}
-          />
-
+          <div className="mt-9 flex flex-col gap-5 sm:flex-row sm:items-center">
+            <GlossyCallButton label="0176 20 17 01 33" />
+            <a href="mailto:y4tepe@gmail.com" className="inline-flex items-center gap-2 text-base font-medium text-white/70 underline-offset-[6px] transition-colors hover:text-white hover:underline">
+              <Mail size={17} aria-hidden="true" /> y4tepe@gmail.com
+            </a>
+          </div>
+          <p className="mt-8 inline-flex items-center gap-2 text-sm text-white/45">
+            <MapPin size={14} className="text-neon" aria-hidden="true" /> NEON BW · Leinfelden-Echterdingen, Region Stuttgart
+          </p>
+        </Reveal>
+        <Reveal delay={0.12} className="lg:col-span-6">
           <ContactMessageForm topic={automation ? 'automationen' : 'webdesign'} />
-          <p className="mt-5 flex flex-wrap items-center justify-center gap-2 text-sm text-white/75">
-            <Phone size={15} aria-hidden="true" />
-            Lieber direkt sprechen?
-            <Link href="tel:+4917620170133" className="font-semibold text-off-white underline underline-offset-4 hover:text-neon">
-              +49 176 20 17 01 33
-            </Link>
-          </p>
-        </motion.div>
+        </Reveal>
       </div>
     </section>
   )
