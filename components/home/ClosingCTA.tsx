@@ -5,6 +5,7 @@ import { useRef } from 'react'
 import Link from 'next/link'
 import { Phone, Mail } from 'lucide-react'
 import { HandWrittenTitle } from '@/components/ui/hand-writing-text'
+import ContactMessageForm from './ContactMessageForm'
 
 const address = 'mailto:y4tepe@gmail.com'
 
@@ -79,6 +80,7 @@ export default function ClosingCTA({ automation = false }: { automation?: boolea
             </Link>
           </div>
 
+          <ContactMessageForm topic={automation ? 'automationen' : 'webdesign'} />
         </motion.div>
       </div>
     </section>

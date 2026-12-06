@@ -2,7 +2,8 @@
 
 import { motion, useInView } from 'framer-motion'
 import { useRef, useState } from 'react'
-import { Calendar, MapPin, Clock, CheckCircle2, ArrowRight, Mail, Send, Loader2 } from 'lucide-react'
+import { Calendar, MapPin, Clock, CheckCircle2, ArrowRight, Mail } from 'lucide-react'
+import ContactMessageForm from './ContactMessageForm'
 
 const CALENDLY_URL = 'https://calendly.com/y4tepe/30min'
 const WHATSAPP_URL =
@@ -23,40 +24,12 @@ export default function ContactOptions() {
   const isInView = useInView(ref, { once: true, margin: '-80px' })
 
   const [emailOpen, setEmailOpen] = useState(false)
-  const [formData, setFormData] = useState({ name: '', email: '', message: '', dsgvo: false })
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
-  const [errorMsg, setErrorMsg] = useState('')
-
   function openCalendly() {
     const w = window as CalendlyWindow
     if (w.Calendly) {
       w.Calendly.initPopupWidget({ url: CALENDLY_URL })
     } else {
       window.open(CALENDLY_URL, '_blank')
-    }
-  }
-
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
-    setStatus('loading')
-    setErrorMsg('')
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: formData.name, email: formData.email, message: formData.message }),
-      })
-      const data = await res.json()
-      if (res.ok) {
-        setStatus('success')
-        setFormData({ name: '', email: '', message: '', dsgvo: false })
-      } else {
-        setStatus('error')
-        setErrorMsg(data.error ?? 'Fehler beim Senden.')
-      }
-    } catch {
-      setStatus('error')
-      setErrorMsg('Fehler beim Senden. Bitte versuchen Sie es erneut.')
     }
   }
 
@@ -192,7 +165,7 @@ export default function ContactOptions() {
               {/* Card header – always visible */}
               <button
                 type="button"
-                onClick={() => { setEmailOpen(!emailOpen); setStatus('idle') }}
+                onClick={() => setEmailOpen(open => !open)}
                 className="w-full p-6 sm:p-7 flex items-start gap-4 text-left cursor-pointer
                            hover:bg-warm-gray/40 transition-colors duration-200"
                 aria-expanded={emailOpen}
@@ -218,119 +191,11 @@ export default function ContactOptions() {
                 />
               </button>
 
-              {/* Expandable form – CSS grid trick */}
-              <div
-                className="grid transition-all duration-300 ease-in-out"
-                style={{ gridTemplateRows: emailOpen ? '1fr' : '0fr' }}
-              >
-                <div className="overflow-hidden">
-                  <div className="px-6 sm:px-7 pb-6 sm:pb-7 border-t border-border-light">
-                    {status === 'success' ? (
-                      <div className="pt-5 flex items-start gap-3">
-                        <CheckCircle2 size={20} className="text-neon shrink-0 mt-0.5" />
-                        <div>
-                          <p className="text-text-dark font-semibold text-sm">Nachricht gesendet!</p>
-                          <p className="text-text-muted text-sm mt-0.5">
-                            Wir melden uns innerhalb von 24 Stunden bei Ihnen.
-                          </p>
-                        </div>
-                      </div>
-                    ) : (
-                      <form onSubmit={handleSubmit} className="pt-5 space-y-3" noValidate>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                          <div>
-                            <label htmlFor="contact-name" className="block text-xs font-semibold text-text-muted uppercase tracking-wide mb-1.5">
-                              Name
-                            </label>
-                            <input
-                              id="contact-name"
-                              type="text"
-                              required
-                              value={formData.name}
-                              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                              placeholder="Ihr Name"
-                              className="w-full rounded-xl border border-border-light bg-warm-gray px-4 py-2.5 text-sm text-text-dark placeholder:text-text-muted/50
-                                         focus:outline-none focus:ring-2 focus:ring-neon/40 focus:border-neon/40 transition-colors"
-                            />
-                          </div>
-                          <div>
-                            <label htmlFor="contact-email" className="block text-xs font-semibold text-text-muted uppercase tracking-wide mb-1.5">
-                              E-Mail
-                            </label>
-                            <input
-                              id="contact-email"
-                              type="email"
-                              required
-                              value={formData.email}
-                              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                              placeholder="ihre@email.de"
-                              className="w-full rounded-xl border border-border-light bg-warm-gray px-4 py-2.5 text-sm text-text-dark placeholder:text-text-muted/50
-                                         focus:outline-none focus:ring-2 focus:ring-neon/40 focus:border-neon/40 transition-colors"
-                            />
-                          </div>
-                        </div>
-                        <div>
-                          <label htmlFor="contact-message" className="block text-xs font-semibold text-text-muted uppercase tracking-wide mb-1.5">
-                            Nachricht
-                          </label>
-                          <textarea
-                            id="contact-message"
-                            required
-                            rows={4}
-                            value={formData.message}
-                            onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                            placeholder="Welche Anfragen, Rückfragen oder Termine kosten aktuell am meisten Zeit?"
-                            className="w-full rounded-xl border border-border-light bg-warm-gray px-4 py-2.5 text-sm text-text-dark placeholder:text-text-muted/50
-                                       focus:outline-none focus:ring-2 focus:ring-neon/40 focus:border-neon/40 transition-colors resize-none"
-                          />
-                        </div>
-
-                        <div className="flex items-start gap-3">
-                          <input
-                            id="contact-dsgvo"
-                            type="checkbox"
-                            required
-                            checked={formData.dsgvo}
-                            onChange={(e) => setFormData({ ...formData, dsgvo: e.target.checked })}
-                            className="mt-0.5 shrink-0 w-4 h-4 rounded border-border-light accent-neon cursor-pointer"
-                          />
-                          <label htmlFor="contact-dsgvo" className="text-text-muted text-xs leading-relaxed cursor-pointer">
-                            Ich stimme der Verarbeitung meiner Daten gemäß der{' '}
-                            <a href="/datenschutz" className="text-neon-dim hover:underline" target="_blank" rel="noopener noreferrer">
-                              Datenschutzerklärung
-                            </a>{' '}
-                            zu. *
-                          </label>
-                        </div>
-
-                        {status === 'error' && (
-                          <p className="text-red-500 text-xs">{errorMsg}</p>
-                        )}
-
-                        <button
-                          type="submit"
-                          disabled={status === 'loading'}
-                          className="inline-flex items-center gap-2 bg-neon text-text-dark font-semibold
-                                     text-sm px-5 py-2.5 rounded-full hover:bg-neon-dim transition-colors duration-200
-                                     cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
-                        >
-                          {status === 'loading' ? (
-                            <>
-                              <Loader2 size={14} className="animate-spin" aria-hidden="true" />
-                              Wird gesendet...
-                            </>
-                          ) : (
-                            <>
-                              <Send size={14} aria-hidden="true" />
-                              Anfrage senden
-                            </>
-                          )}
-                        </button>
-                      </form>
-                    )}
-                  </div>
+              {emailOpen && (
+                <div className="px-6 pb-6 sm:px-7 sm:pb-7">
+                  <ContactMessageForm topic="kontakt" />
                 </div>
-              </div>
+              )}
             </motion.div>
           </div>
         </div>

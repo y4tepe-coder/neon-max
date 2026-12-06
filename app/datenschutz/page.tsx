@@ -57,11 +57,12 @@ export default function DatenschutzPage() {
             </div>
 
             <div>
-              <h2 className="text-lg font-semibold text-text-dark mb-2">4. Kontaktaufnahme per E-Mail oder WhatsApp</h2>
+              <h2 className="text-lg font-semibold text-text-dark mb-2">4. Kontaktaufnahme per Formular, E-Mail oder WhatsApp</h2>
               <p className="leading-relaxed">
-                Wenn Sie uns per E-Mail oder WhatsApp kontaktieren, werden die übermittelten
+                Wenn Sie uns über das Kontaktformular, per E-Mail oder WhatsApp kontaktieren, werden die übermittelten
                 Daten (Name, E-Mail-Adresse, Nachrichteninhalt) zum Zweck der Bearbeitung
-                Ihrer Anfrage gespeichert. Diese Daten geben wir nicht ohne Ihre Einwilligung
+                Ihrer Anfrage gespeichert. Das Kontaktformular leitet die Nachricht von unserem Webhosting
+                an unser E-Mail-Postfach weiter. Diese Daten geben wir nicht ohne Ihre Einwilligung
                 weiter. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse
                 an der Beantwortung von Anfragen).
               </p>
