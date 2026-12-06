@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
+import { GradientWave } from '@/components/ui/gradient-wave'
 
 const fadeUp = (delay = 0) => ({
   initial:    { opacity: 0, y: 28 },
@@ -18,6 +19,25 @@ export default function Hero({ automation = false }: { automation?: boolean }) {
       style={{ background: '#0A1400' }}
       aria-label="Einstieg"
     >
+      {/* Animated green blurred WebGL gradient background (restored from the original hero, commit fa3b3f8) */}
+      <GradientWave
+        colors={['#0a0a0a', '#0e1502', '#1a2e04', '#4a7a10', '#0a0a0a']}
+        shadowPower={7}
+        darkenTop={false}
+        noiseFrequency={[0.00012, 0.00025]}
+        deform={{ incline: 0.25, noiseAmp: 90, noiseFlow: 1.0, noiseSeed: 8 }}
+      />
+
+      {/* Text-protection overlay: darkens content side for readability */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'linear-gradient(105deg, rgba(10,10,10,0.88) 0%, rgba(10,10,10,0.65) 40%, rgba(10,10,10,0.2) 70%, transparent 100%)',
+        }}
+        aria-hidden="true"
+      />
+
       {/* Neon radial glow – right side */}
       <div
         className="absolute inset-0 pointer-events-none"
