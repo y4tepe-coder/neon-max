@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowDown, ArrowRight, BookOpen, CalendarCheck, Inbox, PhoneIncoming, PhoneForwarded } from 'lucide-react'
+import { ArrowDown, ArrowRight, BookOpen, PhoneIncoming, PhoneForwarded } from 'lucide-react'
 
 const steps = [
   {
@@ -28,24 +28,6 @@ const steps = [
   },
 ] as const
 
-const examples = [
-  {
-    icon: Inbox,
-    title: 'Anfragen aufnehmen',
-    body: 'Anfragen sammeln und an die richtige Person weiterleiten.',
-  },
-  {
-    icon: CalendarCheck,
-    title: 'Termine organisieren',
-    body: 'Buchungen in den Kalender übernehmen und Erinnerungen verschicken.',
-  },
-  {
-    icon: PhoneForwarded,
-    title: 'Anrufe auffangen',
-    body: 'Häufige Fragen beantworten und Rückrufe an Ihr Team geben.',
-  },
-] as const
-
 const easeOut = [0.16, 1, 0.3, 1] as const
 
 export default function AutomationExamples() {
@@ -56,7 +38,7 @@ export default function AutomationExamples() {
 
   return (
     <>
-      <section id="telefonbeispiel" className="neon-automation-demo section-pad bg-off-white" aria-labelledby="telefon-heading">
+      <section id="telefonbeispiel" className="neon-automation-demo section-pad bg-warm-gray" aria-labelledby="telefon-heading">
         <div className="container-xl">
           <motion.div
             initial={reduced ? false : { opacity: 0, y: 24 }}
@@ -149,43 +131,6 @@ export default function AutomationExamples() {
         </div>
       </section>
 
-      <section id="einsatzbereiche" className="section-pad bg-warm-gray" aria-labelledby="automation-examples-heading">
-        <div className="container-xl">
-          <motion.div
-            initial={reduced ? false : { opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: reduced ? 0 : 0.6, ease: easeOut }}
-            className="max-w-3xl mb-9 md:mb-14"
-          >
-            <p className="text-neon-dim text-sm font-semibold uppercase tracking-widest mb-4">Einsatzbereiche</p>
-            <h2 id="automation-examples-heading" className="heading-section text-text-dark mb-5 text-balance">
-              Was Sie automatisieren können
-            </h2>
-            <p className="text-body">
-              Sie bestimmen, wann Ihr Team übernimmt.
-            </p>
-          </motion.div>
-          <div className="grid gap-4 md:grid-cols-3 md:gap-5">
-            {examples.map(({ icon: ExampleIcon, title, body }, i) => (
-              <motion.article
-                key={title}
-                initial={reduced ? false : { opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-30px' }}
-                transition={{ duration: reduced ? 0 : 0.5, delay: reduced ? 0 : i * 0.08, ease: easeOut }}
-                className="rounded-2xl border border-border-light bg-white p-6 card-hover"
-              >
-                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-neon/15 text-neon-dim">
-                  <ExampleIcon size={19} aria-hidden="true" />
-                </div>
-                <h3 className="heading-card text-text-dark mb-2">{title}</h3>
-                <p className="text-text-muted text-sm sm:text-base leading-relaxed">{body}</p>
-              </motion.article>
-            ))}
-          </div>
-        </div>
-      </section>
     </>
   )
 }

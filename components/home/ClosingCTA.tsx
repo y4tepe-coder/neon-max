@@ -45,7 +45,7 @@ export default function ClosingCTA({ automation = false }: { automation?: boolea
           <HandWrittenTitle
             title={automation ? 'Was möchten Sie automatisieren?' : 'Fragen zu Ihrer Website?'}
             subtitle={automation
-              ? 'Wir schauen gemeinsam, welche Routine Ihr Team abgeben kann.'
+              ? 'Wir schauen gemeinsam, welche Routine Sie abgeben können.'
               : 'Schreiben Sie mir kurz, worum es geht.'}
           />
 

@@ -253,11 +253,11 @@
 }
 
 /* Blend the existing palette at section edges, outside text and touch targets. */
-:where(.neon-home-portfolio, #leistungen, .neon-home-benefits, #fragen, #kontakt, .neon-automation-demo, #einsatzbereiche) {
+:where(.neon-home-portfolio, #leistungen, .neon-home-benefits, #fragen, #kontakt, .neon-automation-demo, #einsatzbereiche, #ablauf, #analyse-talk) {
   position: relative;
 }
 
-:where(.neon-home-portfolio, #leistungen, .neon-home-benefits, #fragen, #kontakt, .neon-automation-demo, #einsatzbereiche)::before {
+:where(.neon-home-portfolio, #leistungen, .neon-home-benefits, #fragen, #kontakt, .neon-automation-demo, #einsatzbereiche, #ablauf, #analyse-talk)::before {
   content: "";
   position: absolute;
   inset: 0 0 auto;
@@ -268,11 +268,13 @@
 
 .neon-home-portfolio { --neon-edge-from: #f8f7f4; }
 #leistungen { --neon-edge-from: #f0efe9; }
-.neon-home-benefits, .neon-automation-demo { --neon-edge-from: #0a1400; }
+.neon-home-benefits, #ablauf { --neon-edge-from: #0a1400; }
+.neon-automation-demo { --neon-edge-from: #f8f7f4; }
 #fragen { --neon-edge-from: #f0efe9; }
-#einsatzbereiche { --neon-edge-from: #f8f7f4; }
 #kontakt { --neon-edge-from: #f8f7f4; }
-#einsatzbereiche + #kontakt { --neon-edge-from: #f0efe9; }
+#einsatzbereiche { --neon-edge-from: #f0efe9; }
+#analyse-talk { --neon-edge-from: #f8f7f4; }
+#einsatzbereiche + #kontakt, #analyse-talk + #kontakt { --neon-edge-from: #f0efe9; }
 
 #neon-abschluss {
   background:
