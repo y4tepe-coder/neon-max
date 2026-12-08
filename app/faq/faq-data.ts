@@ -30,7 +30,7 @@ export const faqEntries: FaqEntry[] = [
   },
   {
     question: 'Wie erreiche ich Sie?',
-    answer: 'Per Formular, E-Mail an y4tepe@gmail.com oder Telefon unter 0176 20 17 01 33.',
-    link: { href: '/kontakt', label: 'Zum Kontakt' },
+    answer: 'Über das Kontaktformular können Sie mir schreiben. Wenn Sie lieber telefonieren, wählen Sie eine Uhrzeit bei Calendly. Ich rufe Sie dann an.',
+    link: { href: '/termin', label: 'Telefonat buchen' },
   },
 ]

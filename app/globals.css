@@ -176,3 +176,103 @@
 @media (prefers-reduced-motion: reduce) {
   .neon-border-beam-comet, .neon-float, .neon-float-delayed, .neon-ping { animation: none !important; }
 }
+
+/* Ablauf und persönliche Vorstellung auf der Startseite */
+.studio-wrap {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(22px, 5vw, 56px);
+}
+.studio-title {
+  font-size: clamp(2.15rem, 4vw, 3.65rem);
+  line-height: 1.05;
+  letter-spacing: -.055em;
+  font-weight: 650;
+}
+.studio-label {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  font-size: .75rem;
+  font-weight: 650;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.studio-label::before {
+  content: '';
+  width: 26px;
+  height: 2px;
+  background: currentColor;
+}
+.studio-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  font-size: 1rem;
+  line-height: 1.3;
+  font-weight: 650;
+  min-height: 44px;
+}
+.studio-link svg { transition: transform .28s cubic-bezier(.2,.7,.25,1); }
+.studio-link:is(:hover,:focus-visible) svg { transform: translate(2px,-2px); }
+.studio-link:hover { text-decoration: underline; text-underline-offset: 5px; }
+.studio-wrap :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.process-layout h3 { font-weight: 650; letter-spacing: -.035em; font-size: clamp(1.4rem,2vw,1.8rem); line-height: 1.2; }
+.process-layout li p, .founder-copy p:not(.studio-label) { margin-top: .75rem; font-size: 1.06rem; line-height: 1.62; color: #50514e; text-wrap: pretty; }
+.process-layout, .founder-layout { display: grid; grid-template-columns: 2fr 3fr; gap: 8%; padding-block: clamp(64px,7vw,104px); }
+.process-layout { border-top: 1px solid #1112; padding-top: clamp(80px, 8.5vw, 122px); }
+.process-layout li { display: flex; gap: 25px; padding-block: 27px; border-top: 1px solid #1112; }
+.process-layout li:first-child { padding-top: 0; border-top: none; }
+.process-layout li:last-child { padding-bottom: 0; }
+.process-layout li > span { padding-top: 4px; color: #62645e; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.process-layout li p { margin-top: 7px; }
+.founder { background: var(--warm-gray); }
+.founder-layout { grid-template-columns: 1fr 1fr; align-items: center; }
+.founder-copy h2 + p { padding-top: 10px; }
+.founder-copy .studio-link { margin-top: 20px; }
+.local-landscape { color: #22241f; }
+@media (max-width: 959px) {
+  .process-layout { gap: 5%; }
+  .founder-layout { gap: 4%; }
+}
+@media (max-width: 760px) {
+  .process-layout, .founder-layout { grid-template-columns: 1fr; gap: 36px; }
+  .process-layout li p, .founder-copy p:not(.studio-label) { font-size: 1rem; }
+  .process-layout h2 br { display: none; }
+  .process-layout h2 { max-width: 12ch; }
+  .process-layout li { gap: 18px; }
+  .local-landscape { width: min(100%, 440px); justify-self: center; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .neon-reveal[data-entered="true"]:not(:focus-within) {
+    animation: neon-entry .55s cubic-bezier(.16,1,.3,1) var(--entry-delay,0s) backwards;
+  }
+}
+@keyframes neon-entry {
+  from { opacity: .35; transform: translateY(var(--entry-y,16px)); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within, html { scroll-behavior: auto; }
+}
+.neon-skip {
+  position: fixed; top: .6rem; left: .75rem; z-index: 10000;
+  padding: .8rem 1.15rem; border-radius: 999px;
+  background: #c5f74f; color: #14190e; font-weight: 650;
+  transform: translateY(calc(-100% - 1rem));
+}
+.neon-skip:focus { transform: none; outline: 2px solid #14190e; }
+/* Keep controls inside compact viewports when visitors enlarge only the text. */
+@media (max-width: 480px) {
+  header > div { min-height: 56px; height: auto; gap: 6px; padding: 5px 7px 5px 16px; }
+  header > div > div { min-width: 0; gap: 4px; }
+  header .neon-orbit-cta { min-width: 0; min-height: 44px; height: auto; flex-shrink: 1; padding: 4px 4px 4px 12px; gap: 2px; }
+  header .neon-orbit-cta > span:first-child { white-space: normal; line-height: 1.15; }
+  header .neon-orbit-cta > span[aria-hidden] { width: 36px; height: 36px; flex-shrink: 0; }
+  header button[aria-controls="mobile-menu"] { width: 44px; height: 44px; flex-shrink: 0; }
+  #start { grid-template-columns: minmax(0,1fr); }
+  #start > div { min-width: 0; }
+}

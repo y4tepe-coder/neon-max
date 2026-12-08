@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { Check, MousePointer2 } from 'lucide-react'
+import { MousePointer2 } from 'lucide-react'
 import { BorderBeam } from '@/components/ui/border-beam'
 
 const ease = [0.16, 1, 0.3, 1] as const
-const LAST = 7
+const LAST = 6
 
 /** Hängt Teile der Mock-Seite nacheinander ein – ohne echte Kunden, Namen oder Zahlen. */
 function usePhase() {
@@ -47,7 +47,7 @@ export function SiteBuilderMockup() {
       transition={{ duration: reduced ? 0 : 1.1, delay: reduced ? 0 : 0.3, ease }}
       className="relative mx-auto w-full max-w-[640px]"
       role="img"
-      aria-label="Animation: eine Website baut sich Stück für Stück auf, am Ende ist sie online"
+      aria-label="Ein Website-Entwurf baut sich Schritt für Schritt im Browserfenster auf"
     >
       <div className="neon-float-delayed relative rounded-[22px] border border-white/10 bg-[#101010]/90 p-1.5 shadow-[0_60px_120px_-40px_rgba(0,0,0,.9),0_0_0_1px_rgba(197,247,79,.06)] backdrop-blur">
         <BorderBeam size={220} duration={10} />
@@ -115,32 +115,6 @@ export function SiteBuilderMockup() {
           )}
         </div>
       </div>
-
-      {/* phone */}
-      <Piece at={6} t={t} reduced={reduced} className="absolute -bottom-9 -left-4 w-[26%] min-w-[104px] xl:-left-10">
-        <div className="neon-float rounded-[24px] border border-white/15 bg-[#0b0b0b] p-1.5 shadow-[0_40px_80px_-30px_rgba(0,0,0,.95)]">
-          <div className="aspect-[9/16] overflow-hidden rounded-[18px] bg-[#101010] p-2.5">
-            <span className="mx-auto block h-1 w-8 rounded-full bg-white/15" />
-            <span className="mt-3 block h-2.5 w-3/4 rounded bg-white/80" />
-            <span className="mt-1.5 block h-2.5 w-1/2 rounded bg-neon" />
-            <span className="mt-3 block aspect-[4/3] rounded-lg bg-[linear-gradient(145deg,#1A2E04,#4A7A10)]" />
-            <span className="mt-3 block h-6 w-full rounded-full bg-neon" />
-            <span className="mt-2 block h-1.5 w-full rounded-full bg-white/12" />
-            <span className="mt-1.5 block h-1.5 w-2/3 rounded-full bg-white/12" />
-          </div>
-        </div>
-      </Piece>
-
-      {/* online chip */}
-      <Piece at={LAST} t={t} reduced={reduced} className="absolute -right-2 -top-5 xl:-right-6">
-        <div className="flex items-center gap-2.5 rounded-full border border-white/10 bg-[#141414]/95 py-2 pl-2.5 pr-4 text-[13px] font-medium text-off-white shadow-[0_20px_40px_-20px_rgba(0,0,0,.9)] backdrop-blur-md">
-          <span className="relative grid h-6 w-6 place-items-center rounded-full bg-neon text-text-dark">
-            <span className="neon-ping absolute inset-0 rounded-full bg-neon" />
-            <Check size={13} strokeWidth={3} className="relative" aria-hidden="true" />
-          </span>
-          Online
-        </div>
-      </Piece>
     </motion.div>
   )
 }

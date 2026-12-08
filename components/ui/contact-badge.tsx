@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 
 /** Floating CTA for phones: appears after the hero, hides again at the contact section. */
-export function PreviewContactBadge({ label = 'Gespräch anfragen' }: { label?: string }) {
+export function PreviewContactBadge({ label = 'Gespräch buchen' }: { label?: string }) {
   const [show, setShow] = useState(false)
   useEffect(() => {
     const onScroll = () => {
@@ -21,7 +21,7 @@ export function PreviewContactBadge({ label = 'Gespräch anfragen' }: { label?: 
   }, [])
   return (
     <a
-      href="#kontakt"
+      href="/termin"
       aria-label={label}
       tabIndex={show ? 0 : -1}
       className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-40 flex h-14 -translate-x-1/2 items-center gap-3 whitespace-nowrap rounded-full bg-neon pl-6 pr-2 text-[15px] font-semibold text-text-dark shadow-[0_16px_40px_-12px_rgba(197,247,79,.7),0_0_0_1px_rgba(0,0,0,.08)] transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)] md:hidden ${

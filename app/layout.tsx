@@ -11,13 +11,13 @@ export const metadata: Metadata = {
   title: { default: homeTitle, template: '%s | NEON BW' },
   description: homeDescription,
   authors: [{ name: brand }],
-  alternates: { canonical: '/' },
+  alternates: { canonical: './' },
   openGraph: {
-    title: homeTitle, description: homeDescription, type: 'website',
-    locale: 'de_DE', url: 'https://neon-bw.de', siteName: brand,
+    type: 'website',
+    locale: 'de_DE', url: './', siteName: brand,
     images: [{ url: '/icon-512.png', width: 512, height: 512, alt: brand }],
   },
-  twitter: { card: 'summary_large_image', title: homeTitle, description: homeDescription, images: ['/icon-512.png'] },
+  twitter: { card: 'summary' },
   robots: { index: true, follow: true },
 }
 
@@ -45,7 +45,6 @@ export default function RootLayout({
     <html lang="de">
       <head>
         <link rel="preload" href="/fonts/13971731025ec697-s.p.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href="/fonts/46bdd75a3ff56824-s.p.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

@@ -2,10 +2,12 @@ import { execFile } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { isIP } from 'node:net'
 import { NextResponse } from 'next/server'
+import nodemailer from 'nodemailer'
+import { Resend } from 'resend'
 
 export const runtime = 'nodejs'
 
-// Same Hostinger mail transport and recipient as the existing customer portal.
+// Shared hosting provides hsendmail. The VPS container uses its configured mail provider.
 const sendmail = '/usr/sbin/hsendmail'
 const recipient = 'y4tepe@gmail.com'
 const maxBytes = 12 * 1024
@@ -24,7 +26,18 @@ function reply(status: number, body: Record<string, unknown>, retryAfter?: numbe
 function allowOrigin(request: Request) {
   const origin = request.headers.get('origin') ?? ''
   if (origin === 'https://neon-bw.de' || origin === 'https://www.neon-bw.de') return true
-  return process.env.NODE_ENV !== 'production' && /^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/.test(origin)
+  // The local production preview must be able to submit to its own port, too.
+  const loopback = /^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?::\d{1,5})?$/
+  const target = new URL(request.url)
+  if (!loopback.test(origin) || !loopback.test(target.origin)) return false
+  let localOrigin: URL
+  try { localOrigin = new URL(origin) } catch { return false }
+  // Next sometimes normalises 127.0.0.1 to localhost in request.url. In that case
+  // also require the actual Host header to match the browser's origin.
+  return origin === target.origin || (
+    localOrigin.protocol === target.protocol && localOrigin.port === target.port &&
+    request.headers.get('host') === localOrigin.host
+  )
 }
 
 function throttle(request: Request) {
@@ -70,7 +83,7 @@ async function parseBody(request: Request): Promise<Record<string, unknown>> {
   return parsed as Record<string, unknown>
 }
 
-function send(message: string): Promise<boolean> {
+function sendViaHostinger(message: string): Promise<boolean> {
   return new Promise(resolve => {
     const child = execFile(sendmail, ['-t'], { timeout: 8000, killSignal: 'SIGKILL', maxBuffer: 16_384 }, err => {
       if (err) console.error('[contact] Hostinger mail transport did not confirm delivery')
@@ -79,6 +92,56 @@ function send(message: string): Promise<boolean> {
     child.stdin?.on('error', () => {})
     child.stdin?.end(message)
   })
+}
+
+async function deliver(ref: string, replyTo: string, body: string): Promise<boolean> {
+  const { SMTP_HOST, SMTP_USER, SMTP_PASS, RESEND_API_KEY } = process.env
+  const subject = 'NEON BW Kontaktformular [' + ref + ']'
+  const messageId = '<kontakt-' + ref + '@neon-bw.de>'
+
+  // Select a transport BEFORE submitting. An ambiguous timeout must not trigger a second send.
+  try {
+    if (SMTP_HOST && SMTP_USER && SMTP_PASS) {
+      const port = Number(process.env.SMTP_PORT || '587')
+      if (!Number.isInteger(port) || port < 1 || port > 65535) return false
+      const smtp = nodemailer.createTransport({
+        host: SMTP_HOST, port, secure: port === 465, requireTLS: port !== 465,
+        auth: { user: SMTP_USER, pass: SMTP_PASS },
+        connectionTimeout: 5000, greetingTimeout: 5000, socketTimeout: 8000,
+      })
+      const result = await smtp.sendMail({
+        from: { name: 'NEON BW', address: SMTP_USER }, to: recipient, replyTo, subject,
+        text: body, messageId, disableFileAccess: true, disableUrlAccess: true,
+      })
+      return result.accepted.length === 1 && result.rejected.length === 0
+    }
+
+    if (RESEND_API_KEY) {
+      const { data, error } = await new Resend(RESEND_API_KEY).emails.send({
+        from: process.env.CONTACT_FROM_EMAIL?.trim() || 'NEON BW <onboarding@resend.dev>',
+        to: recipient, replyTo, subject, text: body,
+      }, { idempotencyKey: 'kontakt-' + ref })
+      return !error && Boolean(data?.id)
+    }
+
+    const mail = [
+      'To: ' + recipient,
+      'Reply-To: ' + replyTo,
+      'Date: ' + new Date().toUTCString(),
+      'Message-ID: ' + messageId,
+      'Subject: ' + subject,
+      'MIME-Version: 1.0',
+      'Content-Type: text/plain; charset=UTF-8',
+      'Content-Transfer-Encoding: base64',
+      '',
+      ...(Buffer.from(body).toString('base64').match(/.{1,76}/g) ?? []),
+      '',
+    ].join('\r\n')
+    return await sendViaHostinger(mail)
+  } catch {
+    console.error('[contact] Mail transport did not confirm acceptance')
+    return false
+  }
 }
 
 export async function POST(request: Request) {
@@ -115,20 +178,6 @@ export async function POST(request: Request) {
   const topic = form.topic === 'webdesign' ? 'Webdesign' : form.topic === 'automationen' ? 'Automationen' : 'Kontakt'
   const body = ['Neue Nachricht über neon-bw.de', '', 'Bereich: ' + topic, 'Name: ' + name,
     'E-Mail: ' + email, '', 'Nachricht:', message].join('\n')
-  const mail = [
-    'To: ' + recipient,
-    'Reply-To: ' + email,
-    'Date: ' + new Date().toUTCString(),
-    'Message-ID: <kontakt-' + ref + '@neon-bw.de>',
-    'Subject: NEON BW Kontaktformular [' + ref + ']',
-    'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding: base64',
-    '',
-    ...(Buffer.from(body).toString('base64').match(/.{1,76}/g) ?? []),
-    '',
-  ].join('\r\n')
-
-  if (!await send(mail)) return reply(503, { error: 'Der Versand konnte nicht bestätigt werden.' })
+  if (!await deliver(ref, email, body)) return reply(503, { error: 'Der Versand konnte nicht bestätigt werden.' })
   return reply(200, { success: true, reference: ref })
 }

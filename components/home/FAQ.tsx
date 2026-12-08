@@ -1,45 +1,18 @@
-'use client'
-
-// Accordion item after 21st.dev "Centered Accordion FAQ" (faqs-01) by ln-dev7
-// https://21st.dev/@ln-dev7/components/faqs-01 – centered headline, accordion list, contact callout.
-import { useId, useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Plus } from 'lucide-react'
-import { cn } from '@/lib/utils'
 
 export function FAQItem({ question, answer, defaultOpen = false }: { question: string; answer: ReactNode; defaultOpen?: boolean }) {
-  const [open, setOpen] = useState(defaultOpen)
-  const id = useId()
   return (
-    <div className="border-b border-text-dark/[0.08] last:border-0">
-      <h3>
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-controls={id}
-          className="group flex w-full items-center justify-between gap-6 py-5 text-left md:py-6"
-        >
+    <details open={defaultOpen} className="group border-b border-text-dark/[0.08] last:border-0">
+      <summary className="cursor-pointer list-none rounded-sm py-5 text-left focus-visible:outline-text-dark md:py-6 [&::-webkit-details-marker]:hidden">
+        <h3 className="flex items-center justify-between gap-6">
           <span className="text-base font-semibold leading-snug text-text-dark md:text-lg">{question}</span>
-          <span
-            className={cn(
-              'grid h-9 w-9 shrink-0 place-items-center rounded-full border transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)]',
-              open ? 'rotate-45 border-text-dark bg-text-dark text-neon' : 'border-text-dark/15 text-text-dark group-hover:border-text-dark/40',
-            )}
-          >
-            <Plus size={16} strokeWidth={2.4} aria-hidden="true" />
+          <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-text-dark/15 text-text-dark transition-[transform,background-color] duration-300 group-hover:border-text-dark/40 group-open:rotate-45 group-open:border-text-dark group-open:bg-text-dark group-open:text-neon">
+            <Plus size={16} strokeWidth={2.4} />
           </span>
-        </button>
-      </h3>
-      <div
-        id={id}
-        role="region"
-        className="grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(.16,1,.3,1)]"
-        style={{ gridTemplateRows: open ? '1fr' : '0fr', opacity: open ? 1 : 0 }}
-      >
-        <div className="overflow-hidden">
-          <div className="pb-6 pr-12 text-[15px] leading-relaxed text-text-muted md:text-base">{answer}</div>
-        </div>
-      </div>
-    </div>
+        </h3>
+      </summary>
+      <div className="pb-6 pr-4 text-[15px] leading-relaxed text-text-muted sm:pr-12 md:text-base">{answer}</div>
+    </details>
   )
 }

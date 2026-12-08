@@ -2,13 +2,13 @@
 
 import { useRef, type MouseEvent } from 'react'
 import { BriefcaseBusiness, Rocket, Store } from 'lucide-react'
-import { Eyebrow, Reveal } from '@/components/premium/Reveal'
+import { Reveal } from '@/components/premium/Reveal'
 import { GridPattern } from '@/components/ui/grid-pattern'
 
 const groups = [
-  { icon: Rocket, title: 'Gründer', text: 'Von Tag eins sichtbar.' },
-  { icon: BriefcaseBusiness, title: 'Freelancer', text: 'Ihre Arbeit im Mittelpunkt.' },
-  { icon: Store, title: 'Selbstständige und Betriebe', text: 'Klar. Lokal. Erreichbar.' },
+  { icon: Rocket, title: 'Gründer', text: 'Ihre erste Website zeigt, was Sie anbieten und wie man Sie erreicht.' },
+  { icon: BriefcaseBusiness, title: 'Freelancer', text: 'Ein Portfolio, in dem neue Auftraggeber Ihre Projekte kennenlernen.' },
+  { icon: Store, title: 'Betriebe', text: 'Leistungen, Öffnungszeiten und Anfahrt für Kunden aus der Region.' },
 ]
 
 function SpotlightCard({ children }: { children: React.ReactNode }) {
@@ -42,9 +42,8 @@ export default function ZeitSparen() {
       <GridPattern width={56} height={56} className="fill-transparent stroke-text-dark/[0.05] [mask-image:radial-gradient(700px_circle_at_15%_10%,#000,transparent_70%)]" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal className="max-w-3xl">
-          <Eyebrow>Für wen</Eyebrow>
-          <h2 id="fuer-wen-heading" className="mt-6 text-balance text-[2.3rem] font-bold leading-[1.02] tracking-[-0.035em] text-text-dark sm:text-5xl md:text-6xl">
-            Für alle, die gerade <span className="rounded-lg bg-neon px-2 box-decoration-clone">durchstarten.</span>
+          <h2 id="fuer-wen-heading" className="text-balance text-[2.3rem] font-bold leading-[1.02] tracking-[-0.035em] text-text-dark sm:text-5xl md:text-6xl">
+            Für alle, die gerade <span className="underline decoration-neon decoration-[0.12em] underline-offset-[0.09em] [text-decoration-skip-ink:none]">durchstarten</span>
           </h2>
         </Reveal>
 

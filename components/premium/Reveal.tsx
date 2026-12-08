@@ -1,23 +1,27 @@
 'use client'
 
-import { motion, useReducedMotion, type HTMLMotionProps } from 'framer-motion'
+import { useEffect, useRef, type CSSProperties, type HTMLAttributes } from 'react'
 
 export const ease = [0.16, 1, 0.3, 1] as const
 
-/** Fade/blur-up on first view. Respects prefers-reduced-motion. */
-export function Reveal({ delay = 0, y = 26, className, children, ...rest }: HTMLMotionProps<'div'> & { delay?: number; y?: number }) {
-  const reduced = useReducedMotion()
+/** Keep the content readable before hydration, without JavaScript and while tabbing. */
+export function Reveal({ delay = 0, y = 16, className = '', children, style, ...rest }: HTMLAttributes<HTMLDivElement> & { delay?: number; y?: number }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const element = ref.current
+    if (!element || !('IntersectionObserver' in window) || element.getBoundingClientRect().top < window.innerHeight) return
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      element.dataset.entered = 'true'
+      observer.disconnect()
+    })
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
   return (
-    <motion.div
-      initial={reduced ? false : { opacity: 0, y, filter: 'blur(6px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: reduced ? 0 : 0.85, delay: reduced ? 0 : delay, ease }}
-      className={className}
-      {...rest}
-    >
+    <div ref={ref} className={`neon-reveal ${className}`} style={{ ...style, '--entry-y': `${y}px`, '--entry-delay': `${delay}s` } as CSSProperties} {...rest}>
       {children}
-    </motion.div>
+    </div>
   )
 }
 

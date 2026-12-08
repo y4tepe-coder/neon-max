@@ -4,14 +4,11 @@ import { usePathname } from 'next/navigation'
 import type { ReactNode } from 'react'
 import Footer from '@/components/layout/Footer'
 import Navbar from '@/components/layout/Navbar'
-import { PreviewContactBadge } from '@/components/ui/contact-badge'
 import { ScrollProgress } from '@/components/ui/scroll-progress'
 
 export default function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname()
   const isDigitalProfile = pathname.startsWith('/v/')
-  const cleanPath = pathname.replace(/\/$/, '') || '/'
-  const isMarketing = cleanPath === '/'
 
   if (isDigitalProfile) {
     return <main>{children}</main>
@@ -19,11 +16,11 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
 
   return (
     <>
+      <a className="neon-skip" href="#hauptinhalt">Zum Inhalt springen</a>
       <ScrollProgress />
       <Navbar />
-      <main>{children}</main>
+      <main id="hauptinhalt" tabIndex={-1} className="focus:outline-none">{children}</main>
       <Footer />
-      {isMarketing ? <PreviewContactBadge label="Gespräch anfragen" /> : null}
     </>
   )
 }

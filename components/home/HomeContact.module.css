@@ -1,0 +1,52 @@
+.section {
+  --edge: clamp(18px, 3vw, 36px);
+  width: min(100%, 1280px);
+  margin: 0 auto;
+  padding: clamp(56px, 7vw, 100px) clamp(16px, 4vw, 48px);
+  border-top: 1px solid #dcded4;
+}
+.intro { margin: 0 0 clamp(24px, 3vw, 40px); }
+.options { display: grid; align-items: start; gap: clamp(16px, 2vw, 28px); }
+.card {
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #d7dacf;
+  border-radius: 24px;
+  box-shadow: 0 8px 26px -22px rgb(26 37 10 / 25%);
+}
+.cardHead {
+  display: grid; grid-template-columns: auto minmax(0, 1fr);
+  align-items: start; gap: 14px;
+  padding: var(--edge);
+  border-bottom: 1px solid #e6e8df;
+}
+.icon {
+  box-sizing: content-box; height: 20px; width: 20px;
+  padding: 11px; color: #36491e; background: #edf5db; border-radius: 13px;
+}
+.cardHead h3 {
+  color: #1d2119; font-size: clamp(1.35rem, 2.45vw, 2.1rem); line-height: 1.14;
+  font-weight: 650; letter-spacing: -.045em; overflow-wrap: anywhere;
+}
+.cardHead p { margin-top: .45rem; color: #535a4b; font-size: 1rem; line-height: 1.45; text-wrap: pretty; }
+.form { padding: var(--edge); }
+.shortcuts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.shortcuts a {
+  display: inline-flex; min-height: 44px; align-items: center; gap: .5rem;
+  padding: .5rem .85rem; border-radius: 2rem; border: 1px solid #aeb5a3;
+  color: #313a27; background: #fff; font-size: .9rem; font-weight: 600;
+}
+.shortcuts a:hover { background: #edf5db; }
+.section :where(a, h3):focus-visible { outline: 2px solid #425f25; outline-offset: 3px; }
+@media (min-width: 800px) {
+  .options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cardHead { min-height: 8.5rem; }
+  .shortcuts { display: none; }
+}
+@media (max-width: 359px) {
+  .section { padding-inline: 0; }
+  .intro { padding-inline: 16px; }
+  .card { border-inline: 0; border-radius: 0; }
+}
+.calendar > div > div:first-child { border: 0; border-radius: 0; }
+.calendar > div > div:last-child { padding: .25rem var(--edge) .45rem; margin: 0; border-top: 1px solid #e6e8df; }

@@ -659,6 +659,7 @@ async function sendWithSmtp(
     port: smtpPort,
     secure: smtpPort === 465,
     requireTLS: smtpPort !== 465,
+    connectionTimeout: 5000, greetingTimeout: 5000, socketTimeout: 8000,
     auth: {
       user: SMTP_USER,
       pass: SMTP_PASS,
@@ -697,6 +698,8 @@ async function deliverInquiry(inquiry: NfcInquiry): Promise<boolean> {
         `NFC-Anfrage konnte nicht über Resend versendet werden (Typ: ${errorType}).`
       )
     }
+    // An ambiguous provider timeout must not trigger a second delivery.
+    return false
   }
 
   if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {

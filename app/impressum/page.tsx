@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Impressum – NEON Webdesign & KI',
+  title: 'Impressum',
+  description: 'Anbieter und Kontaktdaten von NEON BW.',
   robots: { index: false },
   alternates: {
     canonical: '/impressum',

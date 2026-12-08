@@ -1,46 +1,45 @@
-'use client'
-
-import { Eye, MapPin, MessagesSquare, Smartphone } from 'lucide-react'
-import { Eyebrow, Reveal } from '@/components/premium/Reveal'
-
-const reasons = [
-  { icon: MessagesSquare, title: 'Direkt mit mir' },
-  { icon: Eye, title: 'Erst sehen, dann online' },
-  { icon: Smartphone, title: 'Für Handy und Computer' },
-]
+import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
+import StudioTransition from './StudioTransition'
 
 export default function FounderSection() {
   return (
-    <section id="ueber-neon" className="relative overflow-hidden bg-warm-gray py-24 md:py-32" aria-labelledby="founder-heading">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
-        <Reveal className="lg:col-span-7">
-          <Eyebrow>Über NEON BW</Eyebrow>
-          <h2 id="founder-heading" className="mt-6 text-balance text-[2.3rem] font-bold leading-[1.02] tracking-[-0.035em] text-text-dark sm:text-5xl md:text-6xl">
-            Persönlich. Lokal. <span className="text-text-dark/40">Ohne Umwege.</span>
-          </h2>
-          <figure className="mt-10 flex items-center gap-4">
-            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-text-dark text-lg font-bold text-neon ring-4 ring-neon/40">YT</span>
-            <figcaption className="flex flex-col">
-              <span className="text-base font-semibold text-text-dark">Yasin Tepe</span>
-              <span className="inline-flex items-center gap-1.5 text-sm text-text-muted">
-                <MapPin size={13} aria-hidden="true" /> Leinfelden-Echterdingen
-              </span>
-            </figcaption>
-          </figure>
-        </Reveal>
-
-        <ul className="grid gap-3 lg:col-span-5">
-          {reasons.map(({ icon: Icon, title }, i) => (
-            <Reveal key={title} delay={i * 0.08}>
-              <li className="group flex items-center gap-5 rounded-[24px] border border-text-dark/[0.07] bg-white p-5 transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-[0_30px_60px_-36px_rgba(0,0,0,.4)]">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-text-dark text-neon transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105">
-                  <Icon size={21} aria-hidden="true" />
-                </span>
-                <span className="text-lg font-semibold tracking-tight text-text-dark">{title}</span>
-              </li>
-            </Reveal>
-          ))}
-        </ul>
+    <section id="ueber-neon" className="founder" aria-labelledby="founder-title">
+      <div className="studio-wrap founder-layout">
+        <div className="founder-copy">
+          <StudioTransition />
+          <h2 id="founder-title" className="studio-title mt-5">Hallo, ich bin Yasin</h2>
+          <p>Ich gestalte Websites in Leinfelden-Echterdingen bei Stuttgart. Vom ersten Gespräch bis zur fertigen Seite arbeiten Sie direkt mit mir.</p>
+          <p>Sie haben schon eine Idee? Erzählen Sie mir davon.</p>
+          <Link className="studio-link" href="#kontakt-formular">Schreiben Sie mir <ArrowUpRight size={17} aria-hidden /></Link>
+        </div>
+        <div className="local-landscape" role="img" aria-label="Illustration von Stuttgart mit Fernsehturm und Weinbergen">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 600 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="vineyard" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+                <path d="M0 0V7" stroke="currentColor" strokeWidth="1.25" />
+              </pattern>
+            </defs>
+            <circle cx="398" cy="145" r="87" fill="#C5F74F" opacity=".34" />
+            <g stroke="currentColor" strokeWidth="1.25" fill="none">
+              <path d="M383 74h-21l-18-22h-77" />
+              <circle cx="383" cy="74" r="3.5" fill="#C5F74F" />
+            </g>
+            <text x="267" y="43" fill="currentColor" fontFamily="inherit" fontSize="18" fontWeight="550">Fernsehturm</text>
+            <g stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
+              <path d="M14 234Q85 170 150 197T270 223Q321 219 366 198T466 190Q517 201 582 174" />
+              <path d="M15 247Q85 184 150 210M29 253Q90 204 131 215M455 201Q503 223 585 187M488 217Q534 225 579 201" strokeWidth="1" />
+              <path d="M391 216L395 98H402L406 216M395 98L390 82H407L402 98M389 81H408V67H389ZM387 67H410M390 73H407M396 66L398 20H399L401 66" fill="#f0efe9" />
+              <path d="M398 38H400M397 44H400M397 50H400M396 56H401M398 99V214" />
+              <path d="M39 267V252H54V236H73V249H84V228L103 213L121 228V252H131V241H148V214H154V200L162 183L170 200V215H176V241H190V208L199 192L207 208V236H228V246H239V229H256V250H268V207H281V202H287V207H314V202H320V207H333V247H347V235H364V246H380V223H404V239H424V226L443 211L462 226V248H478V237H495V250H511V237H521V229H536V237H546V253H562" fill="#f0efe9" />
+              <path d="M151 220H173M162 183V173M199 192V185M158 229V234M166 229V234M99 235V239M107 235V239M278 218H323M281 226V232M292 226V232M303 226V232M314 226V232M437 231V236M447 231V236" />
+              <path d="M20 272Q124 226 231 269T438 260Q510 230 582 265L582 310H20Z" fill="#f0efe9" stroke="none" />
+              <path d="M20 272Q124 226 231 269T438 260Q510 230 582 265M36 281Q126 242 219 280M64 288Q137 260 195 284M391 291Q509 232 565 277M433 291Q510 255 545 280" />
+              <path d="M137 309Q254 226 399 275L365 289Q267 259 137 309Z" fill="url(#vineyard)" />
+              <path d="M167 311Q258 271 341 297M200 314Q263 289 312 302M93 151q12-4 18 5 4-12 17-11M141 131q8-2 12 4 3-7 11-7M488 115q10-2 15 5 4-8 13-7" />
+            </g>
+          </svg>
+        </div>
       </div>
     </section>
   )

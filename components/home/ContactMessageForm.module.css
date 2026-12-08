@@ -1,0 +1,57 @@
+form.lightForm {
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.lightForm label,
+.lightForm h3 {
+  color: #24271e;
+}
+
+.lightForm :is(input, textarea) {
+  color: #1d2119;
+  background-color: #fff;
+  border-color: #8b9182;
+}
+
+.lightForm :is(input, textarea)::placeholder {
+  color: #616858;
+}
+
+.lightForm :is(input, textarea):hover {
+  border-color: #616957;
+}
+
+.lightForm :is(input, textarea):focus-visible {
+  border-color: #4d6426;
+  outline: 2px solid #4d6426;
+  outline-offset: 2px;
+  background-color: #fff;
+  box-shadow: none;
+}
+
+.lightForm p {
+  color: #535a4b;
+}
+
+.lightForm a,
+.lightForm p[role='status'] {
+  color: #354d17;
+}
+
+.lightForm p[role='alert'] {
+  color: #902c21;
+}
+
+.lightForm button[type='submit'] {
+  box-shadow: none;
+}
+
+.lightForm button[type='submit']:focus-visible {
+  outline: 2px solid #4d6426;
+  outline-offset: 3px;
+}

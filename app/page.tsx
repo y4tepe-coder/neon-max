@@ -1,5 +1,4 @@
-import Hero from '@/components/home/Hero'
-import { MarqueeBanner } from '@/components/ui/marquee-banner'
+import StudioHero from '@/components/home/StudioHero'
 import ServicesOverview from '@/components/home/ServicesOverview'
 import ProcessSection from '@/components/home/ProcessSection'
 import ZeitSparen from '@/components/home/ZeitSparen'
@@ -9,13 +8,12 @@ import ClosingCTA from '@/components/home/ClosingCTA'
 export default function HomePage() {
   return (
     <>
-      <Hero />
-      <MarqueeBanner />
-      <ServicesOverview />
-      <ProcessSection />
+      <StudioHero />
       <ZeitSparen />
       <FounderSection />
-      <ClosingCTA />
+      <ServicesOverview />
+      <ProcessSection />
+      <ClosingCTA compact />
     </>
   )
 }

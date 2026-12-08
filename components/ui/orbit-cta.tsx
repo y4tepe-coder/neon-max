@@ -32,7 +32,7 @@ export function OrbitCTA({ href, children, variant = 'neon', size = 'lg', classN
       href={href}
       className={cn(
         'neon-orbit-cta group relative inline-flex items-center justify-between gap-3 rounded-full font-semibold tracking-tight',
-        'transition-[box-shadow,transform] duration-300 ease-out active:scale-[.97]',
+        'motion-safe:transition-[box-shadow,transform] duration-300 ease-out motion-safe:active:scale-[.97]',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A]',
         size === 'lg' ? 'h-14 pl-7 pr-1.5 text-base' : 'h-11 pl-5 pr-1 text-sm',
         variants[variant],
@@ -43,18 +43,18 @@ export function OrbitCTA({ href, children, variant = 'neon', size = 'lg', classN
       <span
         aria-hidden="true"
         className={cn(
-          'relative grid place-items-center overflow-hidden rounded-full transition-transform duration-500 ease-[cubic-bezier(.65,0,.25,1)]',
+          'relative grid place-items-center overflow-hidden rounded-full motion-safe:transition-transform duration-500 ease-[cubic-bezier(.65,0,.25,1)]',
           size === 'lg' ? 'h-11 w-11' : 'h-9 w-9',
           'scale-[.55] bg-transparent group-hover:scale-100 group-focus-visible:scale-100',
         )}
       >
-        <span className={cn('absolute inset-0 rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100', orb[variant])} />
+        <span className={cn('absolute inset-0 rounded-full opacity-0 motion-safe:transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100', orb[variant])} />
         <ArrowRight
           size={size === 'lg' ? 18 : 16}
           strokeWidth={2.4}
           className={cn(
-            'relative z-10 scale-[1.7] transition-all duration-500 ease-[cubic-bezier(.65,0,.25,1)] group-hover:scale-100',
-            variant === 'neon' ? 'group-hover:text-neon' : variant === 'dark' ? 'group-hover:text-text-dark' : 'group-hover:text-off-white',
+            'relative z-10 scale-[1.7] motion-safe:transition-all duration-500 ease-[cubic-bezier(.65,0,.25,1)] group-hover:scale-100 group-focus-visible:scale-100',
+            variant === 'neon' ? 'group-hover:text-neon group-focus-visible:text-neon' : variant === 'dark' ? 'group-hover:text-text-dark group-focus-visible:text-text-dark' : 'group-hover:text-off-white group-focus-visible:text-off-white',
           )}
         />
       </span>

@@ -1,26 +1,34 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef } from 'react'
 
 export function ScrollProgress() {
-  const [progress, setProgress] = useState(0)
-
+  const bar = useRef<HTMLDivElement>(null)
   useEffect(() => {
+    let frame = 0
     const update = () => {
-      const scrollTop = window.scrollY
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight
-      setProgress(docHeight > 0 ? (scrollTop / docHeight) * 100 : 0)
+      frame = 0
+      const range = document.documentElement.scrollHeight - window.innerHeight
+      const progress = range > 0 ? Math.max(0, Math.min(1, window.scrollY / range)) : 0
+      if (bar.current) bar.current.style.transform = `scaleX(${progress})`
     }
-    window.addEventListener('scroll', update, { passive: true })
-    return () => window.removeEventListener('scroll', update)
+    const queue = () => { if (!frame) frame = requestAnimationFrame(update) }
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(queue) : null
+    observer?.observe(document.body)
+    window.addEventListener('scroll', queue, { passive: true })
+    window.addEventListener('resize', queue)
+    window.addEventListener('pageshow', queue)
+    update()
+    return () => {
+      cancelAnimationFrame(frame)
+      observer?.disconnect()
+      window.removeEventListener('scroll', queue)
+      window.removeEventListener('resize', queue)
+      window.removeEventListener('pageshow', queue)
+    }
   }, [])
 
-  return (
-    <div className="fixed top-0 left-0 right-0 z-[9999] h-[2px] bg-transparent">
-      <div
-        className="h-full bg-[#C5F74F] transition-none"
-        style={{ width: `${progress}%` }}
-      />
-    </div>
-  )
+  return <div ref={bar} aria-hidden="true"
+    className="pointer-events-none fixed inset-x-0 top-0 z-[9999] h-[2px] origin-left bg-neon"
+    style={{ transform: 'scaleX(0)' }} />
 }

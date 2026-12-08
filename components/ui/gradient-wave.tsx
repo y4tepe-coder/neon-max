@@ -380,7 +380,6 @@ class Gradient {
       u_time: new this.minigl.Uniform({ value: 0 }),
       u_shadow_power: new this.minigl.Uniform({ value: 5 }),
       u_darken_top: new this.minigl.Uniform({ value: 0 }),
-      u_active_colors: new this.minigl.Uniform({ value: [1, 1, 1, 1], type: 'vec4' }),
       u_global: new this.minigl.Uniform({
         value: {
           noiseFreq: new this.minigl.Uniform({ value: [0.00014, 0.00029], type: 'vec2' }),
@@ -497,19 +496,17 @@ void main() {
   vec3 pos = vec3(position.x, position.y + tilt + incline + noise - offset, position.z);
   v_color = u_baseColor;
   for (int i = 0; i < u_waveLayers_length; i++) {
-    if (u_active_colors[i + 1] == 1.) {
-      WaveLayers layer = u_waveLayers[i];
-      float layerNoise = smoothstep(
-        layer.noiseFloor,
-        layer.noiseCeil,
-        snoise(vec3(
-          noiseCoord.x * layer.noiseFreq.x + time * layer.noiseFlow,
-          noiseCoord.y * layer.noiseFreq.y,
-          time * layer.noiseSpeed + layer.noiseSeed
-        )) / 2.0 + 0.5
-      );
-      v_color = blendNormal(v_color, layer.color, pow(layerNoise, 4.));
-    }
+    WaveLayers layer = u_waveLayers[i];
+    float layerNoise = smoothstep(
+      layer.noiseFloor,
+      layer.noiseCeil,
+      snoise(vec3(
+        noiseCoord.x * layer.noiseFreq.x + time * layer.noiseFlow,
+        noiseCoord.y * layer.noiseFreq.y,
+        time * layer.noiseSpeed + layer.noiseSeed
+      )) / 2.0 + 0.5
+    );
+    v_color = blendNormal(v_color, layer.color, pow(layerNoise, 4.));
   }
   gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
 }`
@@ -530,7 +527,6 @@ void main() {
     this.mesh = new this.minigl.Mesh(geometry, material)
 
     this.resize()
-    window.addEventListener('resize', () => this.resize())
   }
 
   resize(): void {
@@ -542,7 +538,7 @@ void main() {
     const ySegCount = Math.ceil(height * 0.05)
     this.mesh.geometry.setTopology(xSegCount, ySegCount)
     this.mesh.geometry.setSize(width, height)
-    this.mesh.material.uniforms.u_shadow_power.value = width < 600 ? 5 : 6
+    if (!this.isPlaying) this.minigl.render()
   }
 
   animate = (timestamp: number): void => {
@@ -555,13 +551,15 @@ void main() {
   }
 
   start(): void {
+    if (this.isPlaying) return
     this.isPlaying = true
     this.animationId = requestAnimationFrame(this.animate)
   }
 
   stop(): void {
     this.isPlaying = false
-    if (this.animationId) cancelAnimationFrame(this.animationId)
+    if (this.animationId !== undefined) cancelAnimationFrame(this.animationId)
+    this.animationId = undefined
   }
 }
 
@@ -596,10 +594,10 @@ export function GradientWave({
   deform = { incline: 0.3, noiseAmp: 180, noiseFlow: 2.5 },
 }: GradientWaveProps) {
   const containerRef = useRef<HTMLDivElement>(null)
-  const gradientRef = useRef<Gradient | null>(null)
 
   useEffect(() => {
-    if (!containerRef.current) return
+    const container = containerRef.current
+    if (!container) return
 
     const canvas = document.createElement('canvas')
     Object.assign(canvas.style, {
@@ -610,12 +608,11 @@ export function GradientWave({
       height: '100%',
       display: 'block',
     })
-    containerRef.current.appendChild(canvas)
-    let io: IntersectionObserver | null = null
+    container.appendChild(canvas)
+    let dispose: (() => void) | undefined
 
     try {
       const gradient = new Gradient(canvas, colors)
-      gradientRef.current = gradient
 
       gradient.mesh.material.uniforms.u_shadow_power.value = shadowPower
       gradient.mesh.material.uniforms.u_darken_top.value = darkenTop ? 1 : 0
@@ -633,29 +630,40 @@ export function GradientWave({
       if (deform.noiseFlow !== undefined) vd.noiseFlow.value = deform.noiseFlow
       if (deform.noiseSeed !== undefined) vd.noiseSeed.value = deform.noiseSeed
 
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      if (isPlaying) {
-        gradient.start()
-        // Reduced motion: keep a single still frame instead of a moving background.
-        if (reduce) requestAnimationFrame(() => requestAnimationFrame(() => gradient.stop()))
+      const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+      let visible = true
+      const sync = () => {
+        if (isPlaying && !motion.matches && visible && !document.hidden) gradient.start()
+        else gradient.stop()
       }
-      // Pause the WebGL loop while the hero is off-screen (battery / scroll performance).
-      if (!reduce && isPlaying && 'IntersectionObserver' in window && containerRef.current) {
-        io = new IntersectionObserver(([entry]) => {
-          if (entry.isIntersecting) { if (!gradient.isPlaying) gradient.start() } else gradient.stop()
-        })
-        io.observe(containerRef.current)
+      const resize = () => gradient.resize()
+      const observer = 'IntersectionObserver' in window ? new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting
+        sync()
+      }) : null
+      dispose = () => {
+        observer?.disconnect()
+        window.removeEventListener('resize', resize)
+        document.removeEventListener('visibilitychange', sync)
+        motion.removeEventListener('change', sync)
+        gradient.stop()
+        gradient.minigl.gl.getExtension('WEBGL_lose_context')?.loseContext()
       }
+      observer?.observe(container)
+      window.addEventListener('resize', resize, { passive: true })
+      document.addEventListener('visibilitychange', sync)
+      motion.addEventListener('change', sync)
+      gradient.minigl.render()
+      sync()
     } catch (error) {
-      console.error('Failed to initialize gradient:', error)
+      if (!(error instanceof Error && error.message === 'WebGL not supported')) {
+        console.warn('Using the static gradient.', error)
+      }
     }
 
     return () => {
-      io?.disconnect()
-      gradientRef.current?.stop()
-      if (containerRef.current?.contains(canvas)) {
-        containerRef.current.removeChild(canvas)
-      }
+      dispose?.()
+      canvas.remove()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -663,6 +671,8 @@ export function GradientWave({
   return (
     <div
       ref={containerRef}
+      aria-hidden="true"
+      style={{ background: `linear-gradient(115deg, ${colors.join(', ')})` }}
       className={`absolute inset-0 z-0 w-full h-full overflow-hidden ${className}`}
     />
   )

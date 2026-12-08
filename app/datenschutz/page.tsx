@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Datenschutz – NEON Webdesign & KI',
+  title: 'Datenschutzerklärung',
+  description: 'Informationen zum Datenschutz auf der Website von NEON BW.',
   robots: { index: false },
 }
 
@@ -11,7 +12,7 @@ export default function DatenschutzPage() {
       <section className="py-24 md:py-32 bg-off-white">
         <div className="max-w-3xl mx-auto px-6 lg:px-8">
           <h1 className="text-4xl font-bold text-text-dark mb-2">Datenschutzerklärung</h1>
-          <p className="text-text-muted text-sm mb-10">Stand: November 2026</p>
+          <p className="text-text-muted text-sm mb-10">Stand: Dezember 2026</p>
 
           <div className="space-y-8 text-text-muted">
 
@@ -61,9 +62,9 @@ export default function DatenschutzPage() {
               <p className="leading-relaxed">
                 Wenn Sie uns über das Kontaktformular, per E-Mail oder WhatsApp kontaktieren, werden die übermittelten
                 Daten (Name, E-Mail-Adresse, Nachrichteninhalt) zum Zweck der Bearbeitung
-                Ihrer Anfrage gespeichert. Das Kontaktformular leitet die Nachricht von unserem Webhosting
-                an unser E-Mail-Postfach weiter. Diese Daten geben wir nicht ohne Ihre Einwilligung
-                weiter. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse
+                Ihrer Anfrage gespeichert. Das Formular sendet die Angaben über unseren E-Mail-Dienst an unser Gmail-Postfach.
+                Für den Versand nutzen wir je nach Hosting den eingerichteten SMTP-Dienst, Resend
+                oder den Maildienst unseres Webhosters. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse
                 an der Beantwortung von Anfragen).
               </p>
             </div>
@@ -87,22 +88,24 @@ export default function DatenschutzPage() {
               </p>
             </div>
 
-            <div>
+            <div id="calendly">
               <h2 className="text-lg font-semibold text-text-dark mb-2">6. Calendly (Terminbuchung)</h2>
               <p className="leading-relaxed">
-                Für frühere Terminbuchungen haben wir Calendly genutzt (Calendly LLC, 271 17th St NW,
-                Atlanta, GA 30363, USA). Bei diesen Buchungen wurden die Angaben an
-                Calendly übertragen und dort verarbeitet. Weitere Informationen finden
-                Sie in der Datenschutzerklärung von Calendly:{' '}
-                <a
-                  href="https://calendly.com/privacy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium text-text-dark underline decoration-neon decoration-2 underline-offset-4 hover:decoration-text-dark"
-                >
-                  calendly.com/privacy
-                </a>
-                . Über diese Website werden derzeit keine Termine über Calendly gebucht.
+                Für Telefontermine nutzen wir Calendly LLC (USA). Auf der Startseite wird der Kalender geladen,
+                sobald Sie sich beim Scrollen dem Kontaktbereich nähern. Auf der separaten Terminseite
+                lädt er beim Öffnen. Dabei können Ihre IP-Adresse und Browserdaten in den USA verarbeitet
+                und Cookies gesetzt werden. Wenn Sie uns ohne Kalender schreiben möchten, nutzen Sie
+                die <a href="/kontakt" className="font-medium underline underline-offset-2">Nachrichtenseite</a> oder E-Mail.
+              </p>
+              <p className="mt-3 leading-relaxed">
+                Wenn Sie einen Termin buchen, verarbeitet Calendly Ihren Namen, Ihre E-Mail-Adresse,
+                Ihre Telefonnummer, den Termin und Ihre freiwilligen Angaben. Wir nutzen diese Daten
+                zur Vorbereitung und Durchführung des Gesprächs. Auch beim Öffnen des direkten
+                Buchungslinks besuchen Sie Calendly. Weitere Informationen finden Sie in den{' '}
+                <a href="https://calendly.com/legal/privacy-notice" target="_blank" rel="noopener noreferrer"
+                  className="font-medium text-text-dark underline decoration-neon decoration-2 underline-offset-4 hover:decoration-text-dark">
+                  Datenschutzhinweisen von Calendly
+                </a>.
               </p>
             </div>
 
@@ -143,10 +146,9 @@ export default function DatenschutzPage() {
             <div>
               <h2 className="text-lg font-semibold text-text-dark mb-2">9. Cookies</h2>
               <p className="leading-relaxed">
-                Diese Website verwendet keine Tracking- oder Marketing-Cookies. Es werden
-                ausschließlich technisch notwendige Cookies eingesetzt, die für den Betrieb
-                der Website erforderlich sind und keine personenbezogenen Daten an Dritte
-                übermitteln.
+                Auf unseren eigenen Seiten setzen wir keine Tracking- oder Marketing-Cookies ein.
+                Wenn Sie den Buchungskalender laden, kann Calendly eigene Cookies verwenden.
+                Die Einstellungen dazu finden Sie im Kalender.
               </p>
             </div>
 

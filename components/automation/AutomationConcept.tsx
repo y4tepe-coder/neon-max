@@ -58,7 +58,7 @@ function FlowCard({ title, nodes, offset }: { title: string; nodes: [Node, Node,
               >
                 <Icon size={22} aria-hidden="true" />
               </motion.span>
-              <span className={`text-xs font-semibold transition-colors duration-500 ${on ? 'text-off-white' : 'text-white/40'}`}>{label}</span>
+              <span className={`text-xs font-semibold transition-colors duration-500 ${on ? 'text-off-white' : 'text-white/60'}`}>{label}</span>
             </div>
           )
         })}

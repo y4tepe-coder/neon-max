@@ -2,16 +2,15 @@
 
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import Link from 'next/link'
 import { Check, CalendarCheck, Inbox, MailCheck, ListChecks } from 'lucide-react'
 import { GradientWave } from '@/components/ui/gradient-wave'
 import { GridPattern } from '@/components/ui/grid-pattern'
 import { BorderBeam } from '@/components/ui/border-beam'
-import { OrbitCTA } from '@/components/ui/orbit-cta'
+import { ContactActions } from '@/components/ui/contact-actions'
 import { SiteBuilderMockup } from '@/components/home/SiteBuilderMockup'
 
 const ease = [0.16, 1, 0.3, 1] as const
-const audiences = ['Gründer.', 'Freelancer.', 'Selbstständige.']
+const audiences = ['Gründer', 'Freelancer', 'Betriebe']
 
 function useFade() {
   const reduced = useReducedMotion()
@@ -109,21 +108,20 @@ function AutomationShowcase() {
       <div className="relative rounded-[26px] border border-white/10 bg-[#0f0f0f]/85 p-5 shadow-[0_60px_120px_-40px_rgba(0,0,0,.9)] backdrop-blur-xl sm:p-6">
         <BorderBeam size={180} duration={9} />
         <div className="mb-5 flex items-center justify-between">
-          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-white/45">Beispiel</span>
+          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">Beispiel</span>
           <span className="rounded-full bg-neon/10 px-2.5 py-1 text-[11px] font-semibold text-neon">automatisch</span>
         </div>
-        <ol className="relative flex flex-col gap-3">
-          <span aria-hidden="true" className="absolute bottom-6 left-[1.375rem] top-6 w-px bg-white/10" />
+        <ol className="relative flex flex-col gap-3 before:absolute before:bottom-6 before:left-[1.375rem] before:top-6 before:w-px before:bg-white/10">
           {flowSteps.map(({ icon: Icon, title, meta }, i) => {
             const done = i < active
             return (
               <li key={title} className="relative flex items-center gap-4 rounded-2xl border border-white/[0.06] bg-white/[0.03] p-3 transition-colors duration-500" style={done ? { borderColor: 'rgba(197,247,79,.25)', background: 'rgba(197,247,79,.05)' } : undefined}>
-                <span className={`relative z-10 grid h-11 w-11 shrink-0 place-items-center rounded-xl transition-colors duration-500 ${done ? 'bg-neon text-text-dark' : 'bg-white/[0.06] text-white/50'}`}>
+                <span aria-hidden="true" className={`relative z-10 grid h-11 w-11 shrink-0 place-items-center rounded-xl transition-colors duration-500 ${done ? 'bg-neon text-text-dark' : 'bg-white/[0.06] text-white/50'}`}>
                   {done ? <Check size={19} strokeWidth={2.6} /> : <Icon size={19} />}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className={`block text-sm font-semibold transition-colors duration-500 ${done ? 'text-off-white' : 'text-white/55'}`}>{title}</span>
-                  <span className="block text-xs text-white/40">{meta}</span>
+                  <span className="block text-xs text-white/60">{meta}</span>
                 </span>
               </li>
             )
@@ -146,7 +144,7 @@ export default function Hero({ automation = false }: { automation?: boolean }) {
           <motion.div {...fade(0)}>
             <span className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pl-2 pr-4 text-[13px] font-medium text-white/80 backdrop-blur-md">
               <span className="rounded-full bg-neon px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-text-dark">BW</span>
-              {automation ? 'Automationen' : 'Webdesign · Region Stuttgart'}
+              {automation ? 'Automationen' : 'Webdesign aus der Region Stuttgart'}
             </span>
           </motion.div>
 
@@ -159,7 +157,7 @@ export default function Hero({ automation = false }: { automation?: boolean }) {
           ) : (
             <motion.h1
               {...fade(0.08)}
-              aria-label="Websites für Gründer, Freelancer und Selbstständige"
+              aria-label="Websites für Gründer, Freelancer und Betriebe"
               className="mt-7 text-[clamp(2.6rem,9.4vw,5.6rem)] font-bold leading-[0.98] tracking-[-0.04em]"
             >
               <span aria-hidden="true">Websites für</span>
@@ -172,14 +170,8 @@ export default function Hero({ automation = false }: { automation?: boolean }) {
             {automation ? 'Sagen Sie mir, was nervt. Wir finden gemeinsam die Lösung.' : 'Persönlich gestaltet. Sie sehen alles, bevor es online geht.'}
           </motion.p>
 
-          <motion.div {...fade(0.28)} className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-            <OrbitCTA href="#kontakt">Gespräch anfragen</OrbitCTA>
-            <Link
-              href={automation ? '#beispiele' : '#ablauf'}
-              className="hidden h-14 items-center justify-center rounded-full px-6 text-base font-semibold text-white/80 underline-offset-[6px] transition-colors hover:text-white hover:underline sm:inline-flex sm:px-2"
-            >
-              {automation ? 'Beispiele ansehen' : 'So läuft es ab'}
-            </Link>
+          <motion.div {...fade(0.28)} className="mt-9">
+            <ContactActions topic={automation ? 'automationen' : undefined} />
           </motion.div>
         </div>
 

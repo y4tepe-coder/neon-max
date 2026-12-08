@@ -1,11 +1,13 @@
 // Adapted from 21st.dev "Animated Bento Features" by emiralbayrak038
 // https://21st.dev/@emiralbayrak038/components/animated-bento-features
-// Structure and animations kept; colours, copy, glyphs and fonts switched to NEON BW tokens.
-// Fake numbers (gauge percentage) removed on purpose.
 "use client";
 
 import * as React from "react";
-import { CalendarCheck, Image as ImageIcon, LayoutTemplate, Mail, MapPin, Type, Smartphone, Star, Phone, Pencil } from "lucide-react";
+import Link from "next/link";
+import {
+  ArrowUpRight, CalendarCheck, Camera, Globe, Image as ImageIcon, LayoutTemplate,
+  Mail, MapPin, Pause, Pencil, Play, Smartphone, Star, Type, Workflow,
+} from "lucide-react";
 
 function cn(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(" ");
@@ -25,32 +27,41 @@ export interface BentoFeaturesProps extends Omit<React.HTMLAttributes<HTMLElemen
   features?: Partial<Record<BentoFeatureKey, BentoFeatureCopy>>;
   /** Accent color used by every illustration (any CSS color) */
   accent?: string;
-  /** Your mark, shown on the highlighted tiles (defaults to a simple glyph) */
-  logo?: React.ReactNode;
   /** Label next to the pulsing dot on the gauge card */
   liveLabel?: string;
   /** Label of the button on the action card */
   actionLabel?: string;
+  actionHref?: string;
+  flowHref?: string;
   /** Five chip labels on the flow card */
   flowLabels?: [string, string, string, string, string];
   /** Font stack for the headline and card titles */
   fontFamily?: string;
-  /** Small label above the headline */
-  eyebrow?: React.ReactNode;
-  /** Paragraph under the headline */
-  intro?: React.ReactNode;
-  /** Content under the grid (e.g. a CTA) */
-  footer?: React.ReactNode;
   /** Optional DOM ids per card, for in-page anchors */
   ids?: Partial<Record<BentoFeatureKey, string>>;
 }
 
 const DEFAULT_COPY: Record<BentoFeatureKey, BentoFeatureCopy> = {
-  connect: { title: "Neue Website", description: "Von der Startseite bis zum Kontakt: alles, was Ihre Kundschaft wissen muss – klar aufgebaut." },
-  performance: { title: "Website erneuern", description: "Ihre bestehende Seite wirkt veraltet? Wir verbessern Aufbau, Texte und Design." },
-  action: { title: "Kontakt und Termine", description: "Ein Klick zur Anfrage: Kontaktformular oder Terminbuchung, wenn Sie das möchten." },
-  assets: { title: "Texte und Bilder", description: "Sie müssen nicht alles fertig haben. Wir klären gemeinsam, was schon da ist und was noch fehlt." },
-  flow: { title: "Automationen, wenn Sie möchten", description: "Anfragen, Termine und Erinnerungen laufen im Hintergrund – Sie entscheiden, was automatisch passiert." },
+  connect: {
+    title: "Ihre erste Website",
+    description: "Ich bringe Ihr Angebot auf den Punkt. Auf dem Handy genauso wie am Schreibtisch.",
+  },
+  performance: {
+    title: "Website modernisieren",
+    description: "Ich überarbeite Gestaltung, Navigation und Ladezeit Ihrer bestehenden Website.",
+  },
+  action: {
+    title: "Termine online buchen",
+    description: "Ihre Kunden wählen selbst einen freien Termin. Probieren Sie es mit meinem Kalender aus.",
+  },
+  assets: {
+    title: "Worte und Bilder",
+    description: "Sie erzählen mir von Ihrer Arbeit. Ich schreibe die Texte und suche mit Ihnen die passenden Bilder aus.",
+  },
+  flow: {
+    title: "Anfragen automatisieren",
+    description: "Vom Formular in den Kalender oder ins Postfach. Ich verbinde die Werkzeuge, die Sie bereits nutzen.",
+  },
 };
 
 const mix = (pct: number, other: string) =>
@@ -72,22 +83,26 @@ const STYLES = `
 }
 @keyframes bf-press { 0%, 43% { transform: scale(1) } 47% { transform: scale(.95) } 57%, 100% { transform: scale(1) } }
 @keyframes bf-ripple { 0%, 45% { transform: scale(1); opacity: 0 } 47% { opacity: .6 } 72%, 100% { transform: scale(1.32, 1.85); opacity: 0 } }
-.bf-root [data-bf-anim] { animation-play-state: paused; }
-.bf-root[data-inview="true"] [data-bf-anim] { animation-play-state: running; }
+@keyframes bf-rise {
+  from { transform: translate(var(--bf-from-x), var(--bf-from-y)) scale(.25); opacity: 0 }
+  to { transform: none; opacity: 1 }
+}
+.bf-root [data-bf-anim] { animation-play-state: paused !important; }
+.bf-root[data-playing=true] article[data-visible=true] [data-bf-anim] { animation-play-state: running !important; }
+.bf-root[data-playing=true] article[data-seen=true] .bf-coin { animation: bf-rise .85s cubic-bezier(.3,1.35,.5,1) var(--bf-delay) backwards; }
 .bf-origin { transform-box: fill-box; transform-origin: center; }
+.bf-cursor { transform: translate(50px, 9px); }
+.bf-ripple { opacity: 0; }
+.bf-art { container-type: inline-size; }
+@container (max-width: 332px) {
+  .bf-coins { scale: .8; }
+  .bf-box { width: 185px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .bf-root [data-bf-anim] { animation: none !important; }
-  .bf-root [data-bf-enter] { transition: none !important; }
+  .bf-root * { transition: none !important; }
 }
 `;
-
-function DefaultLogo() {
-  return (
-    <span aria-hidden className="select-none text-[26px] font-black leading-none tracking-tight" style={{ color: "#111111" }}>
-      N<span style={{ color: "#F8F7F4", textShadow: "0 1px 0 rgba(0,0,0,.25)" }}>.</span>
-    </span>
-  );
-}
 
 function AccentTile({
   size,
@@ -129,7 +144,7 @@ const APP_GLYPHS: React.ReactNode[] = [
 const TILE = 52;
 const STEP = 92;
 
-function ConnectArt({ logo }: { logo: React.ReactNode }) {
+function ConnectArt() {
   const n = APP_GLYPHS.length;
   const keyframes = React.useMemo(() => {
     let kf = "";
@@ -189,7 +204,7 @@ function ConnectArt({ logo }: { logo: React.ReactNode }) {
           }}
         />
         <AccentTile size={84} radius={24}>
-          {logo}
+          <Globe size={42} strokeWidth={1.8} className="text-dark-bg" />
         </AccentTile>
       </div>
     </div>
@@ -202,7 +217,7 @@ const GAUGE = { cx: 130, cy: 132, r: 92, segments: 5 };
 
 function gaugePoint(deg: number, r: number) {
   const a = (deg * Math.PI) / 180;
-  return [GAUGE.cx + r * Math.cos(a), GAUGE.cy + r * Math.sin(a)] as const;
+  return [(GAUGE.cx + r * Math.cos(a)).toFixed(3), (GAUGE.cy + r * Math.sin(a)).toFixed(3)] as const;
 }
 
 function GaugeArt({ value, liveLabel }: { value: number; liveLabel: string }) {
@@ -310,29 +325,25 @@ function ActionArt({ label }: { label: string }) {
       <div className="relative">
         <span
           data-bf-anim
-          className="absolute inset-0 rounded-full"
+          className="bf-ripple absolute inset-0 rounded-full"
           style={{ border: "2px solid var(--bf-accent)", animation: `bf-ripple ${loop} ease-out infinite` }}
         />
         <div
           data-bf-anim
-          className="relative inline-flex select-none items-center gap-2 rounded-full px-5 py-2.5 text-[15px] font-semibold text-white"
+          className="relative inline-flex select-none items-center gap-2 rounded-full px-5 py-3 text-[15px] font-bold text-dark-bg"
           style={{
             background: `linear-gradient(180deg, ${mix(86, "#fff")}, ${mix(90, "#000")})`,
             boxShadow: `inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(0,0,0,.12), 0 10px 22px -8px ${mix(85, "transparent")}`,
-            textShadow: "0 1px 1px rgba(0,0,0,.18)",
             animation: `bf-press ${loop} ease-in-out infinite`,
           }}
         >
-          <svg viewBox="0 0 20 20" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
-            <rect x="3.5" y="2.5" width="13" height="15" rx="2.5" />
-            <path d="M7 7h6M7 10.500h6M7 14h3.5" strokeLinecap="round" />
-          </svg>
+          <CalendarCheck size={18} aria-hidden />
           {label}
         </div>
         <svg
           data-bf-anim
           viewBox="0 0 24 24"
-          className="absolute left-1/2 top-1/2 h-6 w-6"
+          className="bf-cursor pointer-events-none absolute left-1/2 top-1/2 h-6 w-6"
           style={{
             animation: `bf-cursor ${loop} cubic-bezier(.5,0,.2,1) infinite`,
             filter: "drop-shadow(0 3px 4px rgba(0,0,0,.3))",
@@ -361,10 +372,10 @@ const COINS: Array<{ x: number; y: number; size: number; color: string; ink: str
   { x: -26, y: -124, size: 46, color: "accent", ink: "#111111", glyph: <Star className={coinIcon} strokeWidth={2.4} />, r: -4, d: 5 },
   { x: 36, y: -154, size: 38, color: "#1A2E04", ink: "#C5F74F", glyph: <Pencil className={coinIcon} strokeWidth={2.4} />, r: 10, d: 4.2 },
   { x: 88, y: -120, size: 42, color: "#A8D93A", ink: "#111111", glyph: <Smartphone className={coinIcon} strokeWidth={2.4} />, r: -8, d: 5.8 },
-  { x: 140, y: -96, size: 34, color: "#3a3a3a", ink: "#F8F7F4", glyph: <Phone className={coinIcon} strokeWidth={2.4} />, r: 14, d: 4.9 },
+  { x: 140, y: -96, size: 34, color: "#3a3a3a", ink: "#F8F7F4", glyph: <Camera className={coinIcon} strokeWidth={2.4} />, r: 14, d: 4.9 },
 ];
 
-function AssetsArt({ seen, font }: { seen: boolean; font: string }) {
+function AssetsArt() {
   const shadeId = React.useId();
   const fade = "linear-gradient(to bottom, #000 70%, transparent 100%)";
   return (
@@ -381,24 +392,22 @@ function AssetsArt({ seen, font }: { seen: boolean; font: string }) {
         <span className="absolute bottom-0 left-1/2 h-[236px] w-[236px] -translate-x-1/2 translate-y-1/2 rounded-full bg-dark-card" />
       </div>
 
-      <div className="absolute bottom-0 left-1/2 z-10">
+      <div className="bf-coins absolute bottom-0 left-1/2 z-10">
         {COINS.map((coin, i) => {
           const color = coin.color === "accent" ? "var(--bf-accent)" : coin.color;
           return (
             <div
               key={i}
-              data-bf-enter
-              className="absolute"
+              data-bf-anim
+              className="bf-coin absolute"
               style={{
                 left: coin.x - coin.size / 2,
                 top: coin.y - coin.size / 2,
                 width: coin.size,
                 height: coin.size,
-                opacity: seen ? 1 : 0,
-                transform: seen
-                  ? "translate(0, 0) scale(1)"
-                  : `translate(${-coin.x * 0.8}px, ${-coin.y - 10}px) scale(.25)`,
-                transition: `transform .95s cubic-bezier(.3,1.45,.5,1) ${0.35 + i * 0.09}s, opacity .4s ease ${0.35 + i * 0.09}s`,
+                ["--bf-from-x" as string]: `${-coin.x * 0.8}px`,
+                ["--bf-from-y" as string]: `${-coin.y - 10}px`,
+                ["--bf-delay" as string]: `${i * 0.09}s`,
               }}
             >
               <div
@@ -407,8 +416,6 @@ function AssetsArt({ seen, font }: { seen: boolean; font: string }) {
                 style={{
                   ["--bf-r" as string]: `${coin.r}deg`,
                   color: coin.ink,
-                  fontFamily: font,
-                  fontSize: coin.size * 0.46,
                   background: `radial-gradient(circle at 32% 26%, color-mix(in srgb, ${color} 70%, #fff), ${color} 58%, color-mix(in srgb, ${color} 78%, #000))`,
                   boxShadow: "inset 0 0 0 1.5px rgba(255,255,255,.28), 0 8px 16px -6px rgba(0,0,0,.35)",
                   animation: `bf-float ${coin.d}s ease-in-out ${-i * 0.7}s infinite`,
@@ -423,7 +430,7 @@ function AssetsArt({ seen, font }: { seen: boolean; font: string }) {
 
       <svg
         viewBox="0 0 240 132"
-        className="absolute bottom-[-22px] left-1/2 z-20 w-[236px] -translate-x-1/2 text-off-white"
+        className="bf-box absolute bottom-[-22px] left-1/2 z-20 w-[236px] -translate-x-1/2 text-off-white"
         stroke="currentColor"
         strokeOpacity=".14"
         strokeLinejoin="round"
@@ -454,16 +461,16 @@ function AssetsArt({ seen, font }: { seen: boolean; font: string }) {
 /* ------------------------------------ 5 · data flow ------------------------------------ */
 
 const FLOW: Array<{ chip?: { x: number; y: number; w: number; color: string }; d: string; dot: [number, number] }> = [
-  { chip: { x: 26, y: 50, w: 100, color: "#f59e0b" }, d: "M126 62H150Q160 62 160 72V84Q160 94 170 94H196", dot: [126, 62] },
-  { chip: { x: 316, y: 26, w: 108, color: "#f97316" }, d: "M316 38H300Q290 38 290 48V78Q290 88 280 88H264", dot: [316, 38] },
-  { chip: { x: 352, y: 96, w: 84, color: "#22c55e" }, d: "M352 108H264", dot: [352, 108] },
-  { chip: { x: 328, y: 160, w: 86, color: "#8b5cf6" }, d: "M328 172H300Q290 172 290 162V138Q290 128 280 128H264", dot: [328, 172] },
-  { chip: { x: 58, y: 150, w: 66, color: "#ef4444" }, d: "M124 162H150Q160 162 160 152V132Q160 122 170 122H196", dot: [124, 162] },
+  { chip: { x: 26, y: 50, w: 100, color: "#C5F74F" }, d: "M126 62H150Q160 62 160 72V84Q160 94 170 94H196", dot: [126, 62] },
+  { chip: { x: 316, y: 26, w: 108, color: "#E3EAD5" }, d: "M316 38H300Q290 38 290 48V78Q290 88 280 88H264", dot: [316, 38] },
+  { chip: { x: 352, y: 96, w: 84, color: "#C5F74F" }, d: "M352 108H264", dot: [352, 108] },
+  { chip: { x: 328, y: 160, w: 86, color: "#E3EAD5" }, d: "M328 172H300Q290 172 290 162V138Q290 128 280 128H264", dot: [328, 172] },
+  { chip: { x: 58, y: 150, w: 66, color: "#C5F74F" }, d: "M124 162H150Q160 162 160 152V132Q160 122 170 122H196", dot: [124, 162] },
   { d: "M150 20H220Q230 20 230 30V74", dot: [150, 20] },
   { d: "M84 108H196", dot: [84, 108] },
 ];
 
-function FlowArt({ labels, logo }: { labels: string[]; logo: React.ReactNode }) {
+function FlowArt({ labels }: { labels: string[] }) {
   const tileId = React.useId();
   return (
     <div className="absolute inset-0 flex items-center justify-center px-3">
@@ -521,7 +528,7 @@ function FlowArt({ labels, logo }: { labels: string[]; logo: React.ReactNode }) 
                 y={item.chip.y + 12.5}
                 textAnchor="middle"
                 dominantBaseline="central"
-                fontSize="11.5"
+                fontSize="15"
                 fontWeight="500"
                 style={{ fill: `color-mix(in srgb, ${item.chip.color} 76%, currentColor)` }}
               >
@@ -543,9 +550,7 @@ function FlowArt({ labels, logo }: { labels: string[]; logo: React.ReactNode }) 
         />
         <rect x="196" y="74" width="68" height="68" rx="19" fill={`url(#${tileId})`} />
         <rect x="196.5" y="74.5" width="67" height="67" rx="18.5" fill="none" stroke="#fff" strokeOpacity=".4" />
-        <foreignObject x="196" y="74" width="68" height="68">
-          <div className="flex h-full w-full items-center justify-center">{logo}</div>
-        </foreignObject>
+        <Workflow x={212} y={90} width={36} height={36} color="#131313" />
       </svg>
     </div>
   );
@@ -556,144 +561,140 @@ function FlowArt({ labels, logo }: { labels: string[]; logo: React.ReactNode }) 
 const GAUGE_SEQUENCE = [0.74, 0.52, 0.88, 0.63];
 
 export function BentoFeatures({
-  heading = (
-    <>
-      Alles, was Ihre Website braucht.
-    </>
-  ),
+  heading = "Was ich für Sie umsetze",
   features,
   accent = "#C5F74F",
-  logo,
-  liveLabel = "Ihre bestehende Website",
-  actionLabel = "Anfrage senden",
-  flowLabels = ["Anfrage", "Kalender", "Bestätigung", "Erinnerung", "Liste"],
-  fontFamily = 'var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, sans-serif',
-  eyebrow,
-  intro,
-  footer,
+  liveLabel = "Ladezeit",
+  actionLabel = "Telefonat buchen",
+  actionHref = "/termin",
+  flowHref = "/automationen",
+  flowLabels = ["Anfrage", "Kalender", "E-Mail", "Erinnerung", "Termin"],
+  fontFamily = 'var(--font-dm-sans), "DM Sans", system-ui, sans-serif',
   ids = {},
   className,
   style,
   ...props
 }: BentoFeaturesProps) {
   const ref = React.useRef<HTMLElement>(null);
-  const [inView, setInView] = React.useState(false);
-  const [seen, setSeen] = React.useState(false);
-  const [gauge, setGauge] = React.useState(0.12);
+  const [motionAllowed, setMotionAllowed] = React.useState(false);
+  const [paused, setPaused] = React.useState(false);
+  const [gaugeVisible, setGaugeVisible] = React.useState(false);
+  const [gaugeIndex, setGaugeIndex] = React.useState(0);
+  const playing = motionAllowed && !paused;
 
   React.useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        setInView(entry.isIntersecting);
-        if (entry.isIntersecting) setSeen(true);
-      },
-      { threshold: 0.12 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
+    const section = ref.current;
+    if (!section || !("IntersectionObserver" in window)) return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMotion = () => setMotionAllowed(!preference.matches);
+    updateMotion();
+    preference.addEventListener("change", updateMotion);
+
+    // Keep the server-rendered cards readable. Only their illustrations need motion.
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const card = entry.target as HTMLElement;
+        card.dataset.visible = String(entry.isIntersecting);
+        if (entry.isIntersecting) card.dataset.seen = "true";
+        if (card.dataset.feature === "performance") setGaugeVisible(entry.isIntersecting);
+      }
+    });
+    section.querySelectorAll("article[data-feature]").forEach((card) => observer.observe(card));
+    return () => {
+      preference.removeEventListener("change", updateMotion);
+      observer.disconnect();
+    };
   }, []);
 
   React.useEffect(() => {
-    if (!inView) return;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let i = 0;
-    const first = window.setTimeout(() => setGauge(GAUGE_SEQUENCE[0]), 350);
-    if (still) return () => window.clearTimeout(first);
-    const id = window.setInterval(() => {
-      i = (i + 1) % GAUGE_SEQUENCE.length;
-      setGauge(GAUGE_SEQUENCE[i]);
+    if (!playing || !gaugeVisible) return;
+    const interval = window.setInterval(() => {
+      setGaugeIndex((index) => (index + 1) % GAUGE_SEQUENCE.length);
     }, 2700);
-    return () => {
-      window.clearTimeout(first);
-      window.clearInterval(id);
-    };
-  }, [inView]);
+    return () => window.clearInterval(interval);
+  }, [playing, gaugeVisible]);
 
   const copy = { ...DEFAULT_COPY, ...features };
-  const mark = logo ?? <DefaultLogo />;
-
-  const enter = (index: number): React.HTMLAttributes<HTMLElement> & { "data-bf-enter": true } => ({
-    "data-bf-enter": true,
-    style: {
-      opacity: seen ? 1 : 0,
-      transform: seen ? "none" : "translateY(18px)",
-      filter: seen ? "none" : "blur(6px)",
-      transition: `opacity .7s ease ${index * 0.08}s, transform .8s cubic-bezier(.2,.7,.2,1) ${index * 0.08}s, filter .7s ease ${index * 0.08}s`,
-    },
-  });
-
+  const motionLabel = paused ? "Animationen fortsetzen" : "Animationen pausieren";
   const cards: Array<{ key: BentoFeatureKey; wide: boolean; art: React.ReactNode }> = [
-    { key: "connect", wide: false, art: <ConnectArt logo={mark} /> },
-    { key: "performance", wide: false, art: <GaugeArt value={gauge} liveLabel={liveLabel} /> },
+    { key: "connect", wide: false, art: <ConnectArt /> },
+    { key: "performance", wide: false, art: <GaugeArt value={GAUGE_SEQUENCE[gaugeIndex]} liveLabel={liveLabel} /> },
     { key: "action", wide: false, art: <ActionArt label={actionLabel} /> },
-    { key: "assets", wide: true, art: <AssetsArt seen={seen} font={fontFamily} /> },
-    { key: "flow", wide: true, art: <FlowArt labels={flowLabels} logo={mark} /> },
+    { key: "assets", wide: true, art: <AssetsArt /> },
+    { key: "flow", wide: true, art: <FlowArt labels={flowLabels} /> },
   ];
 
   return (
     <section
       ref={ref}
-      data-inview={inView}
-      className={cn("bf-root relative w-full bg-dark-bg text-off-white", className)}
-      style={{ ["--bf-accent" as string]: accent, ...style }}
+      data-playing={playing}
+      className={cn("bf-root relative w-full bg-[#0a0a0a] px-4 py-16 text-off-white sm:px-6 md:py-24", className)}
+      style={{ ["--bf-accent" as string]: accent, fontFamily, ...style }}
       {...props}
     >
       <style>{STYLES}</style>
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl text-center">
-          {eyebrow ? (
-            <div {...enter(0)} className="mb-5 flex justify-center">
-              {eyebrow}
-            </div>
-          ) : null}
-          <h2
-            {...enter(0)}
-            className="text-balance text-[2.1rem] font-bold leading-[1.05] tracking-[-0.03em] sm:text-5xl md:text-[3.5rem]"
-            style={{ ...enter(0).style, fontFamily }}
-          >
+      <div className="relative mx-auto max-w-[1160px] rounded-[2rem] border border-white/10 bg-dark-bg p-3 pt-10 shadow-[inset_0_1px_0_rgba(255,255,255,.05)] sm:p-8 sm:pt-14">
+        <div className="relative grid min-h-11 grid-cols-[minmax(0,1fr)_2.75rem] items-center gap-2 px-2 sm:gap-4 sm:px-0 lg:grid-cols-[2.75rem_minmax(0,1fr)_2.75rem]">
+          <h2 className="min-w-0 text-balance text-[clamp(1.75rem,4.4vw,3.5rem)] font-bold leading-[1.06] tracking-[-0.045em] lg:col-start-2 lg:text-center">
             {heading}
           </h2>
-          {intro ? (
-            <p {...enter(1)} className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-white/65 md:text-lg">
-              {intro}
-            </p>
-          ) : null}
+          {motionAllowed && (
+            <button type="button" onClick={() => setPaused((value) => !value)}
+              aria-label={motionLabel} title={motionLabel}
+              className="inline-flex h-11 w-11 items-center justify-center self-center rounded-full border border-white/15 bg-white/[.04] text-white/85 transition-colors hover:border-white/30 hover:bg-white/10 hover:text-white">
+              {paused ? <Play size={16} aria-hidden /> : <Pause size={16} aria-hidden />}
+            </button>
+          )}
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-3.5 sm:mt-14 md:grid-cols-6 md:gap-4">
-          {cards.map((card, i) => (
-            <article
-              key={card.key}
-              id={ids[card.key]}
-              {...enter(i + 1)}
-              className={cn(
-                "group relative flex scroll-mt-28 flex-col overflow-hidden rounded-[1.75rem] border border-white/[0.07] bg-[#161616] text-off-white",
-                "shadow-[0_1px_2px_rgba(0,0,0,.2),0_24px_48px_-28px_rgba(0,0,0,.7)] transition-[border-color,box-shadow] duration-500 hover:border-neon/25 hover:shadow-[0_1px_2px_rgba(0,0,0,.2),0_30px_60px_-30px_rgba(197,247,79,.18)]",
-                card.wide ? "md:col-span-3" : "md:col-span-2"
-              )}
-            >
-              <span
-                aria-hidden
-                className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/[0.04]"
-                style={{ background: "linear-gradient(180deg, rgba(255,255,255,.05), transparent 34%)" }}
-              />
-              <div className={cn("relative w-full overflow-hidden", card.wide ? "h-[214px]" : "h-[204px]")}>
-                {card.art}
+        <div className="mt-7 grid grid-cols-1 gap-3.5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-6 lg:gap-4">
+          {cards.map(({ key, wide, art }) => {
+            const illustration = (
+              <div aria-hidden="true" className={cn("bf-art relative w-full overflow-hidden", wide ? "h-[214px]" : "h-[204px]")}>
+                {art}
               </div>
-              <div className="relative px-6 pb-7 pt-1">
-                <h3 className="text-lg font-semibold leading-snug tracking-[-0.01em]" style={{ fontFamily }}>
-                  {copy[card.key].title}
-                </h3>
-                <p className="mt-1.5 text-pretty text-sm leading-relaxed text-white/60 md:text-[15px]">
-                  {copy[card.key].description}
-                </p>
-              </div>
-            </article>
-          ))}
+            );
+            return (
+              <article
+                key={key}
+                id={ids[key]}
+                data-feature={key}
+                className={cn(
+                  "relative flex min-w-0 scroll-mt-28 flex-col overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#181818] text-off-white",
+                  "shadow-[0_12px_28px_-18px_rgba(0,0,0,.7),inset_0_1px_0_rgba(255,255,255,.04)] transition-colors duration-300",
+                  wide ? "lg:col-span-3" : "lg:col-span-2",
+                  key === "flow" && "sm:col-span-2 sm:max-lg:grid sm:max-lg:grid-cols-2 sm:max-lg:items-center",
+                  key === "action" && "hover:border-neon/50 focus-within:border-neon focus-within:ring-2 focus-within:ring-neon"
+                )}
+              >
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/[0.045] to-transparent to-40%"
+                />
+                {key === "action" ? (
+                  <Link
+                    href={actionHref}
+                    aria-label={actionLabel}
+                    className="after:absolute after:inset-0 after:z-10 after:content-[''] focus-visible:outline-none"
+                  >
+                    {illustration}
+                  </Link>
+                ) : illustration}
+                <div className="relative px-5 pb-6 pt-1 lg:px-7 lg:pb-7">
+                  <h3 className="text-xl font-semibold leading-snug tracking-[-0.025em]">{copy[key].title}</h3>
+                  <p className="mt-2 text-pretty text-[15px] leading-relaxed text-white/75 lg:text-base">
+                    {copy[key].description}
+                  </p>
+                  {key === "flow" && (
+                    <Link href={flowHref} className="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-neon underline-offset-4 hover:underline">
+                      Mehr zu Automationen <ArrowUpRight size={17} aria-hidden />
+                    </Link>
+                  )}
+                </div>
+              </article>
+            );
+          })}
         </div>
-        {footer ? <div {...enter(7)} className="mt-10 sm:mt-12">{footer}</div> : null}
       </div>
     </section>
   );

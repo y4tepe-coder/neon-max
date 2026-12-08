@@ -1,0 +1,129 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  min-height: min(94svh, 65rem);
+  color: #f8f7f4;
+  text-align: center;
+  background:
+    radial-gradient(ellipse 75% 52% at 50% 108%, #a3cd5b 0%, #5f7c37 28%, #2d3e1f 53%, transparent 85%),
+    linear-gradient(180deg, #090b09 8%, #101610 62%, #1c2719 100%);
+}
+.grid {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(to right, #dce8ca0c 1px, transparent 1px),
+    linear-gradient(to bottom, #dce8ca0c 1px, transparent 1px);
+  background-position: center top;
+  background-size: 6rem 5rem;
+  mask-image: radial-gradient(ellipse 78% 79% at 50% 0, #000 28%, transparent 90%);
+}
+.content {
+  z-index: 1;
+  margin-inline: auto;
+  width: min(100%, 80rem);
+  padding: clamp(8.5rem, 19svh, 13rem) clamp(1.25rem, 5vw, 4rem) clamp(8rem, 25svh, 17rem);
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  gap: .55rem;
+  padding: .45rem .95rem;
+  border: 1px solid #e8f6dd33;
+  border-radius: 100vmax;
+  background: #e6f4ce08;
+  color: #e1e9d8;
+  font-size: clamp(.67rem, 1.6vw, .76rem);
+  font-weight: 580;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.title {
+  margin: clamp(1.5rem, 3.8vh, 3rem) auto 0;
+  font-size: clamp(1.95rem, 7.35vw, 6.85rem);
+  line-height: .96;
+  font-weight: 650;
+  letter-spacing: -.066em;
+}
+.title span { display: block; text-wrap: balance; }
+.title span + span {
+  color: #dce4d0;
+  background: linear-gradient(110deg, #f8f7f4 12%, #d7dfca 51%, #bec8ae 86%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.summary {
+  max-width: 39rem;
+  margin: clamp(1.15rem, 3.2vh, 2rem) auto 0;
+  color: #cbd0c5;
+  font-size: clamp(1rem, 1.55vw, 1.21rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.2rem;
+  gap: 1.15rem;
+  margin-top: clamp(1.5rem, 3.7vh, 2.35rem);
+  padding: .8rem 1.5rem;
+  border: 1px solid #d5ef9e;
+  border-radius: .82rem;
+  background: #c5f74f;
+  color: #17200c;
+  font-size: 1rem;
+  font-weight: 680;
+  letter-spacing: -.025em;
+}
+.eyebrow:hover { background-color: #e6f4ce13; }
+.book:hover { background: #d6ff77; }
+.hero a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.rim {
+  position: absolute;
+  inset: auto -1px -1px;
+  width: calc(100% + 2px);
+  height: clamp(4rem, 12svh, 8rem);
+  z-index: -1;
+  pointer-events: none;
+  filter: drop-shadow(0 -5px 15px #bde68f40);
+}
+@media (max-width: 480px) {
+  .hero { min-height: min(86svh, 52rem); }
+  .content { padding: clamp(7rem, 16svh, 10rem) 1.15rem clamp(6.75rem, 19svh, 12rem); }
+  .title { max-width: 13em; font-size: clamp(2rem, 8.8vw, 2.85rem); line-height: 1.01; text-wrap: balance; }
+  .title span { display: inline; }
+  .rim { height: clamp(3.2rem, 8svh, 5rem); }
+  .summary { max-width: 32ch; }
+  .grid { background-size: 4.5rem 4rem; }
+}
+@media (min-width: 601px) and (max-width: 1023px) and (orientation: portrait) {
+  .hero { min-height: min(78svh, 55rem); }
+  .content { padding-block: 9.5rem 12rem; }
+}
+@media (max-height: 550px) and (min-width: 600px) {
+  .content { padding-block: 6.7rem 4.8rem; }
+  .title { font-size: clamp(2.6rem, 5vw, 4.3rem); }
+  .rim { height: 3rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .eyebrow svg, .book svg { transition: transform 180ms ease-out; }
+  .eyebrow:hover svg, .book:hover svg { transform: translateX(3px); }
+  .title, .summary, .book { animation: arrive .68s cubic-bezier(.16,.76,.29,1) both; }
+  .summary { animation-delay: .08s; }
+  .book { animation-delay: .14s; }
+  .rim { animation: rise .95s cubic-bezier(.2,.8,.25,1) both; }
+}
+@keyframes arrive { from { opacity: .01; transform: translateY(13px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { transform: translateY(48%); } to { transform: none; } }
+@media (forced-colors: active) {
+  .title span + span { background: none; -webkit-text-fill-color: CanvasText; }
+  .rim, .grid { display: none; }
+  .hero a { border: 1px solid LinkText; color: LinkText; }
+}

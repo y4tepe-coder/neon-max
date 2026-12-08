@@ -1,14 +1,11 @@
-'use client'
-
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { FAQItem } from '@/components/home/FAQ'
-import { Reveal } from '@/components/premium/Reveal'
 import { faqEntries } from './faq-data'
 
 export default function FaqList() {
   return (
-    <Reveal className="mx-auto max-w-3xl rounded-[28px] border border-text-dark/[0.08] bg-white px-6 shadow-[0_1px_2px_rgba(0,0,0,.04),0_30px_60px_-45px_rgba(0,0,0,.35)] md:px-9">
+    <div className="mx-auto max-w-3xl rounded-[28px] border border-text-dark/[0.08] bg-white px-6 shadow-[0_1px_2px_rgba(0,0,0,.04),0_30px_60px_-45px_rgba(0,0,0,.35)] md:px-9">
       {faqEntries.map((entry, i) => (
         <FAQItem
           key={entry.question}
@@ -32,6 +29,6 @@ export default function FaqList() {
           }
         />
       ))}
-    </Reveal>
+    </div>
   )
 }

@@ -121,7 +121,8 @@ function TextField({
   type = 'text',
   placeholder,
   required,
-  maxLength = 120,
+  maxLength,
+  minLength,
   autoComplete,
 }: {
   id: string
@@ -132,6 +133,7 @@ function TextField({
   placeholder?: string
   required?: boolean
   maxLength?: number
+  minLength?: number
   autoComplete?: string
 }) {
   return (
@@ -140,14 +142,17 @@ function TextField({
       <input
         id={id}
         name={id}
-        type={type}
+        type={type === 'url' ? 'text' : type}
+        inputMode={type === 'url' ? 'url' : undefined}
+        autoCapitalize={type === 'url' || type === 'email' ? 'none' : undefined}
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
         required={required}
-        maxLength={maxLength}
+        maxLength={maxLength ?? (type === 'email' ? 254 : type === 'url' ? 300 : type === 'tel' ? 40 : 120)}
+        minLength={minLength}
         autoComplete={autoComplete}
-        className="h-12 w-full rounded-none border-0 border-b border-[#c9c7bd] bg-transparent px-0 text-[15px] font-medium text-[#141414] outline-none transition-colors placeholder:text-[#99978f] focus:border-[#141414] focus:ring-0"
+        className="h-12 w-full rounded-none border-0 border-b border-[#c9c7bd] bg-transparent px-0 text-base font-medium text-[#141414] outline-none transition-colors placeholder:text-[#6f7068] focus:border-[#141414] focus:ring-0"
       />
     </div>
   )
@@ -311,6 +316,7 @@ export default function NfcConfigurator() {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [errorMessage, setErrorMessage] = useState('')
   const objectUrlRef = useRef<string | null>(null)
+  const sendingRef = useRef(false)
 
   const selectedPackage = useMemo(
     () => packageOptions.find((option) => option.id === form.packageSize) ?? packageOptions[0],
@@ -353,11 +359,16 @@ export default function NfcConfigurator() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (sendingRef.current) return
+    sendingRef.current = true
+    const controller = new AbortController()
+    const timeout = window.setTimeout(() => controller.abort(), 20000)
     setStatus('loading')
     setErrorMessage('')
 
     try {
       const response = await fetch('/api/nfc-anfragen', {
+        signal: controller.signal,
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -380,9 +391,9 @@ export default function NfcConfigurator() {
           companyWebsite: form.companyWebsite,
         }),
       })
-      const result = (await response.json().catch(() => null)) as { error?: string } | null
+      const result = (await response.json().catch(() => null)) as { error?: string; success?: boolean } | null
 
-      if (!response.ok) {
+      if (!response.ok || result?.success !== true) {
         throw new Error(result?.error || 'Die Anfrage konnte nicht gesendet werden.')
       }
 
@@ -390,10 +401,13 @@ export default function NfcConfigurator() {
     } catch (error) {
       setStatus('error')
       setErrorMessage(
-        error instanceof Error
+        error instanceof Error && error.name !== 'AbortError' && !(error instanceof TypeError)
           ? error.message
           : 'Die Anfrage konnte nicht gesendet werden. Bitte schreiben Sie an y4tepe@gmail.com.',
       )
+    } finally {
+      window.clearTimeout(timeout)
+      sendingRef.current = false
     }
   }
 
@@ -417,7 +431,7 @@ export default function NfcConfigurator() {
 
         <div className="grid items-start gap-10 xl:grid-cols-[minmax(0,1.08fr)_minmax(360px,0.72fr)] xl:gap-16">
           <form onSubmit={handleSubmit} className="order-2 xl:order-1">
-            <fieldset className="border-b border-[#cbc8bd] pb-10">
+            <fieldset disabled={status === 'loading'} className="border-b border-[#cbc8bd] pb-10">
               <legend className="mb-7 flex items-center gap-3 text-sm font-black text-[#171717]">
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-[11px] text-white">
                   1
@@ -430,6 +444,7 @@ export default function NfcConfigurator() {
                   label="Unternehmen"
                   value={form.company}
                   onChange={(value) => update('company', value)}
+                  minLength={2}
                   required
                   autoComplete="organization"
                 />
@@ -438,6 +453,8 @@ export default function NfcConfigurator() {
                   label="Name"
                   value={form.contactName}
                   onChange={(value) => update('contactName', value)}
+                  minLength={2}
+                  maxLength={100}
                   required
                   autoComplete="name"
                 />
@@ -446,6 +463,9 @@ export default function NfcConfigurator() {
                   label="Position"
                   value={form.role}
                   onChange={(value) => update('role', value)}
+                  minLength={2}
+                  maxLength={100}
+                  required
                   autoComplete="organization-title"
                 />
                 <TextField
@@ -453,6 +473,8 @@ export default function NfcConfigurator() {
                   label="Standort"
                   value={form.location}
                   onChange={(value) => update('location', value)}
+                  minLength={2}
+                  required
                   autoComplete="address-level2"
                 />
                 <TextField
@@ -479,6 +501,8 @@ export default function NfcConfigurator() {
                   type="url"
                   value={form.website}
                   onChange={(value) => update('website', value)}
+                  required
+                  minLength={4}
                   placeholder="ihre-firma.de"
                   autoComplete="url"
                 />
@@ -500,11 +524,13 @@ export default function NfcConfigurator() {
                   <FieldLabel htmlFor="nfc-bio">Kurztext</FieldLabel>
                   <textarea
                     id="nfc-bio"
+                    required
+                    minLength={5}
                     value={form.bio}
                     onChange={(event) => update('bio', event.target.value)}
                     maxLength={280}
                     rows={3}
-                    className="w-full resize-none rounded-none border-0 border-b border-[#c9c7bd] bg-transparent px-0 py-2 text-[15px] leading-6 text-[#141414] outline-none placeholder:text-[#99978f] focus:border-[#141414] focus:ring-0"
+                    className="w-full resize-none rounded-none border-0 border-b border-[#c9c7bd] bg-transparent px-0 py-2 text-base leading-6 text-[#141414] outline-none placeholder:text-[#6f7068] focus:border-[#141414] focus:ring-0"
                   />
                   <p className="mt-2 text-right text-[11px] font-semibold text-[#85837a]">
                     {form.bio.length}/280
@@ -513,7 +539,7 @@ export default function NfcConfigurator() {
               </div>
             </fieldset>
 
-            <fieldset className="border-b border-[#cbc8bd] py-10">
+            <fieldset disabled={status === 'loading'} className="border-b border-[#cbc8bd] py-10">
               <legend className="mb-7 flex items-center gap-3 text-sm font-black text-[#171717]">
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-[11px] text-white">
                   2
@@ -576,7 +602,7 @@ export default function NfcConfigurator() {
               </div>
             </fieldset>
 
-            <fieldset className="border-b border-[#cbc8bd] py-10">
+            <fieldset disabled={status === 'loading'} className="border-b border-[#cbc8bd] py-10">
               <legend className="mb-7 flex items-center gap-3 text-sm font-black text-[#171717]">
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-[11px] text-white">
                   3
@@ -619,7 +645,7 @@ export default function NfcConfigurator() {
               </div>
             </fieldset>
 
-            <fieldset className="pt-10">
+            <fieldset disabled={status === 'loading'} className="pt-10">
               <legend className="mb-7 flex items-center gap-3 text-sm font-black text-[#171717]">
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#171717] text-[11px] text-white">
                   4
@@ -648,6 +674,8 @@ export default function NfcConfigurator() {
                   label="Ihr Name"
                   value={form.inquiryName}
                   onChange={(value) => update('inquiryName', value)}
+                  minLength={2}
+                  maxLength={100}
                   required
                   autoComplete="name"
                 />
@@ -688,7 +716,7 @@ export default function NfcConfigurator() {
                     maxLength={1000}
                     rows={3}
                     placeholder="Zum Beispiel: fünf Mitarbeiter, schwarzer Anhänger, Logo auf Vorderseite."
-                    className="w-full resize-none rounded-none border-0 border-b border-[#c9c7bd] bg-transparent px-0 py-2 text-[15px] leading-6 text-[#141414] outline-none placeholder:text-[#99978f] focus:border-[#141414] focus:ring-0"
+                    className="w-full resize-none rounded-none border-0 border-b border-[#c9c7bd] bg-transparent px-0 py-2 text-base leading-6 text-[#141414] outline-none placeholder:text-[#6f7068] focus:border-[#141414] focus:ring-0"
                   />
                 </div>
               </div>

@@ -1,11 +1,12 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, Menu, Phone, X } from 'lucide-react'
+import { ArrowRight, Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { OrbitCTA } from '@/components/ui/orbit-cta'
 
 const navLinks = [
   { href: '/#leistungen', label: 'Leistungen' },
@@ -17,15 +18,19 @@ export default function Navbar() {
   const pathname = usePathname()
   const clean = pathname.replace(/\/$/, '') || '/'
   const isAutomation = clean === '/automationen'
-  const hasDarkHero = clean === '/' || isAutomation || clean === '/faq' || clean === '/kontakt'
-  const hasContactSection = clean === '/' || isAutomation || clean === '/kontakt' || clean === '/faq'
-  const contactHref = hasContactSection ? '#kontakt' : '/kontakt'
-  const contactLabel = 'Gespräch anfragen'
+  const booking = clean === '/termin'
+  const hasDarkHero = clean === '/' || isAutomation || clean === '/faq' || clean === '/kontakt' || booking
+  const writing = clean === '/kontakt'
+  const writeHref = clean === '/' ? '/#kontakt' : isAutomation ? '/kontakt?thema=automationen' : '/kontakt'
+  const contactHref = booking ? writeHref : clean === '/' ? '/#kontakt-telefon' : '/termin'
+  const contactLabel = booking ? 'Nachricht schreiben' : 'Telefonat buchen'
   const reduced = useReducedMotion()
 
   const [scrolled, setScrolled] = useState(false)
   const [overHero, setOverHero] = useState(hasDarkHero)
   const [open, setOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
+  const menuPanel = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const onScroll = () => {
@@ -44,17 +49,55 @@ export default function Navbar() {
 
   useEffect(() => { setOpen(false) }, [pathname])
   useEffect(() => {
-    document.documentElement.style.overflow = open ? 'hidden' : ''
-    return () => { document.documentElement.style.overflow = '' }
+    if (!open) return
+
+    const root = document.documentElement
+    const previousOverflow = root.style.overflow
+    const background = Array.from(document.querySelectorAll<HTMLElement>('main:not([inert]), footer:not([inert])'))
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    const closeOnDesktop = () => { if (desktop.matches) setOpen(false) }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        setOpen(false)
+        menuButton.current?.focus({ preventScroll: true })
+      }
+      if (event.key !== 'Tab') return
+      const firstLink = menuButton.current?.closest('header')?.querySelector('a')
+      const menuLinks = menuPanel.current?.querySelectorAll<HTMLAnchorElement>('a[href]')
+      const lastLink = menuLinks?.[menuLinks.length - 1]
+      if (event.shiftKey && firstLink && document.activeElement === firstLink && lastLink) {
+        event.preventDefault()
+        lastLink.focus()
+      } else if (!event.shiftKey && lastLink && document.activeElement === lastLink && firstLink) {
+        event.preventDefault()
+        firstLink.focus()
+      }
+    }
+
+    root.style.overflow = 'hidden'
+    background.forEach((element) => { element.inert = true })
+    desktop.addEventListener('change', closeOnDesktop)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      root.style.overflow = previousOverflow
+      background.forEach((element) => { element.inert = false })
+      desktop.removeEventListener('change', closeOnDesktop)
+      document.removeEventListener('keydown', onKey)
+    }
   }, [open])
 
   const dark = overHero || open
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-5">
+      <header
+        onClickCapture={(event) => {
+          if (open && event.target instanceof Element && event.target.closest('a')) setOpen(false)
+        }}
+        className="fixed inset-x-0 top-0 z-50 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-5">
         <motion.div
-          initial={reduced ? false : { y: -16, opacity: 0 }}
+          initial={false}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className={cn(
@@ -97,27 +140,16 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-1.5">
-            <a
-              href="tel:+4917620170133"
-              aria-label="Anrufen: +49 176 20 17 01 33"
-              className={cn(
-                'hidden h-10 items-center gap-2 rounded-full px-3.5 text-sm font-medium transition-colors md:inline-flex',
-                dark ? 'text-white/75 hover:bg-white/10 hover:text-white' : 'text-text-muted hover:bg-text-dark/[0.05] hover:text-text-dark',
-              )}
+            <OrbitCTA
+              href={writing ? '/termin' : writeHref}
+              variant="light"
+              size="md"
+              className="shrink-0 gap-1 border border-black/15 pl-3 sm:gap-2 sm:pl-5"
             >
-              <Phone size={15} aria-hidden="true" />
-              <span className="hidden xl:inline">0176 20 17 01 33</span>
-            </a>
-            <Link
-              href={contactHref}
-              className="group hidden h-10 items-center gap-2 rounded-full bg-neon pl-4 pr-1.5 text-sm font-semibold text-text-dark shadow-[0_6px_24px_-8px_rgba(197,247,79,.7)] transition-colors hover:bg-neon-dim sm:inline-flex"
-            >
-              {contactLabel}
-              <span className="grid h-7 w-7 place-items-center rounded-full bg-text-dark text-neon transition-transform duration-300 group-hover:translate-x-0.5">
-                <ArrowRight size={14} strokeWidth={2.4} aria-hidden="true" />
-              </span>
-            </Link>
+              {writing ? 'Telefonat buchen' : 'Kontakt'}
+            </OrbitCTA>
             <button
+              ref={menuButton}
               type="button"
               onClick={() => setOpen((v) => !v)}
               aria-label={open ? 'Menü schließen' : 'Menü öffnen'}
@@ -134,58 +166,64 @@ export default function Navbar() {
         </motion.div>
       </header>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id="mobile-menu"
-            initial={reduced ? { opacity: 0 } : { opacity: 0, clipPath: 'circle(0% at 92% 4%)' }}
-            animate={reduced ? { opacity: 1 } : { opacity: 1, clipPath: 'circle(150% at 92% 4%)' }}
-            exit={reduced ? { opacity: 0 } : { opacity: 0, clipPath: 'circle(0% at 92% 4%)' }}
-            transition={{ duration: 0.55, ease: [0.65, 0, 0.25, 1] }}
-            className="fixed inset-0 z-40 overflow-y-auto bg-[#0A0A0A] px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-28 lg:hidden"
-          >
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse 80% 50% at 80% 0%, rgba(74,122,16,.45), transparent 70%)' }} />
-            <nav className="relative flex flex-col" aria-label="Mobiles Menü">
-              {[{ href: '/', label: 'Start' }, ...navLinks, { href: '/kontakt', label: 'Kontakt' }].map((l, i) => (
-                <motion.div
-                  key={l.href}
-                  initial={reduced ? false : { opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: reduced ? 0 : 0.12 + i * 0.045, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                >
-                  <Link
-                    href={l.href}
-                    onClick={() => setOpen(false)}
-                    className="flex items-center justify-between border-b border-white/[0.08] py-4 text-[1.65rem] font-semibold tracking-tight text-off-white active:text-neon"
-                  >
-                    {l.label}
-                    <ArrowRight size={20} className="text-white/30" aria-hidden="true" />
-                  </Link>
-                </motion.div>
-              ))}
-            </nav>
+      <div ref={(element) => { if (element) element.inert = !open }} className={open ? undefined : 'pointer-events-none'}>
+        <AnimatePresence>
+          {open && (
             <motion.div
-              initial={reduced ? false : { opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: reduced ? 0 : 0.45, duration: 0.45 }}
-              className="relative mt-10 flex flex-col gap-3"
+              ref={menuPanel}
+              id="mobile-menu"
+              initial={reduced ? { opacity: 0 } : { opacity: 0, clipPath: 'circle(0% at 92% 4%)' }}
+              animate={reduced ? { opacity: 1 } : { opacity: 1, clipPath: 'circle(150% at 92% 4%)' }}
+              exit={reduced ? { opacity: 0 } : { opacity: 0, clipPath: 'circle(0% at 92% 4%)' }}
+              transition={{ duration: 0.55, ease: [0.65, 0, 0.25, 1] }}
+              className="fixed inset-0 z-40 overflow-y-auto bg-[#0A0A0A] px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-28 lg:hidden"
             >
-              <Link
-                href={contactHref}
-                onClick={() => setOpen(false)}
-                className="flex h-14 items-center justify-center gap-2 rounded-full bg-neon text-base font-semibold text-text-dark"
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse 80% 50% at 80% 0%, rgba(74,122,16,.45), transparent 70%)' }} />
+              <nav className="relative flex flex-col" aria-label="Mobiles Menü">
+                {[{ href: '/', label: 'Start' }, ...navLinks].map((l, i) => (
+                  <motion.div
+                    key={l.href}
+                    initial={reduced ? false : { opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: reduced ? 0 : 0.12 + i * 0.045, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                    <Link
+                      href={l.href}
+                      onClick={() => setOpen(false)}
+                      className="flex items-center justify-between border-b border-white/[0.08] py-4 text-[1.65rem] font-semibold tracking-tight text-off-white active:text-neon"
+                    >
+                      {l.label}
+                      <ArrowRight size={20} className="text-white/30" aria-hidden="true" />
+                    </Link>
+                  </motion.div>
+                ))}
+              </nav>
+              <motion.div
+                initial={reduced ? false : { opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: reduced ? 0 : 0.45, duration: 0.45 }}
+                className="relative mt-10 flex flex-col gap-3"
               >
-                {contactLabel}
-                <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-              <a href="tel:+4917620170133" className="flex h-14 items-center justify-center gap-2 rounded-full border border-white/15 text-base font-semibold text-off-white">
-                <Phone size={17} aria-hidden="true" /> 0176 20 17 01 33
-              </a>
-              <p className="mt-4 text-center text-sm text-white/45">NEON BW · Leinfelden-Echterdingen</p>
+                <Link
+                  href={contactHref}
+                  onClick={() => setOpen(false)}
+                  className="flex h-14 items-center justify-center gap-2 rounded-full bg-neon text-base font-semibold text-text-dark"
+                >
+                  {contactLabel}
+                  <ArrowRight size={18} aria-hidden="true" />
+                </Link>
+                {!booking && !writing && (
+                  <Link href={clean === '/' ? '/#kontakt-formular' : writeHref} onClick={() => setOpen(false)}
+                    className="flex h-14 items-center justify-center rounded-full border border-white/25 text-base font-semibold text-off-white">
+                    Nachricht schreiben
+                  </Link>
+                )}
+                <p className="mt-4 text-center text-sm text-white/45">NEON BW · Leinfelden-Echterdingen</p>
+              </motion.div>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>
+      </div>
     </>
   )
 }
