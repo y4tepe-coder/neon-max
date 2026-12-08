@@ -20,7 +20,7 @@ export default function Navbar() {
   const hasDarkHero = clean === '/' || isAutomation || clean === '/faq' || clean === '/kontakt'
   const hasContactSection = clean === '/' || isAutomation || clean === '/kontakt' || clean === '/faq'
   const contactHref = hasContactSection ? '#kontakt' : '/kontakt'
-  const contactLabel = isAutomation ? 'Analyse-Talk anfragen' : 'Gespräch anfragen'
+  const contactLabel = 'Gespräch anfragen'
   const reduced = useReducedMotion()
 
   const [scrolled, setScrolled] = useState(false)

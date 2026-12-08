@@ -14,18 +14,16 @@ export default function ClosingCTA({ automation = false, headingLevel = 2 }: { a
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{ background: 'radial-gradient(ellipse 50% 40% at 50% 45%, rgba(74,122,16,.35), transparent 70%)' }} />
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-6">
-          <Eyebrow dark>{automation ? 'Analyse-Talk' : 'Kontakt'}</Eyebrow>
+          <Eyebrow dark>Kontakt</Eyebrow>
           <H id="kontakt-heading" className="mt-6 text-balance text-[2.5rem] font-bold leading-[1] tracking-[-0.04em] sm:text-6xl md:text-7xl">
             {automation ? (
-              <>Was möchten Sie <span className="text-neon">abgeben?</span></>
+              <>Was nervt <span className="text-neon">am meisten?</span></>
             ) : (
-              <>Lassen Sie uns über Ihre <span className="text-neon">Website</span> sprechen.</>
+              <>Ihre <span className="text-neon">Website</span> beginnt hier.</>
             )}
           </H>
           <p className="mt-6 max-w-md text-pretty text-lg leading-relaxed text-white/65">
-            {automation
-              ? 'Schreiben Sie kurz, welche Abläufe Sie Zeit kosten. Wir schauen gemeinsam, welche Routine Sie abgeben können.'
-              : 'Erzählen Sie mir kurz von Ihrem Vorhaben. Sie bekommen eine persönliche Antwort von mir.'}
+            {automation ? 'Schreiben Sie mir. Wir schauen gemeinsam, was möglich ist.' : 'Kurz schreiben. Persönlich antworten wir.'}
           </p>
           <div className="mt-9 flex flex-col gap-5 sm:flex-row sm:items-center">
             <GlossyCallButton label="0176 20 17 01 33" />

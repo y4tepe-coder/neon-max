@@ -11,8 +11,7 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname()
   const isDigitalProfile = pathname.startsWith('/v/')
   const cleanPath = pathname.replace(/\/$/, '') || '/'
-  const isAutomation = cleanPath === '/automationen'
-  const isMarketing = cleanPath === '/' || isAutomation
+  const isMarketing = cleanPath === '/'
 
   if (isDigitalProfile) {
     return <main>{children}</main>
@@ -24,7 +23,7 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
       <Navbar />
       <main>{children}</main>
       <Footer />
-      {isMarketing ? <PreviewContactBadge label={isAutomation ? 'Analyse-Talk anfragen' : 'Gespräch anfragen'} /> : null}
+      {isMarketing ? <PreviewContactBadge label="Gespräch anfragen" /> : null}
     </>
   )
 }
