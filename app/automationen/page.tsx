@@ -1,23 +1,19 @@
 import type { Metadata } from 'next'
 import Hero from '@/components/home/Hero'
 import ClosingCTA from '@/components/home/ClosingCTA'
-import AutomationExamples from '@/components/automation/AutomationExamples'
-import { AnalyseTalk, AutomationProcess, AutomationUseCases } from '@/components/automation/AutomationSections'
+import AutomationConcept from '@/components/automation/AutomationConcept'
 
 export const metadata: Metadata = {
   title: 'Automationen für Selbstständige und kleine Betriebe',
   alternates: { canonical: '/automationen' },
-  description: 'Automationen bei NEON BW: Projektablauf, typische Beispiele für Selbstständige und kleine Betriebe und der Analyse-Talk für Ihr Unternehmen.',
+  description: 'Weniger Routine bei Anfragen, Terminen und Anrufen. Schreiben Sie mir, was Zeit kostet, und wir schauen gemeinsam, was möglich ist.',
 }
 
 export default function AutomationenPage() {
   return (
     <>
       <Hero automation />
-      <AutomationProcess />
-      <AutomationExamples />
-      <AutomationUseCases />
-      <AnalyseTalk />
+      <AutomationConcept />
       <ClosingCTA automation />
     </>
   )
