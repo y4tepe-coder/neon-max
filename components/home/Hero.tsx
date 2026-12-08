@@ -8,6 +8,7 @@ import { GradientWave } from '@/components/ui/gradient-wave'
 import { GridPattern } from '@/components/ui/grid-pattern'
 import { BorderBeam } from '@/components/ui/border-beam'
 import { OrbitCTA } from '@/components/ui/orbit-cta'
+import { SiteBuilderMockup } from '@/components/home/SiteBuilderMockup'
 
 const ease = [0.16, 1, 0.3, 1] as const
 const audiences = ['Gründer.', 'Freelancer.', 'Selbstständige.']
@@ -80,67 +81,11 @@ function HeroBackground() {
   )
 }
 
-function WebsiteShowcase() {
-  const reduced = useReducedMotion()
-  return (
-    <motion.div
-      initial={reduced ? false : { opacity: 0, y: 40, rotateX: 18, rotateY: -14 }}
-      animate={{ opacity: 1, y: 0, rotateX: 6, rotateY: -10 }}
-      transition={{ duration: reduced ? 0 : 1.3, delay: reduced ? 0 : 0.35, ease }}
-      className="relative mx-auto w-full max-w-[640px] [transform-style:preserve-3d]"
-      style={{ transformPerspective: 1600 }}
-    >
-      <div className="relative rounded-[22px] border border-white/10 bg-[#101010]/90 p-1.5 shadow-[0_60px_120px_-40px_rgba(0,0,0,.9),0_0_0_1px_rgba(197,247,79,.06)] backdrop-blur">
-        <BorderBeam size={220} duration={10} />
-        <div className="flex items-center gap-2 px-3 py-2.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-          <span className="ml-3 flex h-6 flex-1 items-center rounded-full bg-white/[0.06] px-3 text-[11px] font-medium text-white/55">
-            EnVT Energieberatung · Live-Projekt
-          </span>
-        </div>
-        <div className="overflow-hidden rounded-[16px]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/projekte/envt-desktop.jpg"
-            alt="Startseite der Website EnVT Energieberatung, gestaltet von NEON BW"
-            width={1440}
-            height={810}
-            className="block aspect-[16/9] w-full object-cover object-top"
-          />
-        </div>
-      </div>
-
-      {/* phone */}
-      <div className="neon-float-delayed absolute -bottom-10 -left-6 w-[30%] min-w-[130px] [transform:translateZ(60px)] xl:-left-12">
-        <div className="rounded-[26px] border border-white/15 bg-[#0b0b0b] p-1.5 shadow-[0_40px_80px_-30px_rgba(0,0,0,.95)]">
-          <div className="overflow-hidden rounded-[20px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/projekte/envt-mobile.jpg" alt="" width={780} height={975} className="block aspect-[4/5] w-full object-cover object-top" />
-          </div>
-        </div>
-      </div>
-
-      {/* chip */}
-      <div className="neon-float absolute -right-3 -top-5 [transform:translateZ(80px)] xl:-right-8">
-        <div className="flex items-center gap-2.5 rounded-full border border-white/10 bg-[#141414]/90 py-2 pl-3 pr-4 text-[13px] font-medium text-off-white shadow-[0_20px_40px_-20px_rgba(0,0,0,.9)] backdrop-blur-md">
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="neon-ping absolute inset-0 rounded-full bg-neon" />
-            <span className="relative h-2.5 w-2.5 rounded-full bg-neon" />
-          </span>
-          Online nach Ihrer Freigabe
-        </div>
-      </div>
-    </motion.div>
-  )
-}
-
 const flowSteps = [
-  { icon: Inbox, title: 'Neue Anfrage über die Website', meta: 'Formular' },
-  { icon: MailCheck, title: 'Eingangsbestätigung verschickt', meta: 'E-Mail' },
-  { icon: CalendarCheck, title: 'Terminvorschlag im Kalender', meta: 'Kalender' },
-  { icon: ListChecks, title: 'Eintrag in Ihrer Kundenliste', meta: 'Liste' },
+  { icon: Inbox, title: 'Anfrage', meta: 'kommt rein' },
+  { icon: MailCheck, title: 'Antwort', meta: 'geht raus' },
+  { icon: CalendarCheck, title: 'Termin', meta: 'steht im Kalender' },
+  { icon: ListChecks, title: 'Eintrag', meta: 'in Ihrer Liste' },
 ]
 
 function AutomationShowcase() {
@@ -164,8 +109,8 @@ function AutomationShowcase() {
       <div className="relative rounded-[26px] border border-white/10 bg-[#0f0f0f]/85 p-5 shadow-[0_60px_120px_-40px_rgba(0,0,0,.9)] backdrop-blur-xl sm:p-6">
         <BorderBeam size={180} duration={9} />
         <div className="mb-5 flex items-center justify-between">
-          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-white/45">Beispielablauf</span>
-          <span className="rounded-full bg-neon/10 px-2.5 py-1 text-[11px] font-semibold text-neon">läuft automatisch</span>
+          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-white/45">Beispiel</span>
+          <span className="rounded-full bg-neon/10 px-2.5 py-1 text-[11px] font-semibold text-neon">automatisch</span>
         </div>
         <ol className="relative flex flex-col gap-3">
           <span aria-hidden="true" className="absolute bottom-6 left-[1.375rem] top-6 w-px bg-white/10" />
@@ -184,7 +129,6 @@ function AutomationShowcase() {
             )
           })}
         </ol>
-        <p className="mt-5 text-xs leading-relaxed text-white/40">Illustration. Welche Schritte bei Ihnen sinnvoll sind, klären wir im Analyse-Talk.</p>
       </div>
     </motion.div>
   )
@@ -192,30 +136,25 @@ function AutomationShowcase() {
 
 export default function Hero({ automation = false }: { automation?: boolean }) {
   const fade = useFade()
-  const trust = automation
-    ? ['Sie sehen alles vor dem Start', 'Sie entscheiden, was automatisch läuft', 'Persönlich aus Leinfelden-Echterdingen']
-    : ['Vorschau, bevor etwas online geht', 'Ein fester Ansprechpartner', 'Für Handy und Computer']
 
   return (
     <section id="start" data-nav-theme="dark" className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#0A0A0A] text-off-white" aria-label="Einstieg">
       <HeroBackground />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-14 px-5 pb-20 pt-32 sm:px-8 md:pt-36 lg:grid-cols-12 lg:gap-8 lg:pb-28 lg:pt-40">
-        <div className="lg:col-span-6 xl:col-span-6">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 px-5 pb-24 pt-28 sm:gap-16 sm:px-8 md:pt-36 lg:grid-cols-12 lg:gap-8 lg:pb-28 lg:pt-40">
+        <div className="lg:col-span-6">
           <motion.div {...fade(0)}>
             <span className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pl-2 pr-4 text-[13px] font-medium text-white/80 backdrop-blur-md">
-              <span className="rounded-full bg-neon px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-text-dark">
-                {automation ? 'Neu' : 'BW'}
-              </span>
-              {automation ? 'Automationen für kleine Betriebe' : 'Webdesign aus Leinfelden-Echterdingen'}
+              <span className="rounded-full bg-neon px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-text-dark">BW</span>
+              {automation ? 'Automationen' : 'Webdesign · Region Stuttgart'}
             </span>
           </motion.div>
 
           {automation ? (
             <motion.h1 {...fade(0.08)} className="mt-7 text-[clamp(2.6rem,9vw,5.4rem)] font-bold leading-[0.98] tracking-[-0.04em]">
-              Abläufe
+              Weniger Routine.
               <br />
-              <span className="text-neon">automatisieren.</span>
+              <span className="text-neon">Mehr Zeit.</span>
             </motion.h1>
           ) : (
             <motion.h1
@@ -229,36 +168,23 @@ export default function Hero({ automation = false }: { automation?: boolean }) {
             </motion.h1>
           )}
 
-          <motion.p {...fade(0.18)} className="mt-6 max-w-xl text-pretty text-[17px] leading-relaxed text-white/70 md:mt-7 md:text-xl">
-            {automation
-              ? 'Weniger Routine bei Anfragen, Terminen und Nachfassen. Eingerichtet für Selbstständige und kleine Betriebe – Sie entscheiden, wann Sie selbst übernehmen.'
-              : 'Moderne Websites, die Ihr Angebot auf den Punkt bringen. Persönlich gestaltet in der Region Stuttgart – und Sie sehen alles, bevor es online geht.'}
+          <motion.p {...fade(0.18)} className="mt-5 max-w-md text-pretty text-lg leading-relaxed text-white/70 md:mt-7 md:text-xl">
+            {automation ? 'Sagen Sie mir, was nervt. Wir finden gemeinsam die Lösung.' : 'Persönlich gestaltet. Sie sehen alles, bevor es online geht.'}
           </motion.p>
 
           <motion.div {...fade(0.28)} className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-            <OrbitCTA href="#kontakt">{automation ? 'Analyse-Talk anfragen' : 'Gespräch anfragen'}</OrbitCTA>
+            <OrbitCTA href="#kontakt">Gespräch anfragen</OrbitCTA>
             <Link
-              href={automation ? '#telefonbeispiel' : '#projekte'}
-              className="inline-flex h-14 items-center justify-center rounded-full px-6 text-base font-semibold text-white/80 underline-offset-[6px] transition-colors hover:text-white hover:underline sm:px-2"
+              href={automation ? '#beispiele' : '#ablauf'}
+              className="hidden h-14 items-center justify-center rounded-full px-6 text-base font-semibold text-white/80 underline-offset-[6px] transition-colors hover:text-white hover:underline sm:inline-flex sm:px-2"
             >
-              {automation ? 'Telefonbeispiel ansehen' : 'Projekt ansehen'}
+              {automation ? 'Beispiele ansehen' : 'So läuft es ab'}
             </Link>
           </motion.div>
-
-          <motion.ul {...fade(0.38)} className="mt-9 flex flex-col gap-2.5 text-sm text-white/65 sm:flex-row sm:flex-wrap sm:gap-x-6">
-            {trust.map((t) => (
-              <li key={t} className="flex items-center gap-2">
-                <span className="grid h-5 w-5 place-items-center rounded-full bg-neon/15 text-neon">
-                  <Check size={12} strokeWidth={3} aria-hidden="true" />
-                </span>
-                {t}
-              </li>
-            ))}
-          </motion.ul>
         </div>
 
         <div className="lg:col-span-6 lg:pl-6 xl:pl-10">
-          {automation ? <AutomationShowcase /> : <WebsiteShowcase />}
+          {automation ? <AutomationShowcase /> : <SiteBuilderMockup />}
         </div>
       </div>
     </section>
