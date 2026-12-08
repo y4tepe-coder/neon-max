@@ -5,7 +5,7 @@
 // the sinking deck and the reduced-motion fallback. Changed: cards take arbitrary content
 // (NEON BW uses it for the project steps), the cut-out corner holds a label instead of a visit link,
 // imports come from framer-motion (already in the project) instead of motion/react.
-import { useRef, useSyncExternalStore, type ReactNode } from 'react'
+import { useRef, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
 import { MotionConfig, motion, useScroll, useSpring, useTransform, type MotionValue } from 'framer-motion'
 import { cn } from '@/lib/utils'
 
@@ -57,10 +57,16 @@ export function StackingDeck({
   ariaLabel = 'Ablauf',
 }: DeckProps) {
   const pin = useSyncExternalStore(subscribeToViewport, supportsPinnedDeck, usePlainListOnServer)
+  const stageHeight = `${Math.max(1, cards.length) * 100}svh`
   if (!pin) {
     // Render all steps in normal flow on small screens, during SSR and with reduced motion.
     return (
-      <section className={cn('relative w-full px-4 pt-20 pb-16 sm:px-8 md:pt-24 lg:px-12', className)} style={{ background: ground }} aria-label={ariaLabel}>
+      <section data-neon-deck-flow className={cn('relative w-full px-4 pt-20 pb-16 sm:px-8 md:pt-24 lg:px-12', className)}
+        style={{ background: ground, '--deck-height': stageHeight } as CSSProperties} aria-label={ariaLabel}>
+        {/* The browser resolves URL fragments before hydration. Reserve the exact
+            desktop scroll distance from the initial HTML, including slow loads. */}
+        <style>{`@media ${deckQuery} { [data-neon-deck-flow] { min-height: var(--deck-height); } }`}</style>
+        <noscript><style>{'[data-neon-deck-flow] { min-height: 0 !important; }'}</style></noscript>
         {header ? <div className="relative">{header}</div> : null}
         <div className="mx-auto mt-2 flex w-[min(100%,1180px)] flex-col gap-6">
           {cards.map((c) => (
