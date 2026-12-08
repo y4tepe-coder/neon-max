@@ -13,17 +13,20 @@ export default function ServicesOverview() {
         aria-labelledby="services-heading"
         className="!bg-transparent"
         eyebrow={<Eyebrow dark>Leistungen</Eyebrow>}
-        heading={<span id="services-heading">Alles, was Ihre Website <span className="text-neon">braucht.</span></span>}
-        intro="Websites sind mein Kerngeschäft. Automationen kommen dazu, wenn sie Ihnen im Alltag wirklich Zeit sparen."
+        heading={<span id="services-heading">Was Ihre Website <span className="text-neon">braucht.</span></span>}
         ids={{ connect: 'websites', performance: 'neuer-auftritt', action: 'kontaktwege', assets: 'inhalte', flow: 'automationen-kurz' }}
         features={{
-          connect: { title: 'Neue Website', description: 'Von der Startseite bis zum Kontakt: alles, was Ihre Kundschaft wissen muss – klar aufgebaut, auf Handy und Computer.' },
+          connect: { title: 'Neue Website', description: 'Klar, schnell, auf jedem Gerät.' },
+          performance: { title: 'Website erneuern', description: 'Frischer Auftritt statt Staub.' },
+          action: { title: 'Kontakt und Termine', description: 'Ein Klick zur Anfrage.' },
+          assets: { title: 'Texte und Bilder', description: 'Nicht alles muss fertig sein.' },
+          flow: { title: 'Automationen', description: 'Optional, wenn Sie Zeit sparen wollen.' },
         }}
         footer={
           <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
             <OrbitCTA href="#kontakt">Gespräch anfragen</OrbitCTA>
             <Link href="/automationen" className="text-base font-semibold text-white/70 underline-offset-[6px] transition-colors hover:text-white hover:underline">
-              Mehr zu Automationen
+              Automationen ansehen
             </Link>
           </div>
         }
