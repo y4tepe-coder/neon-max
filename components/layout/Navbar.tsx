@@ -10,9 +10,7 @@ import { cn } from '@/lib/utils'
 const navLinks = [
   { href: '/#leistungen', label: 'Leistungen' },
   { href: '/#ablauf', label: 'Ablauf' },
-  { href: '/#projekte', label: 'Projekt' },
   { href: '/automationen', label: 'Automationen' },
-  { href: '/faq', label: 'FAQ' },
 ]
 
 export default function Navbar() {

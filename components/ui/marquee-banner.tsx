@@ -1,6 +1,6 @@
 'use client'
 
-const items = ['Neue Websites', 'Website erneuern', 'Für Handy und Computer', 'Persönlich betreut', 'Region Stuttgart', 'Automationen']
+const items = ['Websites', 'Für Gründer', 'Für Freelancer', 'Persönlich', 'Region Stuttgart', 'Automationen']
 
 function Star() {
   return (
@@ -10,22 +10,21 @@ function Star() {
   )
 }
 
+/** Gerades, ruhiges Laufband – volle Breite, nicht geneigt. */
 export function MarqueeBanner() {
   return (
-    <div className="relative z-20 -mt-6 overflow-hidden bg-transparent py-6" aria-hidden="true">
-      <div className="-mx-4 -rotate-[1.4deg] bg-neon py-4 shadow-[0_20px_50px_-20px_rgba(197,247,79,.5)]">
-        <div className="neon-marquee flex w-max">
-          {[0, 1].map((k) => (
-            <div key={k} className="flex shrink-0">
-              {items.map((item) => (
-                <span key={item + k} className="flex items-center gap-6 whitespace-nowrap px-6 text-base font-bold uppercase tracking-[0.08em] text-text-dark md:text-lg">
-                  {item}
-                  <Star />
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
+    <div className="relative z-20 overflow-hidden bg-neon py-4" aria-hidden="true">
+      <div className="neon-marquee flex w-max">
+        {[0, 1].map((k) => (
+          <div key={k} className="flex shrink-0">
+            {items.map((item) => (
+              <span key={item + k} className="flex items-center gap-6 whitespace-nowrap px-6 text-base font-bold uppercase tracking-[0.08em] text-text-dark md:text-lg">
+                {item}
+                <Star />
+              </span>
+            ))}
+          </div>
+        ))}
       </div>
       <style jsx>{`
         @keyframes neon-marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
