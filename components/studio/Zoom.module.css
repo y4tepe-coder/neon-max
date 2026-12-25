@@ -1,0 +1,190 @@
+.frame {
+  position: relative;
+  background: #121412;
+  color: #f8f7f4;
+  height: 212svh;
+  --appear: 0;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+.layer,
+.layers,
+.layers:after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.layers:after {
+  content: '';
+  background: linear-gradient(transparent 48%, #10120fba 85%, #10120fdf);
+  opacity: calc(0.86 + var(--appear) * 0.14);
+}
+.layer img {
+  position: absolute;
+  display: block;
+  width: 28%;
+  height: 28%;
+  object-fit: cover;
+}
+.layer:nth-child(1) img {
+  left: 4%;
+  top: 14%;
+  height: 37%;
+}
+.layer:nth-child(2) img {
+  left: 34%;
+  top: 0%;
+  width: 26%;
+  height: 21%;
+}
+.layer:nth-child(3) img {
+  left: 68%;
+  top: 18%;
+  height: 39%;
+  width: 19%;
+}
+.layer:nth-child(4) img {
+  right: -9%;
+  top: 26%;
+  height: 49%;
+  width: 20%;
+}
+.layer:nth-child(5) img {
+  left: 10%;
+  top: 54%;
+  width: 22%;
+  height: 36%;
+}
+.layer:nth-child(6) img {
+  left: 68%;
+  top: 60%;
+  width: 16%;
+  height: 42%;
+}
+.layer:nth-child(7) img {
+  left: 34%;
+  width: 32%;
+  top: 24%;
+  height: 52%;
+}
+.bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 4vw 5.6vw;
+  /* Keep the offscreen sticky layer free of WebKit's filter tiles. */
+  text-shadow: 0 2px 18px #0008;
+}
+.bottom h2 {
+  font-size: clamp(40px, 5.5vw, 115px);
+  font-weight: 520;
+  letter-spacing: -0.068em;
+  line-height: 1;
+}
+.bottom p {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin-bottom: 16px;
+}
+.bottom a {
+  background: #f8f7f4;
+  text-shadow: none;
+  box-shadow: 0 2px 18px #0002;
+  color: #161711;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 51px;
+  gap: 23px;
+  padding: 0 23px;
+  font-size: 15px;
+  line-height: 1.3;
+  border-radius: 2rem;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+.bottom a:hover {
+  background: var(--neon);
+}
+@media (max-width: 740px) {
+  .frame {
+    height: 168svh;
+  }
+  .layer:nth-child(7) img {
+    width: 48%;
+    left: 26%;
+    top: 26%;
+    height: 42%;
+  }
+  .layer:nth-child(1) img {
+    left: -5%;
+    top: 16%;
+    height: 28%;
+  }
+  .layer:nth-child(2) img {
+    left: 26%;
+    width: 42%;
+    top: 2%;
+    height: 22%;
+  }
+  .layer:nth-child(3) img {
+    left: 77%;
+    top: 12%;
+    width: 28%;
+    height: 28%;
+  }
+  .layer:nth-child(4) img {
+    right: -2%;
+    top: 42%;
+    width: 25%;
+    height: 25%;
+  }
+  .layer:nth-child(5) img {
+    left: -3%;
+    top: 46%;
+    height: 21%;
+    width: 26%;
+  }
+  .layer:nth-child(6) img {
+    left: 36%;
+    top: 70%;
+    width: 53%;
+    height: 30%;
+  }
+  .layers:after {
+    background: linear-gradient(transparent 28%, #10120fbc 78%, #10120fef);
+    opacity: 0.92;
+  }
+  .bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 7.5vw 5.6vw;
+    gap: 25px;
+  }
+  .bottom p {
+    font-size: 10px;
+  }
+  .bottom h2 {
+    font-size: clamp(35px, 9vw, 60px);
+  }
+}
+@media (prefers-reduced-motion: reduce), (max-height: 450px) {
+  .frame,
+  .stage {
+    height: max(600px, 90svh);
+  }
+  .stage {
+    position: relative;
+  }
+}

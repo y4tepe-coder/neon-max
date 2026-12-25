@@ -1,16 +1,70 @@
 import type { NextConfig } from 'next'
 
+const preview = process.env.NEXT_PUBLIC_NEON_PREVIEW === '1'
+
 const nextConfig: NextConfig = {
-  output: 'standalone',
-  experimental: { cpus: 2 },
+  distDir: process.env.NODE_ENV === 'development' ? '.entwurf' : '.next',
+  devIndicators: false,
+  poweredByHeader: false,
+  // Gallery and contact accept URL parameters. Keep their stable metadata in
+  // <head> for every client, including link unfurlers without JavaScript.
+  htmlLimitedBots: /.*/,
+  // Docker copies public/ once, separately from the standalone Node server.
+  outputFileTracingExcludes: { '/*': ['./public/**/*'] },
+  output: preview ? undefined : 'standalone',
+  webpack(config) {
+    if (preview || process.env.NEON_LEAN_BUILD === '1') config.cache = false
+    return config
+  },
+  async rewrites() {
+    return [{ source: '/villa', destination: '/villa/index.html' }]
+  },
+  async headers() {
+    const privateHeaders = [
+      { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+      { key: 'Referrer-Policy', value: 'no-referrer' },
+    ]
+    return [
+      {
+        source: '/fonts/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=86400' }],
+      },
+      {
+        source: '/:media(atelier|raum|raeume)/:file*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
+      },
+      {
+        source: '/raeume/:file(.*\\.(?:js|bin))',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=3600, must-revalidate' }],
+      },
+      // Public project sheets link back to a single, current finder.
+      {
+        source: '/raeume/grundriss/:file*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      },
+      ...(preview ? [{ source: '/:path*', headers: privateHeaders }] : []),
+      {
+        source: '/villa/:path*',
+        headers: [
+          ...privateHeaders,
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Permissions-Policy', value: 'geolocation=(), microphone=(), camera=()' },
+        ],
+      },
+      { source: '/villa/b/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }] },
+    ]
+  },
+  experimental: { cpus: 1, webpackMemoryOptimizations: true, webpackBuildWorker: true },
   images: {
     remotePatterns: [],
   },
   async redirects() {
     return [
-      { source: '/leistungen', destination: '/#leistungen', permanent: false },
-      { source: '/fuer-wen', destination: '/#fuer-wen', permanent: false },
-      { source: '/ueber-uns', destination: '/#ueber-neon', permanent: false },
+      { source: '/hofgaerten', destination: '/westpark', permanent: true },
+      { source: '/casa-vista', destination: '/doppelhaus', permanent: true },
+      { source: '/leistungen', destination: '/#leistungen', permanent: true },
+      { source: '/fuer-wen', destination: '/webdesign#fuer-wen', permanent: true },
+      { source: '/ueber-uns', destination: '/#ueber-neon', permanent: true },
       {
         source: '/kundenportal',
         destination: '/kunden/website-d7f40a39bf624a5c',
@@ -18,12 +72,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/webdesign/:city',
-        destination: '/',
+        destination: '/webdesign',
         permanent: true,
       },
       {
         source: '/website-fuer/:industry',
-        destination: '/',
+        destination: '/webdesign',
         permanent: true,
       },
       {
@@ -37,14 +91,13 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       // Old removed routes → home, so existing inbound links don't 404
-      { source: '/branchen',          destination: '/',          permanent: true },
-      { source: '/branchen/:slug*',   destination: '/',          permanent: true },
-      { source: '/preise',            destination: '/leistungen', permanent: true },
-      { source: '/prozess',           destination: '/',          permanent: true },
-      { source: '/portfolio',         destination: '/',          permanent: true },
-      { source: '/cases',             destination: '/',          permanent: true },
-      // /ueber was the old slug; canonical page lives at /ueber-uns
-      { source: '/ueber',             destination: '/ueber-uns', permanent: true },
+      { source: '/branchen', destination: '/', permanent: true },
+      { source: '/branchen/:slug*', destination: '/', permanent: true },
+      { source: '/preise', destination: '/#leistungen', permanent: true },
+      { source: '/prozess', destination: '/webdesign#ablauf', permanent: true },
+      { source: '/portfolio', destination: '/galerie', permanent: true },
+      { source: '/cases', destination: '/#projekte', permanent: true },
+      { source: '/ueber', destination: '/#ueber-neon', permanent: true },
     ]
   },
 }

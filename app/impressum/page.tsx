@@ -14,7 +14,7 @@ export default function ImpressumPage() {
     <div className="pt-20 md:pt-24">
       <section className="py-24 md:py-32 bg-off-white">
         <div className="max-w-3xl mx-auto px-6 lg:px-8">
-          <h1 className="text-4xl font-bold text-text-dark mb-8">Impressum</h1>
+          <h1 className="text-[clamp(2.25rem,5.7vw,4.4rem)] font-medium leading-none tracking-[-.055em] text-text-dark mb-12">Impressum</h1>
 
           <div className="space-y-8 text-text-muted">
 

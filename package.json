@@ -7,8 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "setup-agent": "npx tsx scripts/setup-agent.ts",
-    "setup-website-agent": "npx tsx scripts/setup-website-agent.ts"
+    "test": "node --test tests/*.test.cjs",
+    "lint:studio": "eslint --no-eslintrc --config tests/studio.eslintrc.cjs --ext .ts,.tsx components/rundgang components/panorama components/studio app/westpark app/doppelhaus app/eiche app/architekturvisualisierung app/galerie app/page.tsx components/raum/Launchfilm.tsx components/layout/SiteChrome.tsx components/layout/Navbar.tsx lib/filme.ts lib/launchfilm.ts app/webdesign/page.tsx",
+    "test:formulare": "node --test tests/form-delivery.test.cjs",
+    "test:portal": "node --test tests/portal-preview.test.cjs"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.4",

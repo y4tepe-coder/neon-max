@@ -104,18 +104,11 @@
   }
 }
 
-/* Scrollbar styling */
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.15);
-  border-radius: 3px;
+/* Touch browsers need native overlay scrollbars to keep the full viewport. */
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.25); border-radius: 3px; }
 }
 
 /* Reduced motion */
@@ -267,8 +260,8 @@
 .neon-skip:focus { transform: none; outline: 2px solid #14190e; }
 /* Keep controls inside compact viewports when visitors enlarge only the text. */
 @media (max-width: 480px) {
-  header > div { min-height: 56px; height: auto; gap: 6px; padding: 5px 7px 5px 16px; }
-  header > div > div { min-width: 0; gap: 4px; }
+  header[data-legacy] > div { min-height: 56px; height: auto; gap: 6px; padding: 5px 7px 5px 16px; }
+  header[data-legacy] > div > div { min-width: 0; gap: 4px; }
   header .neon-orbit-cta { min-width: 0; min-height: 44px; height: auto; flex-shrink: 1; padding: 4px 4px 4px 12px; gap: 2px; }
   header .neon-orbit-cta > span:first-child { white-space: normal; line-height: 1.15; }
   header .neon-orbit-cta > span[aria-hidden] { width: 36px; height: 36px; flex-shrink: 0; }
@@ -276,3 +269,7 @@
   #start { grid-template-columns: minmax(0,1fr); }
   #start > div { min-width: 0; }
 }
+html:has(dialog[open]){overflow:hidden}
+/* Align in-page links with the compact navigation. */
+main :is(#webdesign,#leistungen,#ueber-neon,#projekte,#material){scroll-margin-top:70px}
+@media(max-width:900px){main :is(#webdesign,#leistungen,#ueber-neon,#projekte,#material){scroll-margin-top:calc(72px + env(safe-area-inset-top))}}

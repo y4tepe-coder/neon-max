@@ -171,13 +171,34 @@ export async function POST(request: Request) {
     return reply(400, { error: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.' })
   }
 
+  const details:string[]=[]
+  if((form.topic==='3d'||form.topic==='projekt')&&form.project!==undefined){
+    const project=form.project as Record<string,unknown>
+    const error=()=>reply(400,{error:'Bitte prüfen Sie Ihre Projektdaten.'})
+    if(typeof project!=='object'||!project||Array.isArray(project))return error()
+    const {art,anzahl,plaene,leistungen}=project
+    const clean=(value:unknown):value is string=>typeof value==='string'&&value.length<=90&&!/[\x00-\x1f\x7f]/.test(value)
+    if(art){if(!clean(art))return error();details.push('Projektart: '+art)}
+    if(anzahl){
+     if(!clean(anzahl)||!/^\d{1,5}$/.test(anzahl)||Number(anzahl)<1||Number(anzahl)>10000)return error()
+     details.push('Wohneinheiten: '+anzahl)
+    }
+    if(plaene){if(!clean(plaene))return error();details.push('Unterlagen: '+plaene)}
+    if(leistungen!==undefined){
+     if(!Array.isArray(leistungen)||leistungen.length>6||!leistungen.every(clean))return error()
+     if(leistungen.length)details.push('Leistungen: '+leistungen.join(', '))
+    }
+  }
   const retry = throttle(request)
   if (retry) return reply(429, { error: 'Zu viele Anfragen. Bitte versuchen Sie es später erneut.' }, retry)
 
   const ref = randomUUID()
-  const topic = form.topic === 'webdesign' ? 'Webdesign' : form.topic === 'automationen' ? 'Automationen' : 'Kontakt'
+  const topic = form.topic === 'webdesign' ? 'Webdesign' : form.topic === 'projekt' ? 'Projektwebsite mit Wohnungsfinder' : form.topic === '3d' ? '3D-Visualisierung' : 'Kontakt'
   const body = ['Neue Nachricht über neon-bw.de', '', 'Bereich: ' + topic, 'Name: ' + name,
-    'E-Mail: ' + email, '', 'Nachricht:', message].join('\n')
+    'E-Mail: ' + email, ...details, '', 'Nachricht:', message].join('\n')
+  if (process.env.NEXT_PUBLIC_NEON_PREVIEW === '1') {
+    return reply(200, { success: true, preview: true, topic })
+  }
   if (!await deliver(ref, email, body)) return reply(503, { error: 'Der Versand konnte nicht bestätigt werden.' })
   return reply(200, { success: true, reference: ref })
 }

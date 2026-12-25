@@ -44,7 +44,7 @@ function sandbox(route = 'contact', env = smtp, fail = false) {
 function request(form, { origin = website, target = website, headers = {}, type = 'application/json', raw } = {}) {
   return new Request(target + '/api/contact', { method: 'POST', headers: { origin, 'content-type': type, ...headers }, body: raw ?? JSON.stringify(form) })
 }
-for (const [label, extras] of [['Webdesign', {}], ['Automationen', { topic: 'automationen' }], ['Kontakt', { topic: 'kontakt' }]]) {
+for (const [label, extras] of [['Webdesign', {}], ['Projektwebsite mit Wohnungsfinder', { topic: 'projekt' }], ['Kontakt', { topic: 'kontakt' }], ['3D-Visualisierung', { topic: '3d' }]]) {
   test('Kontakt über SMTP, Betreff und Antwortadresse: ' + label, async () => {
     const { POST, calls } = sandbox()
     const res = await POST(request({ ...valid, ...extras }))
@@ -146,4 +146,29 @@ test('Die alte Website-Check-Route verarbeitet keine Kundendaten mehr', async ()
     assert.equal((await result.json()).kontakt, '/kontakt')
   }
   assert.equal(calls.length, 0)
+})
+for (const [route, body] of [['contact', { ...valid, topic: '3d' }], ['nfc-anfragen', nfc]]) {
+  test('Lokale Vorschau validiert ohne Mailversand · ' + route, async () => {
+    const { POST, calls } = sandbox(route, { ...smtp, ...resend, NEXT_PUBLIC_NEON_PREVIEW: '1' })
+    const res = await POST(request(body))
+    assert.equal(res.status, 200)
+    const data = await res.json()
+    assert.equal(data.preview, true)
+    assert.equal(data.success, true)
+    if (route === 'contact') assert.equal(data.topic, '3D-Visualisierung')
+    const invalid = await POST(request({}))
+    assert.ok(invalid.status >= 400)
+    assert.equal(calls.length, 0)
+  })
+}
+test('Projektdaten zur Anfrage hinzufügen und Eingabefehler lokal ablehnen',async()=>{
+ const {POST,calls}=sandbox()
+ const form={...valid,topic:'projekt',project:{art:'Mehrfamilienhaus',anzahl:'12',plaene:'Bemaßte Grundrisse',leistungen:['3D-Rundgang','Projektwebsite']}}
+ const response=await POST(request(form))
+ assert.equal(response.status,200)
+ for(const needle of ['Projektart: Mehrfamilienhaus', 'Wohneinheiten: 12','Unterlagen: Bemaßte Grundrisse','Leistungen: 3D-Rundgang, Projektwebsite'])assert.ok(calls[0].m.text.includes(needle))
+ for(const invalid of [{art:'Test\nText'},{anzahl:'0'},{anzahl:'1.5'},{leistungen:[{}]}]){
+  assert.equal((await POST(request({...form,project:invalid}))).status,400)
+ }
+ assert.equal(calls.length,1)
 })

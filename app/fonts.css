@@ -62,3 +62,11 @@
   --font-dm-sans: 'DM Sans', 'DM Sans Fallback';
   --font-caveat: 'Caveat', 'Caveat Fallback';
 }
+
+/* Die lokale Titelschrift aus dem Viewer verbindet Website und begehbares Modell. */
+@font-face {
+  font-family: 'Newsreader';
+  font-weight: 200 800;
+  font-display: swap;
+  src: url(/fonts/newsreader-latin.woff2) format('woff2');
+}

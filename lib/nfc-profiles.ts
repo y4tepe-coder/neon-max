@@ -31,7 +31,7 @@ export const nfcProfiles = {
     initials: 'YT',
     role: 'Gründer',
     company: 'NEON BW',
-    bio: 'Websites, digitale Anfragewege und NFC-Visitenkarten für Unternehmen in Baden-Württemberg.',
+    bio: 'Architekturvisualisierung, interaktive Wohnungsfinder und Webdesign in der Region Stuttgart.',
     email: 'y4tepe@gmail.com',
     phone: {
       display: '+49 176 20170133',

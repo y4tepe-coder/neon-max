@@ -313,6 +313,7 @@ export default function NfcConfigurator() {
   const [form, setForm] = useState<FormState>(initialState)
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null)
   const [avatarError, setAvatarError] = useState('')
+  const preview = process.env.NEXT_PUBLIC_NEON_PREVIEW === '1'
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [errorMessage, setErrorMessage] = useState('')
   const objectUrlRef = useRef<string | null>(null)
@@ -746,10 +747,9 @@ export default function NfcConfigurator() {
                 >
                   <CheckCircle2 size={22} className="mt-0.5 shrink-0 text-[#486000]" />
                   <div>
-                    <p className="font-black text-[#233000]">Anfrage ist angekommen.</p>
+                    <p className="font-black text-[#233000]">{preview ? 'Formular geprüft.' : 'Anfrage ist angekommen.'}</p>
                     <p className="mt-1 text-sm leading-6 text-[#506025]">
-                      Sie erhalten innerhalb von 24 Stunden eine persönliche Rückmeldung mit den
-                      nächsten Schritten.
+                      {preview ? 'Lokale Vorschau. Es wurde keine Anfrage versendet.' : 'Sie erhalten innerhalb von 24 Stunden eine persönliche Rückmeldung mit den nächsten Schritten.'}
                     </p>
                   </div>
                 </div>
@@ -775,7 +775,7 @@ export default function NfcConfigurator() {
                       </>
                     ) : (
                       <>
-                        Anfrage mit Auswahl senden
+                        {preview ? 'Lokal testen, ohne zu senden' : 'Anfrage mit Auswahl senden'}
                         <Send size={17} className="transition-transform group-hover:translate-x-0.5" />
                       </>
                     )}

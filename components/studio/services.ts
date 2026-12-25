@@ -1,0 +1,42 @@
+export const services = [
+  {
+    title: 'Architekturvisualisierung',
+    short: '3D-Renderings',
+    image: 'vo-wohnen',
+    href: '/galerie',
+    label: 'Bilder ansehen',
+    text: 'Auf Basis Ihrer Pläne gestalte ich Innen- und Außenansichten. So sehen Sie schon vor dem Bau, wie Tageslicht, Materialien und Möbel zusammenwirken.',
+  },
+  {
+    title: 'Virtuelle Rundgänge',
+    short: '3D-Rundgänge',
+    image: 'rem-essen',
+    href: '/3d-visualisierung',
+    label: 'Villa erkunden',
+    text: 'Gehen Sie im Browser von Raum zu Raum und vergleichen Sie den Lichteinfall. Für ausgewählte Standorte erstelle ich auch 360°-Panoramen.',
+  },
+  {
+    title: 'Projektfilm',
+    short: 'Projektfilm',
+    image: 'wp-licht',
+    href: '/westpark/wohnen#film',
+    label: 'Westpark-Film ansehen',
+    text: 'Eine kurze Kamerafahrt führt vom Garten bis ins Wohnzimmer. Der Film mit Musik eignet sich für die Projektwebsite und das Beratungsgespräch.',
+  },
+  {
+    title: 'Projektwebsite mit Wohnungsfinder',
+    short: 'Wohnungsfinder',
+    image: 'wp-hof',
+    href: '/westpark/wohnen#wohnungen',
+    label: 'Wohnung auswählen',
+    text: 'Interessenten finden freie Wohnungen am Gebäude, vergleichen Grundrisse und besichtigen ihre Auswahl direkt auf der Projektwebsite.',
+  },
+  {
+    title: 'Webdesign für Unternehmen',
+    short: 'Webdesign',
+    image: 'envt-desktop',
+    href: '/webdesign',
+    label: 'Mehr zum Webdesign',
+    text: 'Ich gestalte und entwickle Ihre Unternehmenswebsite. Auf Wunsch integriere ich ein Anfrageformular und eine Terminbuchung.',
+  },
+] as const

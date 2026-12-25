@@ -166,7 +166,7 @@ export default function DigitalProfile({ profile }: DigitalProfileProps) {
                 <MapPin size={17} strokeWidth={2} />
               </span>
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#849087]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5b665e]">
                   Standort
                 </p>
                 <p className="mt-0.5 text-sm font-semibold text-[#2f3a31]">
@@ -200,7 +200,7 @@ export default function DigitalProfile({ profile }: DigitalProfileProps) {
           </a>
 
           <footer className="pb-2 pt-8 text-center">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#879188]">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#5b665e]">
               Digitale Visitenkarte von{' '}
               <a
                 href="https://neon-bw.de"

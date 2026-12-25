@@ -1,0 +1,41 @@
+.film {
+  width:min(100vw,96rem,(96dvh - 8rem)*16/9); max-width:100vw; max-height:96dvh;
+  margin:auto; padding:0; border:0; border-radius:.8rem; color:white;
+  background:#10120f; overscroll-behavior:contain; letter-spacing:-.02em;
+}
+.film::backdrop { background:rgba(5,8,5,.84); backdrop-filter:blur(18px); }
+:global(html):has(.film[open]) { overflow:hidden; }
+.film :is(a,button):focus-visible { outline:2px solid var(--neon); outline-offset:1px; }
+.filmBar,.follow { display:flex; align-items:center; justify-content:space-between; gap:.35rem 1rem; }
+.filmBar { padding:.55rem 1rem .55rem 1.4rem; }
+.filmBar span { font-weight:550; }
+.filmBar button { display:grid; place-items:center; min-height:44px; min-width:44px; padding:.3rem; border-radius:50%; }
+.filmBar button:hover { background-color:#ffffff16; }
+.film video { display:block; width:100%; aspect-ratio:16/9; object-fit:contain; background:#0b0d0a; }
+.film video[hidden] { display:none; }
+.film p { padding:12% 1.5rem; text-align:center; }
+.follow { flex-wrap:wrap; padding:.5rem 1.4rem; }
+.follow a { display:inline-flex; align-items:center; gap:.5rem; min-height:44px; font-weight:560; font-size:.96rem; transition:color .24s; }
+.follow a:first-child,.follow a:hover { color:var(--neon); }
+.follow a:hover { text-decoration:underline; text-underline-offset:.24em; }
+.launch { display:inline-flex; align-items:center; gap:.75rem; }
+@media(max-width:760px) {
+  .film { border-radius:.45rem; }
+  .follow { padding:.45rem .9rem; gap:.3rem; }
+  .follow a { font-size:clamp(.8rem,3.55vw,.92rem); gap:.25rem; }
+  .follow a svg { width:15px; }
+}
+@media(max-height:480px) and (orientation:landscape) {
+  .film { width:min(98vw,(96dvh - 3rem)*16/9); }
+  .filmBar { padding:.1rem .4rem .1rem 1rem; }
+  .follow { display:none; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .film[open] { animation:filmIn .4s cubic-bezier(.16,.9,.3,1) both; }
+  .film[open]::backdrop { animation:fade .36s ease both; }
+}
+@keyframes filmIn { from{opacity:0; transform:translateY(1.5rem) scale(.965)} }
+@keyframes fade { from{opacity:0} }
+@media (orientation:landscape) {
+  .film { max-width:calc(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)); }
+}

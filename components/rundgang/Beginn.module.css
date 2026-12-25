@@ -1,0 +1,309 @@
+.start {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 2.5vw, 43px);
+  min-height: 56px;
+  border-radius: 50px;
+  padding: 0 24px 0 27px;
+  font-size: 1rem;
+  font-weight: 620;
+  color: #151712;
+  background: var(--neon);
+  letter-spacing: -0.022em;
+  transition: background 0.22s;
+}
+.start svg {
+  transition: transform 0.24s;
+}
+.start:hover {
+  background: #d2ff74;
+}
+.start:hover svg {
+  transform: translate(2px, -2px);
+}
+.modal {
+  color: #f9f9f4;
+  background: #161915;
+  border: 0;
+  inset: 0;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+  overflow: hidden;
+  --left: max(env(safe-area-inset-left), 18px);
+  --right: max(env(safe-area-inset-right), 18px);
+  --bottom: max(18px, env(safe-area-inset-bottom));
+  --top: max(16px, env(safe-area-inset-top));
+  --glass: rgba(23, 25, 22, 0.91);
+}
+.modal::backdrop {
+  background: #181916;
+}
+.modal button {
+  font-family: inherit;
+}
+.modal button:focus-visible,
+.modal a:focus-visible {
+  outline: 3px solid #12140e;
+  box-shadow: 0 0 0 5px var(--neon);
+  outline-offset: 0;
+}
+.bar,
+.bar > div {
+  display: flex;
+  align-items: center;
+}
+.bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 8;
+  pointer-events: none;
+  justify-content: space-between;
+  padding: var(--top) var(--right) 34px var(--left);
+  gap: 8px;
+  background: linear-gradient(#1115, transparent);
+}
+.bar > div:first-child {
+  border-radius: 32px;
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  padding: 0 18px;
+  gap: 13px;
+  height: 45px;
+  letter-spacing: -0.025em;
+  font-size: 15px;
+}
+.bar strong {
+  font-weight: 560;
+}
+.bar span {
+  font-size: 12px;
+  letter-spacing: 0.002em;
+  color: #dadbd4;
+  border-left: 1px solid #ffffff40;
+  padding-left: 13px;
+}
+.bar > div:last-child {
+  gap: 8px;
+  pointer-events: auto;
+}
+.bar button {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  aspect-ratio: 1;
+  background: var(--glass);
+  border: 1px solid #fff1;
+  border-radius: 50%;
+  backdrop-filter: blur(12px);
+}
+.bar button:hover,
+.bar button[aria-pressed='true'] {
+  color: var(--neon);
+}
+.modal[data-villa='true'] {
+  --vhdr: calc(env(safe-area-inset-top) + 55px);
+}
+.modal[data-villa='true'] .bar {
+  padding: env(safe-area-inset-top) var(--right) 0 var(--left);
+  height: var(--vhdr);
+  background: #171915;
+}
+.modal[data-villa='true'] .bar > div:first-child {
+  padding: 0;
+}
+.modal[data-villa='true'] .bar button {
+  background: #ffffff0d;
+  width: 40px;
+}
+.villa {
+  position: absolute;
+  inset: var(--vhdr) 0 0;
+}
+.villa iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  --left: env(safe-area-inset-left);
+  --right: env(safe-area-inset-right);
+}
+.wait,
+.notice {
+  color: #fafbf6;
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  background: var(--glass);
+  padding: 22px;
+  transform: translate(-50%, -50%);
+  font-size: 15px;
+  line-height: 1.55;
+  width: min(calc(100% - 36px), 370px);
+  border-radius: 20px;
+}
+.wait {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  pointer-events: none;
+  width: max-content;
+  max-width: 90%;
+  padding: 15px 20px;
+}
+.wait svg {
+  animation: spin 1.8s linear infinite;
+  color: var(--neon);
+}
+.notice strong {
+  font-size: 1.2rem;
+  letter-spacing: -0.03em;
+}
+.notice p {
+  margin-top: 6px;
+  color: #e7e7e2;
+}
+.notice button {
+  margin-top: 16px;
+  background: var(--neon);
+  color: #141411;
+  border-radius: 32px;
+  padding: 0.6em 1.2em;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 680px), (max-height: 500px) {
+  .modal {
+    --left: max(env(safe-area-inset-left), 12px);
+    --right: max(env(safe-area-inset-right), 12px);
+    --top: max(env(safe-area-inset-top), 10px);
+    --bottom: max(env(safe-area-inset-bottom), 12px);
+  }
+  .bar span {
+    display: none;
+  }
+  .bar > div:first-child {
+    font-size: 14px;
+    padding-inline: 15px;
+    height: 42px;
+  }
+  .bar button {
+    width: 42px;
+  }
+  .start {
+    min-height: 52px;
+    font-size: 15px;
+  }
+}
+@media (max-height: 520px) {
+  .modal[data-villa='true'] {
+    --vhdr: calc(env(safe-area-inset-top) + 44px);
+  }
+  .notice {
+    max-height: calc(100% - 14px);
+    overflow-y: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wait svg {
+    animation: none;
+  }
+  .start svg {
+    transition: none;
+  }
+}
+.guide {
+  pointer-events: none;
+  position: absolute;
+  z-index: 4;
+  bottom: max(70px, calc(56px + env(safe-area-inset-bottom)));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--glass);
+  color: white;
+  border: 1px solid #fff2;
+  border-radius: 20px;
+  padding: 15px 16px;
+  width: min(404px, calc(100% - 32px));
+  font-size: 14px;
+  line-height: 1.45;
+}
+.guide > svg {
+  color: var(--neon);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.guide p {
+  color: #eeeeea;
+  margin-top: 4px;
+}
+.guide strong {
+  font-size: 15px;
+  font-weight: 620;
+}
+.guide button {
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  background: #ffffff14;
+  border-radius: 50%;
+  margin: -5px -5px 0 0;
+}
+.guide .touch {
+  display: none;
+}
+@media (pointer: coarse) {
+  .guide .touch {
+    display: block;
+  }
+  .guide .mouse {
+    display: none;
+  }
+}
+@media (max-width: 980px) {
+  .guide {
+    bottom: calc(140px + env(safe-area-inset-bottom));
+    font-size: 13px;
+    padding: 13px;
+  }
+}
+@media (max-height: 570px) and (min-width: 525px) {
+  .guide {
+    inset: auto calc(108px + var(--right)) max(12px, env(safe-area-inset-bottom)) auto;
+    transform: none;
+    width: min(348px, calc(100% - 338px - var(--right) - var(--left)));
+    font-size: 12px;
+    padding: 9px 13px;
+    gap: 8px;
+  }
+  .guide > svg,
+  .guide strong {
+    display: none;
+  }
+}
+@media (max-height: 570px) and (min-width: 525px) and (max-width: 610px) {
+  .guide {
+    inset: 49% auto auto 50%;
+    transform: translate(-50%, -50%);
+    width: min(336px, calc(100% - 170px));
+  }
+}

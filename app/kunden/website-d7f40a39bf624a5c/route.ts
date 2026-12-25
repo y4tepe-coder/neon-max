@@ -5,6 +5,7 @@ import { FormError, probeStorage, readForm, readUploads, saveSubmission } from '
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
+const localPreview = process.env.NEXT_PUBLIC_NEON_PREVIEW === '1'
 
 type Mode = 'full' | 'files'
 const uuidPattern = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i
@@ -14,8 +15,8 @@ const headers = {
   'Cache-Control': 'private, no-store',
   'X-Robots-Tag': 'noindex, nofollow, noarchive',
   'X-Content-Type-Options': 'nosniff',
-  'Referrer-Policy': 'same-origin',
-  'Content-Security-Policy': `default-src 'none'; script-src 'sha256-${createHash('sha256').update(selectionScript).digest('base64')}'; style-src 'unsafe-inline'; font-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`,
+  'Referrer-Policy': localPreview ? 'no-referrer' : 'same-origin',
+  'Content-Security-Policy': `default-src 'none'; script-src 'sha256-${createHash('sha256').update(selectionScript).digest('base64')}'; style-src 'unsafe-inline'; font-src 'self'; form-action '${localPreview ? 'none' : 'self'}'; base-uri 'none'; frame-ancestors 'none'`,
 }
 
 const rates = new Map<string, { count: number; until: number }>()
@@ -51,10 +52,18 @@ function storageStatus() {
 }
 
 export async function HEAD() {
-  return new Response(null, { status: await storageStatus(), headers })
+  return new Response(null, { status: localPreview ? 200 : await storageStatus(), headers })
 }
 
 export async function GET(request: Request) {
+  if (localPreview) {
+    if (new URL(request.url).searchParams.get('status') === 'eingang') {
+      return new Response('Lokale Vorschau. Ablage und Versand sind deaktiviert.', {
+        headers: { ...headers, 'Content-Type': 'text/plain; charset=utf-8' },
+      })
+    }
+    return page({}, {}, '', '', 200, requestMode(request))
+  }
   if (new URL(request.url).searchParams.get('status') === 'eingang') {
     const [storage, mail] = await Promise.all([storageStatus(), notificationReady()])
     return new Response('Private Ablage: ' + (storage === 200 ? 'bereit' : 'nicht bereit') + '\nEingangshinweis: ' + (mail ? 'Mailtransport vorhanden' : 'Mailtransport nicht verfügbar'), {
@@ -87,6 +96,12 @@ function validate(data: FormData, mode: Mode) {
 }
 
 export async function POST(request: Request) {
+  if (localPreview) {
+    return new Response('Lokale Vorschau. Uploads und Versand sind deaktiviert.', {
+      status: 405,
+      headers: { ...headers, 'Content-Type': 'text/plain; charset=utf-8', Allow: 'GET, HEAD' },
+    })
+  }
   let mode = requestMode(request)
   const origin = request.headers.get('origin')
   if (origin !== 'https://neon-bw.de' && origin !== 'https://www.neon-bw.de') {

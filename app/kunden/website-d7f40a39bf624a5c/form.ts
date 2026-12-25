@@ -1,5 +1,6 @@
 import { fileLimitMB, maxFiles, megabyte, submissionLimitMB } from './limits'
 
+const preview = process.env.NEXT_PUBLIC_NEON_PREVIEW === '1'
 export const routePath = '/kunden/website-d7f40a39bf624a5c'
 const filesPath = routePath + '?nachreichen=1'
 export type Values = Record<string, string>
@@ -85,11 +86,11 @@ function fileInput(key: 'photos' | 'documents', errors: Values) {
 }
 
 function attachments(errors: Values) {
-  return `<p class="section-note">Sie können Fotos und Dokumente als einzelne Dateien hochladen und mehrere auf einmal auswählen.</p>
+  return `<p class="section-note">${preview ? 'Dateiauswahl mit einer Beispieldatei prüfen. Die Auswahl bleibt in diesem Browser.' : 'Sie können Fotos und Dokumente als einzelne Dateien hochladen und mehrere auf einmal auswählen.'}</p>
     <div class="uploads">${fileInput('photos', errors)}${fileInput('documents', errors)}</div>
     <p class="hint">Bis zu ${maxFiles} Dateien pro Abgabe, höchstens ${fileLimitMB} MB pro Datei und ${submissionLimitMB} MB insgesamt. Weitere Dateien können Sie separat nachreichen.</p>
     <p class="hint" id="file-selection" role="status" aria-live="polite"></p>
-    <p class="hint email-option"><a href="mailto:y4tepe@gmail.com?subject=${encodeURIComponent('NEON BW · Kundenportal – Unterlagen')}">Unterlagen per E-Mail schicken</a> – die Dateien fügen Sie als Anhang in Ihrem Mailprogramm hinzu.</p>`
+    ${preview ? '' : `<p class="hint email-option"><a href="mailto:y4tepe@gmail.com?subject=${encodeURIComponent('NEON BW · Kundenportal – Unterlagen')}">Unterlagen per E-Mail schicken</a> – die Dateien fügen Sie als Anhang in Ihrem Mailprogramm hinzu.</p>`}`
 }
 
 function sectionPanel(section: Section, index: number, values: Values, errors: Values) {
@@ -152,14 +153,15 @@ html { scroll-behavior: smooth; scroll-padding-top: 20px; }
 body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.5 "DM Sans",system-ui,sans-serif; }
 a { color: inherit; text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: 2px; }
-header { background: #131313; color: white; }
+header { background: var(--paper); color: var(--ink); border-bottom: 1px solid var(--line); }
+.localFields { min-width: 0; }
+.intro h1 { overflow-wrap: anywhere; }
+@media (max-width:420px) { .intro h1 { font-size: clamp(2rem,9vw,2.5rem); } }
 .bar, .layout, footer { width: min(1110px,91%); margin: auto; }
 .bar { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .logo { display: inline-flex; gap: 12px; align-items: center; text-decoration: none; }
-.logo strong { font-size: 30px; letter-spacing: -.08em; line-height: 1; font-weight: 850; }
-.logo i { color: var(--lime); font-style: normal; }
-.logo small { border-left: 1px solid #74776f; padding-left: 12px; font-size: 12px; line-height: 1.15; font-weight: 620; }
-.bar > span { font-size: 14px; color: #eee; }
+.logo strong { font-size: clamp(1.3rem,2.15vw,1.7rem); letter-spacing: -.065em; line-height: 1; font-weight: 810; }
+.bar > span { font-size: 14px; color: var(--muted); }
 .layout { display: grid; grid-template-columns: minmax(210px,.72fr) minmax(0,1.6fr); align-items: start; gap: clamp(32px,5vw,75px); padding: 55px 0 75px; }
 .intro { position: sticky; top: 24px; }
 h1,h2 { text-wrap: balance; }
@@ -192,6 +194,7 @@ details { border-top: 1px solid var(--line); margin: 24px 0 0; padding-top: 14px
 summary { font-size: 14px; font-weight: 640; cursor: pointer; }
 details .field-grid { margin-top: 15px; }
 .uploads { display: grid; gap: 12px; }
+.panel, .upload, .field-grid, .uploads { min-width: 0; overflow-wrap: anywhere; }
 .upload { border: 1px dashed #9aab85; border-radius: 10px; padding: 13px 15px; background: #fafbf7; }
 .upload input { display: block; font: inherit; font-size: 14px; margin-top: 10px; max-width: 100%; }
 .upload input::file-selector-button { font-family: inherit; font-weight: 650; color: var(--ink); background: #edf2e2; border: 1px solid #b1be9e; padding: 7px 11px; border-radius: 6px; cursor: pointer; margin-right: 7px; }
@@ -233,9 +236,11 @@ footer div { display: flex; gap: 16px; }
 export function render(values: Values = {}, errors: Values = {}, notice = '', sent = false, token = '', mode: Mode = 'full') {
   const filesOnly = mode === 'files'
   const title = filesOnly ? 'Unterlagen oder Nachricht nachreichen' : 'Kundenportal'
-  const introduction = filesOnly
-    ? 'Geben Sie Ihren Namen und Ihre E-Mail-Adresse an. Sie können uns eine Nachricht zu Ihrem Projekt schreiben, Dateien hochladen oder beides zusammen übermitteln.'
-    : 'Übermitteln Sie uns Ihre Angaben für Impressum und Datenschutz sowie Fotos und weitere Projektunterlagen. Pflichtfelder sind mit * gekennzeichnet.'
+  const introduction = preview
+    ? 'Lokale Vorschau. Sie können das Formular und die Dateiauswahl ausprobieren. Ablage und Versand sind deaktiviert.'
+    : filesOnly
+      ? 'Geben Sie Ihren Namen und Ihre E-Mail-Adresse an. Sie können uns eine Nachricht zu Ihrem Projekt schreiben, Dateien hochladen oder beides zusammen übermitteln.'
+      : 'Übermitteln Sie uns Ihre Angaben für Impressum und Datenschutz sowie Fotos und weitere Projektunterlagen. Pflichtfelder sind mit * gekennzeichnet.'
   const navigation = filesOnly ? '' : `<nav aria-label="Abschnitte">${sections.map((s, i) => `<a href="#teil-${i + 1}">${s.title}</a>`).join('')}</nav>`
   const panels = filesOnly
     ? `<section class="panel"><h2>Ihre Angaben</h2><div class="field-grid">${fields.filter(f => f.key === 'name' || f.key === 'email').map(f => input({ ...f, wide: false, hint: undefined }, values, errors)).join('')}</div>
@@ -246,17 +251,19 @@ export function render(values: Values = {}, errors: Values = {}, notice = '', se
     <h1>${escapeHtml(title)}</h1><p>${introduction}</p>${navigation}
     <a class="shortcut" href="${filesOnly ? routePath : filesPath}">${filesOnly ? 'Zum vollständigen Formular' : 'Unterlagen oder Nachricht nachreichen'}</a>
   </aside>
-  <form method="post" enctype="multipart/form-data" accept-charset="UTF-8" action="${filesOnly ? filesPath : routePath}">
+  ${preview ? '<div class="localFields">' : `<form method="post" enctype="multipart/form-data" accept-charset="UTF-8" action="${filesOnly ? filesPath : routePath}">
     <input type="hidden" name="submission" value="${escapeHtml(token)}"><input type="hidden" name="mode" value="${filesOnly ? 'files' : 'full'}">
-    <div class="trap" aria-hidden="true"><label>Bitte frei lassen<input name="address2" tabindex="-1" autocomplete="off"></label></div>
+    <div class="trap" aria-hidden="true"><label>Bitte frei lassen<input name="address2" tabindex="-1" autocomplete="off"></label></div>`}
     ${notice ? `<div role="alert" class="notice">${escapeHtml(notice)}</div>` : ''}
     ${panels}
-    <p class="privacy">Die mit * gekennzeichneten Angaben werden benötigt, um die Abgabe Ihrem Projekt zuzuordnen. Ohne sie kann das Formular nicht übermittelt werden. NEON BW speichert Ihre Angaben und Dateien zur Vorbereitung oder Durchführung Ihres Auftrags (Art. 6 Abs. 1 Buchst. b DSGVO) in einem privaten Ordner bei Hostinger. Eine kurze Nachricht an unser Projektpostfach bei Gmail ordnet den Eingang über Ihre Kontakt- und Projektangaben zu. Ihre hochgeladenen Dateien bleiben im Projektordner. Auf Ihrer Website veröffentlichen wir nur freigegebene Inhalte. <a href="/datenschutz">Datenschutzhinweise</a></p>
+    ${preview
+      ? '<p class="privacy">Lokale Vorschau · Ihre Auswahl wird nicht hochgeladen. <a href="/">Zur Startseite</a></p></div>'
+      : `<p class="privacy">Die mit * gekennzeichneten Angaben werden benötigt, um die Abgabe Ihrem Projekt zuzuordnen. Ohne sie kann das Formular nicht übermittelt werden. NEON BW speichert Ihre Angaben und Dateien zur Vorbereitung oder Durchführung Ihres Auftrags (Art. 6 Abs. 1 Buchst. b DSGVO) in einem privaten Ordner bei Hostinger. Eine kurze Nachricht an unser Projektpostfach bei Gmail ordnet den Eingang über Ihre Kontakt- und Projektangaben zu. Ihre hochgeladenen Dateien bleiben im Projektordner. Auf Ihrer Website veröffentlichen wir nur freigegebene Inhalte. <a href="/datenschutz">Datenschutzhinweise</a></p>
     <button class="submit" type="submit">${filesOnly ? 'An NEON BW übermitteln' : 'Angaben an NEON BW übermitteln'}</button>
-  </form></main>`
+  </form>`}</main>`
   const thanks = `<main class="thanks"><h1>Vielen Dank!</h1><p>Ihre Angaben sind bei NEON BW eingegangen. Bei Rückfragen erreichen wir Sie unter der angegebenen E-Mail-Adresse.</p><a href="${filesPath}">Weitere Unterlagen oder eine Nachricht nachreichen</a></main>`
   return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>${sent ? 'Vielen Dank' : escapeHtml(title)} · NEON BW</title><style>${css}</style></head>
-    <body><header><div class="bar"><a class="logo" href="/" aria-label="NEON BW – Startseite"><strong>NEON<i>.</i></strong><small>Webdesign<br>&amp; KI</small></a><span>Kundenbereich</span></div></header>
+    <body><header><div class="bar"><a class="logo" href="/" aria-label="NEON BW – Startseite"><strong>NEON.BW</strong></a><span>Kundenbereich</span></div></header>
     ${sent ? thanks : form + `<script>${selectionScript}</script>`}
     <div class="footline"><footer><span>NEON BW · Region Stuttgart</span><div><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></div></footer></div></body></html>`
 }

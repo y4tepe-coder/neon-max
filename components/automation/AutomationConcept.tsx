@@ -1,8 +1,8 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion, useInView, useReducedMotion } from 'framer-motion'
 import { ArrowRight, BellRing, CalendarCheck, CalendarPlus, Inbox, MailCheck, PhoneCall, PhoneForwarded, Bot, MessageCircleQuestion, type LucideIcon } from 'lucide-react'
 import { Eyebrow, Reveal, ease } from '@/components/premium/Reveal'
 import { GridPattern } from '@/components/ui/grid-pattern'
@@ -15,26 +15,29 @@ const flows: { title: string; nodes: [Node, Node, Node] }[] = [
 ]
 
 function FlowCard({ title, nodes, offset }: { title: string; nodes: [Node, Node, Node]; offset: number }) {
+  const card = useRef<HTMLDivElement>(null)
+  const visible = useInView(card)
   const reduced = useReducedMotion()
   const [step, setStep] = useState(0)
   useEffect(() => {
-    if (reduced) {
-      setStep(3)
+    if (reduced || !visible) {
+      setStep(reduced ? 4 : 0)
       return
     }
-    // jede Karte startet leicht versetzt, damit nicht alles im Gleichtakt blinkt
+    // Start at the first node when the card appears, independent of page load time.
     let id: number
     const start = window.setTimeout(() => {
+      setStep(1)
       id = window.setInterval(() => setStep((v) => (v >= 4 ? 0 : v + 1)), 1000)
-    }, offset)
+    }, 180 + offset)
     return () => {
       window.clearTimeout(start)
       window.clearInterval(id)
     }
-  }, [reduced, offset])
+  }, [reduced, visible, offset])
 
   return (
-    <div className="relative h-full overflow-hidden rounded-[28px] border border-white/[0.07] bg-[#141414] p-6 text-off-white shadow-[0_40px_80px_-50px_rgba(0,0,0,.8)] md:p-7">
+    <div ref={card} className="relative h-full overflow-hidden rounded-[28px] border border-white/[0.07] bg-[#141414] p-6 text-off-white shadow-[0_40px_80px_-50px_rgba(0,0,0,.8)] md:p-7">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse 80% 60% at 90% 0%, rgba(74,122,16,.32), transparent 70%)' }} />
       <h3 className="relative text-2xl font-bold tracking-tight">{title}</h3>
       <div className="relative mt-10 flex items-start justify-between" role="img" aria-label={`${title}: ${nodes.map((n) => n.label).join(', ')}`}>
@@ -102,7 +105,7 @@ export default function AutomationConcept() {
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 md:mt-16 md:gap-5">
           {flows.map((f, i) => (
             <Reveal key={f.title} delay={i * 0.08}>
-              <FlowCard {...f} offset={i * 350} />
+              <FlowCard {...f} offset={i * 130} />
             </Reveal>
           ))}
           <Reveal delay={0.24}>

@@ -54,7 +54,7 @@ const VisualPreview = () => (
     <div className="relative h-full overflow-hidden rounded-xl border border-white/10 bg-[#0f0f0f]">
       <div className="flex items-center gap-1.5 border-b border-white/10 px-3 py-2">
         <span className="h-2 w-2 rounded-full bg-white/15" /><span className="h-2 w-2 rounded-full bg-white/15" /><span className="h-2 w-2 rounded-full bg-white/15" />
-        <span className="ml-2 rounded-full bg-white/[0.06] px-2.5 py-0.5 text-[10px] text-white/45">Vorschau</span>
+        <span className="ml-2 rounded-full bg-white/[0.06] px-2.5 py-0.5 text-[10px] text-white/[.46]">Vorschau</span>
       </div>
       <div className="grid grid-cols-5 gap-3 p-4">
         <div className="col-span-3 flex flex-col gap-2.5 pt-3">

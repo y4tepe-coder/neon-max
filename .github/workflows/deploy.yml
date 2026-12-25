@@ -41,12 +41,18 @@ jobs:
               printf 'NOTIFY_EMAIL=%s\n' "$NOTIFY_EMAIL"
               printf 'NFC_INQUIRY_TO=%s\n' "$NOTIFY_EMAIL"
             } > .env.runtime
-            set +e
-            docker compose down --remove-orphans
-            docker rm -f neon-website-neon-agentur-1 2>/dev/null || true
-            docker network rm neon-website_default 2>/dev/null || true
-            set -e
-            docker compose up -d --build
+            # Keep the current website serving while npm and Next.js build the new image.
+            docker compose build neon-agentur
+            docker compose run --rm --no-deps -T neon-agentur node -e '
+              const fs = require("node:fs")
+              for (const asset of ["public/villa/index.html", "public/raeume/westpark.mp4", "public/raeume/doppelhaus.mp4", "public/raum/launch.mp4", ".next/server/app/index.html"]) {
+                if (!fs.statSync(asset).size) throw new Error("Missing asset " + asset)
+              }
+              if (fs.readFileSync(".next/server/app/index.html","utf8").includes("Lokale Vorschau")) {
+                throw new Error("Do not deploy the offline preview.")
+              }
+            '
+            docker compose up -d --no-build neon-agentur
             docker compose exec -T neon-agentur node -e '
               const required = ["RESEND_API_KEY", "NOTIFY_EMAIL"];
               const missing = required.filter((name) => !process.env[name]);

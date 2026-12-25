@@ -750,6 +750,9 @@ export async function POST(request: Request) {
 
   try {
     const inquiry = validateInquiry(await readLimitedJson(request))
+    if (process.env.NEXT_PUBLIC_NEON_PREVIEW === '1') {
+      return jsonResponse({ success: true, preview: true }, 200)
+    }
     const delivered = await deliverInquiry(inquiry)
 
     if (!delivered) {

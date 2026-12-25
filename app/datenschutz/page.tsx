@@ -11,7 +11,7 @@ export default function DatenschutzPage() {
     <div className="pt-20 md:pt-24">
       <section className="py-24 md:py-32 bg-off-white">
         <div className="max-w-3xl mx-auto px-6 lg:px-8">
-          <h1 className="text-4xl font-bold text-text-dark mb-2">Datenschutzerklärung</h1>
+          <h1 className="text-[clamp(2rem,5.45vw,4.1rem)] font-medium leading-[1.05] tracking-[-.055em] text-text-dark mb-4">Datenschutz&shy;erklärung</h1>
           <p className="text-text-muted text-sm mb-10">Stand: Dezember 2026</p>
 
           <div className="space-y-8 text-text-muted">
@@ -91,9 +91,9 @@ export default function DatenschutzPage() {
             <div id="calendly">
               <h2 className="text-lg font-semibold text-text-dark mb-2">6. Calendly (Terminbuchung)</h2>
               <p className="leading-relaxed">
-                Für Telefontermine nutzen wir Calendly LLC (USA). Auf der Startseite wird der Kalender geladen,
-                sobald Sie sich beim Scrollen dem Kontaktbereich nähern. Auf der separaten Terminseite
-                lädt er beim Öffnen. Dabei können Ihre IP-Adresse und Browserdaten in den USA verarbeitet
+                Für Telefontermine nutzen wir Calendly LLC (USA). Im Kontaktbereich wird der Kalender erst geladen,
+                wenn Sie „Telefonat buchen“ wählen oder direkt zur Telefonansicht wechseln. Auf der
+                separaten Terminseite lädt er beim Öffnen. Dabei können Ihre IP-Adresse und Browserdaten in den USA verarbeitet
                 und Cookies gesetzt werden. Wenn Sie uns ohne Kalender schreiben möchten, nutzen Sie
                 die <a href="/kontakt" className="font-medium underline underline-offset-2">Nachrichtenseite</a> oder E-Mail.
               </p>
@@ -152,6 +152,14 @@ export default function DatenschutzPage() {
               </p>
             </div>
 
+            <div>
+              <h2 className="text-lg font-semibold text-text-dark mb-2">Merkliste im Wohnungsfinder</h2>
+              <p className="leading-relaxed">
+                Im Beispielprojekt Westpark können Sie zwei Wohnungen zum Vergleich vormerken.
+                Die Auswahl bleibt im geöffneten Rundgang und wird beim Schließen verworfen.
+                Wenn Sie den Link zu einer Wohnung kopieren, enthält er die Kennung der gewählten Beispielwohnung.
+              </p>
+            </div>
             <div id="kundenportal">
               <h2 className="text-lg font-semibold text-text-dark mb-2">Kundenportal und Projektunterlagen</h2>
               <p className="leading-relaxed mb-3">

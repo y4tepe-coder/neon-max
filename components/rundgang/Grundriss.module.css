@@ -1,0 +1,23 @@
+.plan {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: auto;
+  user-select: none;
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+.jump {
+  cursor: pointer;
+  outline: none;
+}
+.jump:hover g rect,
+.jump:focus-visible g rect {
+  fill: #c5f74f;
+  stroke: #28331e;
+  stroke-width: 0.064;
+}
+.jump > path {
+  fill: transparent;
+  pointer-events: all;
+}

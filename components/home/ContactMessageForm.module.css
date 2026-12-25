@@ -12,21 +12,28 @@ form.lightForm {
   color: #24271e;
 }
 
-.lightForm :is(input, textarea) {
+.lightForm :is(input, textarea, select) {
+  display: block;
+  min-height: 2.875rem;
+  padding: 0.65rem 0.875rem;
+  border-radius: 0.85rem;
+  margin-top: 0.35rem;
+  scroll-margin-top: 6.5rem;
+
   color: #1d2119;
   background-color: #fff;
   border-color: #8b9182;
 }
 
-.lightForm :is(input, textarea)::placeholder {
+.lightForm :is(input, textarea, select)::placeholder {
   color: #616858;
 }
 
-.lightForm :is(input, textarea):hover {
+.lightForm :is(input, textarea, select):hover {
   border-color: #616957;
 }
 
-.lightForm :is(input, textarea):focus-visible {
+.lightForm :is(input, textarea, select):focus-visible {
   border-color: #4d6426;
   outline: 2px solid #4d6426;
   outline-offset: 2px;
@@ -49,9 +56,168 @@ form.lightForm {
 
 .lightForm button[type='submit'] {
   box-shadow: none;
+  flex: none;
+  margin-top: 0;
+  min-height: 3.125rem;
 }
 
 .lightForm button[type='submit']:focus-visible {
   outline: 2px solid #4d6426;
   outline-offset: 3px;
+}
+
+.lightForm textarea {
+  min-height: 6rem;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-top: 1.4rem;
+}
+.actions p {
+  margin: 0;
+  font-size: 0.8125rem;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+}
+.actions p + p {
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 639px) {
+  .actions {
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-top: 1rem;
+    align-items: stretch;
+  }
+  .actions p {
+    font-size: 0.75rem;
+  }
+  .lightForm fieldset > div {
+    row-gap: 0.75rem;
+  }
+  .lightForm fieldset > label {
+    margin-top: 0.75rem;
+  }
+  .lightForm textarea {
+    height: 6.375rem;
+  }
+}
+
+/* The native iOS picker ignores min-height on the collapsed control.
+   Keep the native option list, with the same tap target as the other fields. */
+@media (forced-colors: none) {
+  .lightForm label:has(select) {
+    position: relative;
+  }
+  .lightForm select {
+    appearance: none;
+    height: 2.875rem;
+    padding-right: 2.6rem;
+  }
+  .lightForm label:has(select)::after {
+    content: '';
+    position: absolute;
+    right: 1.17rem;
+    bottom: 1.27rem;
+    width: 0.54rem;
+    height: 0.54rem;
+    border: solid #454c3d;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+    pointer-events: none;
+  }
+}
+.project {
+  margin: 15px 0 8px;
+  font-size: 14px;
+  text-align: left;
+}
+.project summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  color: inherit;
+  font-weight: 580;
+}
+.project summary::-webkit-details-marker {
+  display: none;
+}
+.project summary span {
+  font-size: 12px;
+  opacity: 0.78;
+  font-weight: 430;
+}
+.project summary svg {
+  margin-left: auto;
+}
+.project[open] summary svg {
+  transform: rotate(45deg);
+}
+.project > div {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr 1fr;
+  border-block: 1px solid #46513940;
+  padding: 12px 0;
+}
+.project label,
+.project legend {
+  font-weight: 560;
+  min-width: 0;
+}
+.project fieldset,
+.project > div > label:nth-child(3) {
+  grid-column: 1/-1;
+  min-width: 0;
+}
+.project fieldset > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 3px 8px;
+  margin-top: 4px;
+}
+.project fieldset label {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 450;
+}
+.project fieldset input[type='checkbox'] {
+  display: inline-block;
+  accent-color: #334d17;
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  flex: none;
+}
+@media (max-width: 620px) {
+  .project > div {
+    display: block;
+  }
+  .project > div > label,
+  .project fieldset {
+    display: block;
+    margin-bottom: 12px;
+  }
+  .project fieldset > div {
+    grid-template-columns: 1fr 1fr;
+  }
+  .project fieldset label {
+    font-size: 13px;
+  }
+}
+@media (max-width: 389px) {
+  .project fieldset > div {
+    grid-template-columns: 1fr;
+  }
 }

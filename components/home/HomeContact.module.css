@@ -1,52 +1,130 @@
-.section {
-  --edge: clamp(18px, 3vw, 36px);
-  width: min(100%, 1280px);
+/* Let the browser settle direct links before the first paint. User clicks
+   get a single explicit animation from the contact component. */
+:global(html):has(.section:target, .section .tabs button:target) { scroll-behavior:auto; }
+.section[id] {
+  --edge: clamp(1.125rem, 3.5vw, 2.25rem);
+  width: min(100%, 54rem);
   margin: 0 auto;
-  padding: clamp(56px, 7vw, 100px) clamp(16px, 4vw, 48px);
-  border-top: 1px solid #dcded4;
+  padding: max(6rem, env(safe-area-inset-top, 0px) + 4.75rem)
+    max(clamp(1rem, 4vw, 3rem), env(safe-area-inset-right)) clamp(3.5rem, 6vw, 5.5rem)
+    max(clamp(1rem, 4vw, 3rem), env(safe-area-inset-left));
+  color: #161814;
+  scroll-margin-top: 0;
 }
-.intro { margin: 0 0 clamp(24px, 3vw, 40px); }
-.options { display: grid; align-items: start; gap: clamp(16px, 2vw, 28px); }
-.card {
+.alias { display: block; }
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(1.1rem, 2.4vw, 1.75rem);
+}
+.title {
+  font-size: clamp(2.25rem, 4.2vw, 3.25rem);
+  line-height: 1;
+  font-weight: 620;
+  letter-spacing: -.065em;
+}
+.title span {
+  display: inline-block;
+  width: .18em;
+  aspect-ratio: 1;
+  margin-left: .065em;
+  border-radius: 50%;
+  background: var(--neon);
+}
+.tabs {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 4px;
+  background: #eae9e3;
+  border-radius: 2rem;
+}
+.tabs::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 4px auto 4px 4px;
+  width: calc(50% - 4px);
+  border-radius: inherit;
+  background: #191a17;
+  box-shadow: 0 4px 12px -7px rgb(0 0 0 / 60%);
+}
+.tabs[data-phone='true']::before { transform: translateX(100%); }
+.tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 46px;
+  padding: .5rem 1.1rem;
+  border-radius: inherit;
+  font-size: .93rem;
+  line-height: 1.2;
+  font-weight: 570;
+  letter-spacing: -.02em;
+  color: #474940;
+  scroll-margin-top: max(6rem, env(safe-area-inset-top, 0px) + 4.75rem);
+}
+.tabs button svg { flex: none; }
+.tabs button[aria-selected='true'] { color: #fff; }
+.tabs button[aria-selected='true'] svg { color: var(--neon); }
+.tabs button[aria-selected='false']:hover { color: #15160f; }
+.section :is(a,button):focus-visible {
+  outline: 2px solid #435e1c;
+  outline-offset: 3px;
+}
+.form, .calendar {
   min-width: 0;
+  border: 1px solid #dfdfd7;
+  border-radius: clamp(1.25rem, 3vw, 1.75rem);
   background: #fff;
-  border: 1px solid #d7dacf;
-  border-radius: 24px;
-  box-shadow: 0 8px 26px -22px rgb(26 37 10 / 25%);
+  box-shadow: 0 12px 38px -24px rgb(32 37 23 / 22%);
 }
-.cardHead {
-  display: grid; grid-template-columns: auto minmax(0, 1fr);
-  align-items: start; gap: 14px;
-  padding: var(--edge);
-  border-bottom: 1px solid #e6e8df;
-}
-.icon {
-  box-sizing: content-box; height: 20px; width: 20px;
-  padding: 11px; color: #36491e; background: #edf5db; border-radius: 13px;
-}
-.cardHead h3 {
-  color: #1d2119; font-size: clamp(1.35rem, 2.45vw, 2.1rem); line-height: 1.14;
-  font-weight: 650; letter-spacing: -.045em; overflow-wrap: anywhere;
-}
-.cardHead p { margin-top: .45rem; color: #535a4b; font-size: 1rem; line-height: 1.45; text-wrap: pretty; }
 .form { padding: var(--edge); }
-.shortcuts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-.shortcuts a {
-  display: inline-flex; min-height: 44px; align-items: center; gap: .5rem;
-  padding: .5rem .85rem; border-radius: 2rem; border: 1px solid #aeb5a3;
-  color: #313a27; background: #fff; font-size: .9rem; font-weight: 600;
+.calendar { overflow: hidden; }
+.calendar > div > div:first-child { border: 0; border-radius: 0; }
+.calendar > div > div:last-child {
+  padding: .4rem var(--edge);
+  margin: 0;
+  border-top: 1px solid #e6e8df;
 }
-.shortcuts a:hover { background: #edf5db; }
-.section :where(a, h3):focus-visible { outline: 2px solid #425f25; outline-offset: 3px; }
-@media (min-width: 800px) {
-  .options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cardHead { min-height: 8.5rem; }
-  .shortcuts { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .tabs::before { transition: transform .32s cubic-bezier(.2,.75,.2,1); }
+  .tabs button { transition: color .2s; }
+  .section [role='tabpanel']:not([hidden]) { animation: showPanel .3s ease-out; }
+}
+@keyframes showPanel {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 720px) {
+  .heading { flex-direction: column; align-items: flex-start; }
+  .tabs { width: 100%; }
+  .tabs button { padding-inline: .5rem; }
+  .heading h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 479px) {
+  .long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .tabs button { gap: .4rem; }
 }
 @media (max-width: 359px) {
-  .section { padding-inline: 0; }
-  .intro { padding-inline: 16px; }
-  .card { border-inline: 0; border-radius: 0; }
+  .section[id] { padding-inline: .625rem; --edge: .85rem; }
+  .tabs button { font-size: .88rem; }
 }
-.calendar > div > div:first-child { border: 0; border-radius: 0; }
-.calendar > div > div:last-child { padding: .25rem var(--edge) .45rem; margin: 0; border-top: 1px solid #e6e8df; }
