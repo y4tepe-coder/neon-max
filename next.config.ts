@@ -64,7 +64,20 @@ const nextConfig: NextConfig = {
     remotePatterns: [],
   },
   async redirects() {
+    // Keep legacy forms, existing customer links, API calls and file downloads
+    // on their original host. Only the public pages need a canonical redirect.
+    const pages = [
+      '/', '/architekturvisualisierung', '/3d-visualisierung', '/westpark', '/westpark/wohnen',
+      '/doppelhaus', '/galerie', '/webdesign', '/faq', '/termin', '/kontakt', '/impressum', '/datenschutz',
+    ]
+    const canonical = pages.map((path) => ({
+      source: path,
+      has: [{ type: 'host' as const, value: 'www\\.neon-bw\\.de' }],
+      destination: 'https://neon-bw.de' + path,
+      permanent: true,
+    }))
     return [
+      ...canonical,
       { source: '/hofgaerten', destination: '/westpark', permanent: true },
       { source: '/casa-vista', destination: '/doppelhaus', permanent: true },
       { source: '/leistungen', destination: '/#leistungen', permanent: true },
