@@ -5,6 +5,13 @@ const config: Config = {
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
     './app/**/*.{js,ts,jsx,tsx,mdx}',
+    // Keep archived design experiments and routes that permanently redirect
+    // out of the CSS delivered with every studio page.
+    '!./app/{branchen,ueber,ueber-uns,prozess,fuer-wen}/**/*',
+    '!./components/automation/**/*',
+    '!./components/nfc/NfcConfigurator.tsx',
+    '!./components/home/{ContactForm,Hero,ProblemSection,ProcessSection,ServicesOverview,SiteBuilderMockup,StatsSection,StudioHero,VillaExample,WebsiteCheck,ZeitSparen}.tsx',
+    '!./components/ui/!(booking-calendar-embed).tsx',
   ],
   theme: {
     extend: {

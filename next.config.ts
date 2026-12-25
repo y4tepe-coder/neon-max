@@ -54,7 +54,12 @@ const nextConfig: NextConfig = {
       { source: '/villa/b/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }] },
     ]
   },
-  experimental: { cpus: 1, webpackMemoryOptimizations: true, webpackBuildWorker: true },
+  experimental: {
+    cssChunking: 'strict',
+    cpus: 1,
+    webpackMemoryOptimizations: true,
+    webpackBuildWorker: true,
+  },
   images: {
     remotePatterns: [],
   },

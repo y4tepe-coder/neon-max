@@ -70,7 +70,7 @@ test('Die vier Wohnungstypen und vier Ausstattungen passen zum interaktiven Grun
 })
 test('Jede Wohnung hat ein eigenes Blatt zum Herunterladen', () => {
   for (const unit of lots) {
-    const bytes = readFileSync(file('grundriss/Westpark-' + unit.id + '.pdf'))
+    const bytes = readFileSync(path.join(__dirname, '../medien/grundriss/Westpark-' + unit.id + '.pdf'))
     assert.equal(bytes.subarray(0, 5).toString(), '%PDF-')
     assert.match(bytes.subarray(-30).toString(), /%%EOF/)
     assert.ok(bytes.length < 350000)

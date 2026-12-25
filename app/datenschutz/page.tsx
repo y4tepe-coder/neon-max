@@ -93,7 +93,7 @@ export default function DatenschutzPage() {
               <p className="leading-relaxed">
                 Für Telefontermine nutzen wir Calendly LLC (USA). Im Kontaktbereich wird der Kalender erst geladen,
                 wenn Sie „Telefonat buchen“ wählen oder direkt zur Telefonansicht wechseln. Auf der
-                separaten Terminseite lädt er beim Öffnen. Dabei können Ihre IP-Adresse und Browserdaten in den USA verarbeitet
+                separaten Terminseite lädt er, wenn Sie „Freie Termine anzeigen“ wählen. Dabei können Ihre IP-Adresse und Browserdaten in den USA verarbeitet
                 und Cookies gesetzt werden. Wenn Sie uns ohne Kalender schreiben möchten, nutzen Sie
                 die <a href="/kontakt" className="font-medium underline underline-offset-2">Nachrichtenseite</a> oder E-Mail.
               </p>

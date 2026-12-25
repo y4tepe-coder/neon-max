@@ -47,7 +47,7 @@ export default function Cover({
       : '(max-aspect-ratio:3/5) 60vh, 100vw'
   return (
     <>
-      {!reel && (
+      {!low && (
         <link
           rel="preload"
           as="image"
@@ -55,6 +55,17 @@ export default function Cover({
           media={phone}
           imageSrcSet={sources(tall, 'avif')}
           imageSizes={portrait}
+          fetchPriority="high"
+        />
+      )}
+      {!low && (
+        <link
+          rel="preload"
+          as="image"
+          type="image/avif"
+          media={'not all and ' + phone}
+          imageSrcSet={sources(full, 'avif')}
+          imageSizes={sizes}
           fetchPriority="high"
         />
       )}
