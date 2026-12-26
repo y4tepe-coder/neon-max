@@ -99,3 +99,34 @@ test('Mobile Materialkarten entsprechen den Abmessungen der Texturfelder', async
     }
   }
 })
+
+test('Alle acht Motive des Bildbands bleiben klein und in beiden Formaten verfügbar', async () => {
+  const band = join(assets, 'atelier', 'band')
+  const keys = readdirSync(band).filter((s) => s.endsWith('-800.avif')).map((s) => s.replace('-800.avif', ''))
+  assert.equal(keys.length, 8)
+  assert.deepEqual(keys.sort(), [...require('../components/studio/band.json')].sort())
+  let sum = 0
+  for (const key of keys) {
+    for (const width of [440, 800]) {
+      for (const ext of ['avif', 'webp']) {
+        const file = join(band, key + '-' + width + '.' + ext)
+        const item = await sharp(file).metadata()
+        assert.deepEqual([item.width, item.height], [width, width * 5 / 8], file)
+        assert.equal(item.format, ext === 'avif' ? 'heif' : 'webp', file)
+        if (ext === 'avif' && width === 800) sum += statSync(file).size
+      }
+    }
+  }
+  assert.ok(sum < 240_000, sum + ' Bytes für das Bildband')
+})
+
+test('Der Villenfilm hat passende Standbilder für Hoch- und Querformat', async () => {
+  for (const [format, width] of [['hoch', 648], ['quer', 1536]]) {
+    for (const ext of ['avif', 'webp']) {
+      const path = join(assets, 'atelier', 'film', 'obstgarten-' + format + '.' + ext)
+      const meta = await sharp(path).metadata()
+      assert.deepEqual([meta.width, meta.height], [width, 864], path)
+      assert.ok(statSync(path).size < (ext === 'avif' ? 85_000 : 150_000))
+    }
+  }
+})

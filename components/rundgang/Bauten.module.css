@@ -73,10 +73,21 @@
   padding: var(--pad);
   font-weight: 520;
 }
+.progress {
+  pointer-events: none;
+  text-align: center;
+}
 .progress > div {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  text-align: left;
+}
+.progress > div span:last-child {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 .progress progress {
   width: 100%;
@@ -144,15 +155,6 @@
   font-size: 0.94rem;
   padding: 14px 18px;
   border-radius: 14px;
-}
-.toast svg {
-  color: var(--neon);
-  animation: load 1s linear infinite;
-}
-@keyframes load {
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 .pinfield {
@@ -278,9 +280,12 @@
   padding: 0 clamp(13px, 1.34vw, 23px);
   font-size: 14px;
   font-weight: 520;
-  transition:
-    color 0.2s,
-    background 0.2s;
+  /* Change the label and surface together, also when the rail switches
+     between the building and apartment actions. */
+  transition: box-shadow 0.2s;
+}
+.tool:focus-visible {
+  box-shadow: 0 0 0 2px #151713, 0 0 0 4px #fff;
 }
 .tool svg {
   width: 18px;
@@ -1352,9 +1357,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .toast svg {
-    animation: none;
-  }
   .tool {
     transition: none;
   }

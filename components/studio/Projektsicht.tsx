@@ -23,8 +23,8 @@ export default function Projektsicht({ project }: { project: Projekt }) {
         <Cover project={project} alt={current.alt} />
         <div className={s.content}>
           <div>
-            <p className={s.meta}>{west ? 'Wohnen im Grünen · Tübingen' : current.context}</p>
-            <h1 id="projektname">{current.title}</h1>
+            <p className={s.meta}>{west ? 'Wohnen im Grünen · Tübingen' : villa ? current.title : current.context}</p>
+            <h1 id="projektname">{villa ? current.caption : current.title}</h1>
             <p className={s.lead}>{current.lead}</p>
             <div className={s.main} id="besichtigung">
               <Beginn project={project} />

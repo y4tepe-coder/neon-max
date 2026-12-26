@@ -29,6 +29,7 @@ export function OrbitCTA({ href, children, variant = 'neon', size = 'lg', classN
   const Comp = isExternal ? 'a' : Link
   return (
     <Comp
+      {...(isExternal ? {} : { prefetch: false })}
       href={href}
       className={cn(
         'neon-orbit-cta group relative inline-flex items-center justify-between gap-3 rounded-full font-semibold tracking-tight',
@@ -48,13 +49,22 @@ export function OrbitCTA({ href, children, variant = 'neon', size = 'lg', classN
           'scale-[.55] bg-transparent group-hover:scale-100 group-focus-visible:scale-100',
         )}
       >
-        <span className={cn('absolute inset-0 rounded-full opacity-0 motion-safe:transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100', orb[variant])} />
+        <span
+          className={cn(
+            'absolute inset-0 rounded-full opacity-0 motion-safe:transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100',
+            orb[variant],
+          )}
+        />
         <ArrowRight
           size={size === 'lg' ? 18 : 16}
           strokeWidth={2.4}
           className={cn(
             'relative z-10 scale-[1.7] motion-safe:transition-all duration-500 ease-[cubic-bezier(.65,0,.25,1)] group-hover:scale-100 group-focus-visible:scale-100',
-            variant === 'neon' ? 'group-hover:text-neon group-focus-visible:text-neon' : variant === 'dark' ? 'group-hover:text-text-dark group-focus-visible:text-text-dark' : 'group-hover:text-off-white group-focus-visible:text-off-white',
+            variant === 'neon'
+              ? 'group-hover:text-neon group-focus-visible:text-neon'
+              : variant === 'dark'
+                ? 'group-hover:text-text-dark group-focus-visible:text-text-dark'
+                : 'group-hover:text-off-white group-focus-visible:text-off-white',
           )}
         />
       </span>

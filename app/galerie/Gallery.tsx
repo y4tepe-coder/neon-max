@@ -1,16 +1,10 @@
 'use client'
 import { useState, useEffect, useRef } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, X, Maximize2 } from 'lucide-react'
-import { works, filters, validFilter } from '@/components/studio/collection'
+import { works, filters, selection } from '@/components/studio/collection'
 import Photo from '@/components/studio/Photo'
 import NearPhoto from '@/components/studio/NearPhoto'
 import s from './Gallery.module.css'
-
-function selection(project: string | undefined | null, image: string | undefined | null) {
-  const work = works.find((w) => w.key === image)
-  const filter = validFilter(project)
-  return { filter: work && work.project !== filter ? '' : filter, key: work?.key ?? '' }
-}
 
 export default function Gallery({ project, image }: { project?: string; image?: string }) {
   const [view, set] = useState(() => selection(project, image))

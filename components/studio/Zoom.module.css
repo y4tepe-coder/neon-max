@@ -2,7 +2,7 @@
   position: relative;
   background: #121412;
   color: #f8f7f4;
-  height: 212svh;
+  height: 170svh;
   --appear: 0;
 }
 .stage {
@@ -119,7 +119,7 @@
 }
 @media (max-width: 740px) {
   .frame {
-    height: 168svh;
+    height: 145svh;
   }
   .layer:nth-child(7) img {
     width: 48%;

@@ -53,7 +53,9 @@ export default function ProjectFields({ inputClass }: { inputClass: string }) {
               'Grundrisse, Schnitte und Ansichten',
               'Digitales Modell',
             ].map((stage) => (
-              <option key={stage}>{stage}</option>
+              <option key={stage} value={stage}>
+                {stage === 'Grundrisse, Schnitte und Ansichten' ? 'Komplette Baupläne' : stage}
+              </option>
             ))}
           </select>
         </label>

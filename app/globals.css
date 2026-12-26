@@ -223,12 +223,15 @@
 .process-layout li p { margin-top: 7px; }
 .founder { background: var(--warm-gray); }
 .founder-layout { grid-template-columns: 1fr 1fr; align-items: center; }
-.founder-copy h2 + p { padding-top: 10px; }
+.founder .founder-layout { min-height: min(81svh, 950px); padding-top:calc(clamp(130px, 12vw, 195px) + env(safe-area-inset-top)); }
+.founder .studio-title {font-size:clamp(48px,5.7vw,92px);font-weight:540;line-height:1;letter-spacing:-.065em}
+.founder-copy h1 + p { padding-top: 10px; }
 .founder-copy .studio-link { margin-top: 20px; }
 .local-landscape { color: #22241f; }
 @media (max-width: 959px) {
   .process-layout { gap: 5%; }
   .founder-layout { gap: 4%; }
+  .founder .founder-layout {padding-top:calc(108px + env(safe-area-inset-top))}
 }
 @media (max-width: 760px) {
   .process-layout, .founder-layout { grid-template-columns: 1fr; gap: 36px; }

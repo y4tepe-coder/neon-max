@@ -64,3 +64,9 @@ export const works = bilder.map(([key, project, type, detail]) => ({
   room: !!viewpoints[key],
   link: viewpoints[key] ?? katalog[project].link,
 }))
+
+export function selection(project: string | undefined | null, image: string | undefined | null) {
+  const work = works.find((w) => w.key === image)
+  const filter = validFilter(project)
+  return { filter: work && work.project !== filter ? '' : filter, key: work?.key ?? '' }
+}

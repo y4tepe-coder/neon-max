@@ -11,6 +11,22 @@
 .filmBar span { font-weight:550; }
 .filmBar button { display:grid; place-items:center; min-height:44px; min-width:44px; padding:.3rem; border-radius:50%; }
 .filmBar button:hover { background-color:#ffffff16; }
+.frame { position: relative; }
+.buffering {
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  background: #0b0d0a;
+  color: #fafbf8;
+  padding: 16px;
+  border-radius: 20px;
+}
+@media (max-width: 440px), (max-height: 340px) {
+  .buffering { transform: translate(-50%, -61%) scale(.75); }
+}
 .film video { display:block; width:100%; aspect-ratio:16/9; object-fit:contain; background:#0b0d0a; }
 .film video[hidden] { display:none; }
 .film p { padding:12% 1.5rem; text-align:center; }

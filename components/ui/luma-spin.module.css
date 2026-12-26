@@ -1,0 +1,65 @@
+.spin {
+  --step: 35px;
+  --stroke: 3px;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 65px;
+  aspect-ratio: 1;
+  pointer-events: none;
+  vertical-align: middle;
+}
+.spin[data-luma='compact'] {
+  --step: 17.5px;
+  --stroke: 2px;
+  width: 32.5px;
+}
+.spin > span {
+  position: absolute;
+  inset: 0 var(--step) var(--step) 0;
+  border-radius: 50px;
+  box-shadow: inset 0 0 0 var(--stroke) currentColor;
+}
+.spin > span + span {
+  inset: var(--step) 0 0 var(--step);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spin > span {
+    animation: loaderAnim 2.5s infinite;
+  }
+  .spin > span + span {
+    animation-delay: -1.25s;
+  }
+}
+@media (forced-colors: active) {
+  .spin > span {
+    border: var(--stroke) solid CanvasText;
+  }
+}
+@keyframes loaderAnim {
+  0%,
+  100% {
+    inset: 0 var(--step) var(--step) 0;
+  }
+  12.5% {
+    inset: 0 var(--step) 0 0;
+  }
+  25% {
+    inset: var(--step) var(--step) 0 0;
+  }
+  37.5% {
+    inset: var(--step) 0 0 0;
+  }
+  50% {
+    inset: var(--step) 0 0 var(--step);
+  }
+  62.5% {
+    inset: 0 0 0 var(--step);
+  }
+  75% {
+    inset: 0 0 var(--step) var(--step);
+  }
+  87.5% {
+    inset: 0 0 var(--step) 0;
+  }
+}

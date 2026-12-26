@@ -1,76 +1,99 @@
 import { ArrowUpRight } from 'lucide-react'
-import ServiceList from './ServiceList'
+import { services } from './services'
 import NearPhoto from './NearPhoto'
-import { katalog, reihenfolge } from './projekte'
-import s from './Sections.module.css'
+import s from './Services.module.css'
 
-export function Projects() {
+export function Services({ standalone = false }: { standalone?: boolean }) {
+  const Heading = standalone ? 'h1' : 'h2'
+  const Name = standalone ? 'h2' : 'h3'
   return (
-    <section id="projekte" className={s.paper} aria-labelledby="p-title">
+    <section
+      className={s.section}
+      data-page={standalone}
+      id={standalone ? 'leistungen' : 'angebot-im-ueberblick'}
+      aria-labelledby="l-title"
+    >
       <div className={s.inner}>
-        <div className={s.top}>
-          <div>
-            <div className={s.label}>Arbeiten von NEON BW</div>
-            <h2 id="p-title">In 3D erkunden.</h2>
-          </div>
-          <p>Vom Einfamilienhaus bis zum Wohnquartier. Gehen Sie direkt im Browser durch die Räume.</p>
+        <div className={s.heading}>
+          <Heading id="l-title">
+            Leistungen<span>.</span>
+          </Heading>
+          {standalone && (
+            <a href="#preise">
+              Preise ansehen <ArrowUpRight size={19} aria-hidden />
+            </a>
+          )}
         </div>
-        <div className={s.trio}>
-          {reihenfolge.map((projekt) => {
-            const item = katalog[projekt]
-            const villa = projekt === 'villa'
-            return (
-              <a href={item.link} key={projekt} className={s.story} id={villa ? 'villa' : undefined}>
-                <div className={s.visual}>
+        <div className={s.cards}>
+          {services.map((item, index) => (
+            <a className={s.item} key={item.href} href={item.href}>
+              {index === 0 ? (
+                <div className={s.image}>
                   <NearPhoto
+                    name={item.image}
                     optimized
-                    name={villa ? 'vo-fassade' : item.hero}
-                    sizes="(max-width: 760px) 92vw, (max-width: 980px) 40vw, 32vw"
-                    alt={villa ? 'Villa am Obstgarten mit Terrasse und Garten in der Abendsonne' : item.alt}
-                    distance={230}
+                    alt="Essplatz des Doppelhauses im Remstal im Abendlicht"
+                    distance={0}
+                    sizes="(max-width: 740px) 90vw, 52vw"
+                    eager={standalone}
                   />
                 </div>
-                <div className={s.caption}>
-                  <div>
-                    <p>
-                      {villa
-                        ? 'Planungsprojekt · 3D-Modell'
-                        : projekt === 'west'
-                          ? 'Wohnquartier · 48 Wohnungen'
-                          : 'Zwei Haushälften · je 155 m²'}
-                    </p>
-                    <h3>{item.title}</h3>
+              ) : (
+                <div className={s.screen}>
+                  <div className={s.desktop}>
+                    <NearPhoto
+                      name="seite-west-desktop"
+                      optimized
+                      alt="Projektwebsite Westpark mit dem begrünten Innenhof"
+                      distance={0}
+                      sizes="(max-width:740px) 72vw, 32vw"
+                      eager={standalone}
+                      fetchPriority="auto"
+                    />
                   </div>
-                  <ArrowUpRight strokeWidth={1.5} aria-hidden />
+                  <div className={s.phone}>
+                    <NearPhoto
+                      name="seite-west-mobil"
+                      optimized
+                      alt=""
+                      distance={0}
+                      sizes="(max-width:740px) 13vw, 6vw"
+                      eager={standalone}
+                      fetchPriority="low"
+                    />
+                  </div>
                 </div>
-              </a>
-            )
-          })}
+              )}
+              <div className={s.copy}>
+                <Name>{item.title}</Name>
+                <p>{standalone ? item.detail : item.intro}</p>
+                {standalone && (
+                  <ul>
+                    {item.options.map((feature) => (
+                      <li key={feature}>{feature}</li>
+                    ))}
+                  </ul>
+                )}
+                <span className={s.more}>
+                  Mehr erfahren <ArrowUpRight size={18} strokeWidth={1.9} aria-hidden />
+                </span>
+              </div>
+            </a>
+          ))}
         </div>
-      </div>
-    </section>
-  )
-}
-
-export function Services() {
-  return (
-    <section id="leistungen" className={s.paper} aria-labelledby="l-title">
-      <div className={s.list}>
-        <div>
-          <div className={s.label}>Leistungen</div>
-          <h2 id="l-title">
-            Einzeln oder
-            <br /> im Paket.
-          </h2>
-          <p>
-            Für Ihr Bauvorhaben kombiniere ich Bilder, Rundgang und Film auf einer Projektwebsite mit
-            Wohnungsfinder. Preise auf Anfrage.
-          </p>
-          <a className={s.link} href="/architekturvisualisierung">
-            Das Gesamtpaket <ArrowUpRight size={17} aria-hidden />
+        {!standalone && (
+          <a className={s.projects} href="/projekte">
+            <span className={s.fan} aria-hidden>
+              {['vo-fassade', 'wp-hof', 'rem-haus', 'envt-desktop'].map((name) => (
+                <span key={name}>
+                  <NearPhoto name={name} optimized alt="" sizes="90px" distance={0} />
+                </span>
+              ))}
+            </span>
+            <span>Alle Projekte ansehen</span>
+            <ArrowUpRight size={26} strokeWidth={1.7} aria-hidden />
           </a>
-        </div>
-        <ServiceList />
+        )}
       </div>
     </section>
   )

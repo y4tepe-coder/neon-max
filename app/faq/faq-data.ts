@@ -5,7 +5,7 @@ export type FaqEntry = {
 }
 
 // Bewusst kurz: nur die wichtigsten Fragen. Antworten, die noch von offenen Entscheidungen
-// abhängen (Preis, Dauer, Zahlung, Hosting-Standort, Antwortzeit), bleiben neutral.
+// abhängen (Dauer, Zahlung, Hosting-Standort, Antwortzeit), bleiben neutral.
 export const faqEntries: FaqEntry[] = [
   {
     question: 'Was brauche ich für einen 3D-Rundgang?',
@@ -22,7 +22,8 @@ export const faqEntries: FaqEntry[] = [
   {
     question: 'Was kostet mein Projekt?',
     answer:
-      'Preise auf Anfrage. Ein einzelnes Außenbild erfordert andere Arbeitsschritte als ein ganzes Haus mit begehbaren Wohnungen. Nach einem kurzen Gespräch bekommen Sie ein Angebot für die gewünschten Leistungen.',
+      'Der Preis richtet sich nach dem Umfang. Im kostenlosen Erstgespräch besprechen wir, was Sie für Ihr Projekt brauchen. Danach erhalten Sie ein individuelles Angebot.',
+    link: { href: '/leistungen#preise', label: 'Zum Einstiegspreis' },
   },
   {
     question: 'Wie läuft ein Projekt ab?',

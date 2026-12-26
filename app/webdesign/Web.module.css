@@ -1,87 +1,32 @@
 .main {
-  max-width: 1710px;
-  padding: clamp(66px, 8vw, 140px) 5.6vw;
+  display: grid;
+  max-width: 1490px;
   margin: auto;
-  color: #171916;
+  padding: clamp(35px, 4.3vw, 72px) min(5.6vw, 84px);
+  grid-template-columns: 38fr 54fr;
+  gap: 8%;
+  color: #141714;
 }
 .main h2 {
-  font-size: clamp(37px, 4.5vw, 72px);
-  line-height: 1.03;
-  letter-spacing: -0.06em;
+  font-size: clamp(35px, 3.5vw, 56px);
   font-weight: 530;
-  margin-top: 20px;
+  letter-spacing: -0.06em;
+  line-height: 1.1;
   text-wrap: balance;
 }
-.main p:not(:first-child) {
-  max-width: 39em;
-  font-size: clamp(16px, 1.25vw, 22px);
-  line-height: 1.58;
-  color: #53554f;
+.main p {
+  color: #50554f;
+  font-size: clamp(17px, 1.3vw, 21px);
+  line-height: 1.52;
+  letter-spacing: -0.017em;
+  text-wrap: pretty;
 }
-.rows {
-  margin-block: clamp(32px, 5vw, 80px);
+.main p + p {
+  margin-top: 0.6em;
 }
-.rows article {
-  display: grid;
-  grid-template-columns: 5fr 39fr 56fr;
-  align-items: baseline;
-  gap: 20px;
-  padding-block: 32px;
-  border-top: 1px solid #18191430;
-}
-.rows small {
-  color: #62665f;
-}
-.rows h3 {
-  font-size: clamp(25px, 2.2vw, 43px);
-  font-weight: 530;
-  line-height: 1.1;
-  letter-spacing: -0.045em;
-}
-.main > a {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 5%;
-  margin-block: 7vw;
-}
-.main > a img {
-  width: 100%;
-  aspect-ratio: 1.38;
-  object-fit: cover;
-}
-.main > a b {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 26px;
-  font-weight: 570;
-}
-.main > a:focus-visible {
-  outline-color: #3c5211;
-}
-.main > a:hover b {
-  text-decoration: underline;
-}
-.main h2 + p,
-.top p + p {
-  margin-top: 22px;
-}
-.top:last-child {
-  border-top: 1px solid #15181030;
-  padding-top: 6vw;
-}
-@media (max-width: 740px) {
-  .main > a,
-  .rows article {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-  .main > a {
-    margin-bottom: 55px;
-    gap: 30px;
-  }
-  .top:last-child {
-    padding-top: 50px;
+@media (max-width: 760px) {
+  .main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
 }

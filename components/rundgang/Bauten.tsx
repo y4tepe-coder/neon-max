@@ -1,5 +1,7 @@
 'use client'
 
+import { LumaSpin } from '@/components/ui/luma-spin'
+
 import {
   useCallback,
   useEffect,
@@ -21,7 +23,6 @@ import {
   Map as PlanIcon,
   LayoutGrid,
   ListFilter,
-  LoaderCircle,
   Minus,
   Plus,
   Rotate3d,
@@ -567,9 +568,10 @@ export default function Bauten({ project, initial, lastFlat, escapeRef, help, cl
         </div>
       ) : !viewer ? (
         <div className={s.progress} role="status">
+          <LumaSpin />
           <div>
             <span>{namen[project]}</span>
-            <span>{Math.round(loading * 100)} %</span>
+            <span aria-hidden>{Math.round(loading * 100)} %</span>
           </div>
           <progress max={1} value={loading} aria-label="3D-Ansicht laden" />
         </div>
@@ -797,8 +799,8 @@ export default function Bauten({ project, initial, lastFlat, escapeRef, help, cl
           )}
           {busy && (
             <div className={s.toast} role="status">
-              <LoaderCircle size={18} aria-hidden />
-              Wohnung wird eingerichtet
+              <LumaSpin compact />
+              {park ? 'Wohnung' : 'Haus'} wird eingerichtet
             </div>
           )}
           {notice && (

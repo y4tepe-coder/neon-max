@@ -1,8 +1,9 @@
+import ServicePrice from '@/components/studio/ServicePrice'
+import ClosingCTA from '@/components/home/ClosingCTA'
 import SearchData from '@/components/studio/SearchData'
 import { pageMeta } from '@/lib/search'
 import type { Metadata } from 'next'
-import { ArrowUpRight, ArrowDownRight } from 'lucide-react'
-import ClosingCTA from '@/components/home/ClosingCTA'
+import { ArrowUpRight } from 'lucide-react'
 import Photo from '@/components/studio/Photo'
 import NearPhoto from '@/components/studio/NearPhoto'
 import s from './Architecture.module.css'
@@ -17,7 +18,7 @@ const demos = [
     '01',
     'Innen- und Außenbilder',
     'Doppelhaus im Remstal',
-    'Holz, heller Putz und zwei eigene Gärten. Die Bilder zeigen die Straßenseite, das Wohnen im Erdgeschoss und den Blick von der Terrasse.',
+    'Sehen Sie die Fassade, den Wohnbereich und die Terrasse aus verschiedenen Blickwinkeln.',
     'rem-terrasse',
     'Esstisch unter der Pergola vor dem Wohnraum des Doppelhauses',
     '/galerie?projekt=doppel',
@@ -27,9 +28,9 @@ const demos = [
     '02',
     'Begehbares 3D-Modell',
     'Villa am Obstgarten',
-    'Vom Sofa in die Küche und hinaus in den Garten. Wählen Sie die Perspektive selbst und vergleichen Sie das Licht morgens und abends.',
-    'vo-essen',
-    'Der Esstisch am Eckfenster der Villa am Obstgarten',
+    'Gehen Sie vom Wohnzimmer in den Garten und vergleichen Sie das Licht am Morgen und am Abend.',
+    'vo-fassade',
+    'Villa am Obstgarten mit Terrasse und Garten',
     '/3d-visualisierung',
     'Villa erkunden',
   ],
@@ -37,7 +38,7 @@ const demos = [
     '03',
     'Projektfilm',
     'Westpark in 24 Sekunden',
-    'Der Film führt durch das Quartier, vom begrünten Innenhof bis auf die Loggia. Sie können ihn im Gespräch zeigen oder auf Ihrer Website einbinden.',
+    'Ein kurzer Film führt vom begrünten Innenhof bis auf die Loggia.',
     'wp-licht',
     'Klinkerfassaden und begrünte Dächer in der Abendsonne',
     '/westpark/wohnen#film',
@@ -47,7 +48,7 @@ const demos = [
     '04',
     'Projektwebsite mit Wohnungsfinder',
     'Eine von 48 Wohnungen',
-    'Ihre Kunden filtern die Wohnungen nach Etage, Zimmerzahl und Verfügbarkeit. Sie vergleichen zwei Favoriten und teilen den Link zur passenden Wohnung.',
+    'Filtern Sie nach Etage und Zimmerzahl und vergleichen Sie freie Wohnungen.',
     'wp-hof',
     'Drei Wohnhäuser um einen grünen Innenhof',
     '/westpark/wohnen',
@@ -85,15 +86,15 @@ export default function Architecture() {
               <br /> Ihr Bauprojekt<span>.</span>
             </h1>
             <p>
-              Für Bauträger, Architekturbüros und Bauherren erstelle ich aus einem 3D-Modell Bilder, Film und
-              Rundgang für die Projektwebsite.
+              Aus Ihren Plänen erstelle ich ein 3D-Modell. So können Sie Räume schon vor Baubeginn betreten,
+              Materialien vergleichen und den Lichteinfall prüfen.
             </p>
             <div>
               <a href="/westpark">
                 Westpark ansehen <ArrowUpRight size={17} aria-hidden />
               </a>
               <a href="#kontakt-formular">
-                Projekt anfragen <ArrowDownRight size={17} aria-hidden />
+                Projekt anfragen <ArrowUpRight size={17} aria-hidden />
               </a>
             </div>
           </div>
@@ -119,13 +120,16 @@ export default function Architecture() {
           <div>
             <p>Leistungen &amp; Beispiele</p>
             <h2>
-              Was zum Paket
-              <br /> gehört.
+              Bilder, Film und
+              <br /> Rundgang.
             </h2>
           </div>
           <p>
-            Für private Bauherren, Architekturbüros, Bauträger und den Immobilienvertrieb. Alle Leistungen
-            sind einzeln oder als Paket buchbar. Preise auf Anfrage.
+            Aus demselben 3D-Modell entstehen Bilder fürs Exposé, ein Film für die Projektwebsite oder ein
+            Rundgang. Im Browser wählen Ihre Kunden selbst, welche Wohnung sie besichtigen.{' '}
+            <a href="#preise" className="underline underline-offset-4">
+              Zum Einstiegspreis
+            </a>
           </p>
         </div>
         <div className={s.grid}>
@@ -167,7 +171,8 @@ export default function Architecture() {
           </ol>
         </div>
       </section>
-      <ClosingCTA topic="projekt" />
+      <ServicePrice category="3d" />
+      <ClosingCTA topic="3d" />
     </>
   )
 }

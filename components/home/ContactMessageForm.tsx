@@ -181,7 +181,7 @@ export default function ContactMessageForm({
               <option value="kontakt">Noch offen</option>
               {bereiche.map((b) => (
                 <option value={b.topic} key={b.topic}>
-                  {b.label}
+                  {b.topic === 'projekt' ? 'Projektwebsite' : b.label}
                 </option>
               ))}
             </select>

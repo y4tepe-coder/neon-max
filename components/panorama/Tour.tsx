@@ -4,13 +4,14 @@ import dynamic from 'next/dynamic'
 import { createPortal } from 'react-dom'
 import { Rotate3d, X } from 'lucide-react'
 import type { Modell } from '@/components/rundgang/typen'
+import { LumaSpin } from '@/components/ui/luma-spin'
 import s from './Tour.module.css'
 
 const Blick = dynamic(() => import('./Blick'), {
   ssr: false,
   loading: () => (
     <span role="status" className={s.wait}>
-      360°-Ansicht wird geladen
+      <LumaSpin /> 360°-Ansicht wird geladen
     </span>
   ),
 })

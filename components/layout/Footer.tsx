@@ -1,4 +1,5 @@
 'use client'
+import Link from 'next/link'
 import { Wordmark } from './Navbar'
 import { ArrowUp } from 'lucide-react'
 import s from './Chrome.module.css'
@@ -16,16 +17,21 @@ export default function Footer() {
         </div>
         <nav aria-label="Projekte im Überblick">
           <strong>Entdecken</strong>
-          <a href="/3d-visualisierung">Villa am Obstgarten</a>
+          <a href="/projekte">Alle Projekte</a>
+          <a href="/villa-am-obstgarten">Villa am Obstgarten</a>
           <a href="/westpark">Westpark</a>
           <a href="/doppelhaus">Doppelhaus im Remstal</a>
           <a href="/galerie">Galerie</a>
         </nav>
         <nav aria-label="Studio">
           <strong>Studio</strong>
-          <a href="/architekturvisualisierung">Architekturvisualisierung</a>
+          <a href="/leistungen">Leistungen</a>
+          <a href="/architekturvisualisierung">3D-Visualisierung</a>
           <a href="/webdesign">Webdesign</a>
-          <a href="/#ueber-neon">Über NEON BW</a>
+          <Link href="/ueber-neon-bw" prefetch={false}>
+            Über NEON BW
+          </Link>
+          <a href="/leistungen#preise">Preise</a>
           <a href="/faq">Häufige Fragen</a>
           <a href="/kundenportal">Kundenportal</a>
         </nav>

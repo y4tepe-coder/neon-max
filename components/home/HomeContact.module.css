@@ -104,14 +104,7 @@
   .heading { flex-direction: column; align-items: flex-start; }
   .tabs { width: 100%; }
   .tabs button { padding-inline: .5rem; }
-  .heading h2 {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    clip-path: inset(50%);
-    overflow: hidden;
-    white-space: nowrap;
-  }
+  .heading h2 {font-size: clamp(2rem, 8vw, 2.5rem);}
 }
 @media (max-width: 479px) {
   .long {

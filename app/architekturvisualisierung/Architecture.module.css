@@ -387,3 +387,23 @@
     margin-top: 12px;
   }
 }
+.process > div {
+  padding-bottom: clamp(38px, 4vw, 72px);
+}
+.frame {
+  border-radius: clamp(10px, 1vw, 20px);
+}
+@media (max-width: 720px) {
+  .grid {
+    gap: 32px;
+  }
+  .frame {
+    margin-bottom: 16px;
+  }
+  .frame img {
+    aspect-ratio: 1.92;
+  }
+  .process ol {
+    gap: 24px;
+  }
+}

@@ -1,17 +1,9 @@
 'use client'
 import { useState, useEffect, useRef } from 'react'
-import {
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  Hand,
-  LoaderCircle,
-  Minus,
-  Plus,
-  RotateCcw,
-} from 'lucide-react'
+import { ChevronDown, ChevronLeft, ChevronRight, Hand, Minus, Plus, RotateCcw } from 'lucide-react'
 import type { Modell } from '@/components/rundgang/typen'
 import { limit, makeSurface, distance, type Aim, type Surface } from './winkel'
+import { LumaSpin } from '@/components/ui/luma-spin'
 import s from './Tour.module.css'
 
 type Station = [file: string, label: string, yaw: number, pitch: number, zoom?: number]
@@ -267,7 +259,7 @@ export default function Blick({ project }: { project: Modell }) {
       />
       {status === 'loading' && (
         <span role="status" className={s.wait}>
-          <LoaderCircle size={20} aria-hidden /> Panorama wird geladen
+          <LumaSpin /> Panorama wird geladen
         </span>
       )}
       {status === 'error' && (

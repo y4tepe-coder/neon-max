@@ -6,7 +6,17 @@ import { services } from '../studio/services'
 import Photo from '../studio/Photo'
 import s from './Chrome.module.css'
 
-export default function ServiceMenu({ mobile = false, follow }: { mobile?: boolean; follow: () => void }) {
+export default function ServiceMenu({
+  mobile = false,
+  dialogOpen,
+  follow,
+  path,
+}: {
+  mobile?: boolean
+  dialogOpen: boolean
+  follow: () => void
+  path: string
+}) {
   const [open, show] = useState(false)
   const [seen, load] = useState(false)
   const area = useRef<HTMLDivElement>(null)
@@ -23,20 +33,13 @@ export default function ServiceMenu({ mobile = false, follow }: { mobile?: boole
     follow()
   }
   useEffect(() => {
-    const parent = area.current?.closest('dialog')
-    function hide() {
-      reveal(false)
-    }
-    parent?.addEventListener('close', hide)
-    return () => {
-      clearTimeout(timer.current)
-      parent?.removeEventListener('close', hide)
-    }
-  }, [])
+    if (mobile) reveal(dialogOpen)
+    return () => clearTimeout(timer.current)
+  }, [mobile, dialogOpen])
   useEffect(() => {
     if (!open) return
     function outside(e: PointerEvent) {
-      if (!area.current?.contains(e.target as Node)) reveal(false)
+      if (!mobile && !area.current?.contains(e.target as Node)) reveal(false)
     }
     function escape(e: KeyboardEvent) {
       if (e.key === 'Escape') {
@@ -51,7 +54,7 @@ export default function ServiceMenu({ mobile = false, follow }: { mobile?: boole
       document.removeEventListener('pointerdown', outside)
       document.removeEventListener('keydown', escape)
     }
-  }, [open])
+  }, [open, mobile])
   return (
     <div
       ref={area}
@@ -69,11 +72,11 @@ export default function ServiceMenu({ mobile = false, follow }: { mobile?: boole
           timer.current = window.setTimeout(() => reveal(false), 180)
       }}
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) reveal(false)
+        if (!mobile && !e.currentTarget.contains(e.relatedTarget)) reveal(false)
       }}
     >
       <div className={s.serviceHead}>
-        <a href="/#leistungen" onClick={visit}>
+        <a href="/leistungen" aria-current={path === '/leistungen' ? 'page' : undefined} onClick={visit}>
           Leistungen
         </a>
         <button
@@ -90,18 +93,19 @@ export default function ServiceMenu({ mobile = false, follow }: { mobile?: boole
       <div id={id} className={s.flyout} aria-hidden={!open}>
         <div className={s.tray}>
           {services.map((item) => (
-            <a key={item.href} href={item.href} tabIndex={open ? 0 : -1} onClick={visit}>
+            <a
+              key={item.href}
+              href={item.href}
+              aria-current={path === item.href ? 'page' : undefined}
+              tabIndex={open ? 0 : -1}
+              onClick={visit}
+            >
               <span>{seen && <Photo name={item.image} alt="" sizes="210px" loading="eager" />}</span>
-              {item.short}
+              {item.title}
             </a>
           ))}
-          <a
-            className={s.overview}
-            href="/architekturvisualisierung"
-            tabIndex={open ? 0 : -1}
-            onClick={visit}
-          >
-            Das Gesamtpaket ansehen <ArrowUpRight size={16} aria-hidden />
+          <a className={s.rate} href="/leistungen#preise" onClick={visit} tabIndex={open ? 0 : -1}>
+            Preise <ArrowUpRight size={17} aria-hidden />
           </a>
         </div>
       </div>

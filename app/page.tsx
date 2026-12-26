@@ -1,17 +1,15 @@
 import { pageMeta } from '@/lib/search'
 import type { Metadata, Viewport } from 'next'
-import Hero from '@/components/studio/Hero'
-import { Projects, Services } from '@/components/studio/Sections'
-import Zoom from '@/components/studio/Zoom'
-import WebFeature from '@/components/studio/WebFeature'
-import FounderSection from '@/components/home/FounderSection'
 import ClosingCTA from '@/components/home/ClosingCTA'
+import Hero from '@/components/studio/Hero'
+import { Services } from '@/components/studio/Sections'
+import PreviousLinks from '@/components/studio/PreviousLinks'
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#111310',
+  themeColor: '#0a0b0c',
 }
 const title = 'Architekturvisualisierung & Webdesign bei Stuttgart'
 const description =
@@ -42,13 +40,10 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(offer) }} />
+      <PreviousLinks />
       <Hero />
-      <Projects />
       <Services />
-      <WebFeature />
-      <Zoom />
-      <FounderSection home />
-      <ClosingCTA topic="kontakt" />
+      <ClosingCTA />
     </>
   )
 }

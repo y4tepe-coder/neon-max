@@ -1,4 +1,4 @@
-import { works, validFilter } from '@/components/studio/collection'
+import { works, selection } from '@/components/studio/collection'
 import SearchData from '@/components/studio/SearchData'
 import { origin, pageMeta, projectPhoto } from '@/lib/search'
 import type { Metadata } from 'next'
@@ -12,6 +12,9 @@ export const metadata: Metadata = pageMeta('/galerie', title, description, 'gale
 type Suche = Promise<Record<string, string | string[] | undefined>>
 export default async function Page({ searchParams }: { searchParams: Suche }) {
   const { projekt, bild } = await searchParams
+  const project = typeof projekt === 'string' ? projekt : undefined
+  const image = typeof bild === 'string' ? bild : undefined
+  const { filter } = selection(project, image)
   return (
     <>
       <SearchData
@@ -22,9 +25,7 @@ export default async function Page({ searchParams }: { searchParams: Suche }) {
           url: origin + '/galerie',
           description,
           image: works
-            .filter(
-              (item) => typeof projekt !== 'string' || !validFilter(projekt) || item.project === projekt,
-            )
+            .filter((item) => !filter || item.project === filter)
             .map((item) => ({
               '@type': 'ImageObject',
               name: item.title + ' – ' + item.type,
@@ -33,10 +34,7 @@ export default async function Page({ searchParams }: { searchParams: Suche }) {
             })),
         }}
       />
-      <Gallery
-        project={typeof projekt === 'string' ? projekt : undefined}
-        image={typeof bild === 'string' ? bild : undefined}
-      />
+      <Gallery project={project} image={image} />
     </>
   )
 }

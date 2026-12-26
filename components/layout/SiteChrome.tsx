@@ -9,7 +9,7 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname()
   const isDigitalProfile = pathname.startsWith('/v/')
 
-  if (isDigitalProfile || pathname === '/westpark/wohnen') {
+  if (isDigitalProfile || pathname === '/westpark/wohnen' || pathname === '/villa-am-obstgarten') {
     return <main>{children}</main>
   }
 

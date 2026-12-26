@@ -72,3 +72,11 @@ for (const [file, duration, count] of [
     }
   })
 }
+
+test('Der Scrollfilm lädt in beiden Ausrichtungen mit Faststart und derselben Zeitskala', () => {
+  for (const [format, maxBytes] of [['hoch', 1_500_000], ['quer', 3_600_000]]) {
+    const path = join(__dirname, '..', 'public', 'atelier', 'film', 'obstgarten-' + format + '.mp4')
+    assert.equal(film(path), 7.5)
+    assert.ok(require('node:fs').statSync(path).size < maxBytes)
+  }
+})

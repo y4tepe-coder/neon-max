@@ -1,0 +1,104 @@
+.price {
+  background: #161815;
+  color: #fbfbf9;
+  scroll-margin-top: calc(87px + env(safe-area-inset-top));
+}
+.inner {
+  width: min(100%, 1750px);
+  padding: clamp(48px, 5vw, 88px) clamp(22px, 5.6vw, 112px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 0.94fr 1fr;
+  gap: 9%;
+  align-items: center;
+}
+.lead h2 {
+  font-size: clamp(23px, 2.1vw, 36px);
+  font-weight: 480;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+.lead strong {
+  display: block;
+  font-size: clamp(60px, 6vw, 110px);
+  line-height: 1.05;
+  font-weight: 540;
+  letter-spacing: -0.07em;
+  margin: 0.1em 0 0 -0.04em;
+  color: var(--neon);
+}
+.inner p,
+.options small {
+  color: #cccec7;
+  font-size: clamp(16px, 1.14vw, 20px);
+  line-height: 1.49;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.lead p {
+  margin-top: 1em;
+  max-width: 43ch;
+}
+.options a,
+.detail h3 {
+  font-weight: 500;
+  font-size: clamp(24px, 2.04vw, 37px);
+  letter-spacing: -0.042em;
+  line-height: 1.12;
+}
+.detail p {
+  max-width: 46ch;
+  margin-top: 0.67em;
+}
+.options a,
+.example {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid #ffffff38;
+  padding: 20px 0;
+}
+.options svg,
+.example svg {
+  flex: none;
+}
+.options a:first-child {
+  border-top: 1px solid #ffffff38;
+}
+.options small {
+  display: block;
+  margin-top: 4px;
+}
+.inner a:is(:hover, :focus-visible) {
+  color: var(--neon);
+}
+.inner a:focus-visible {
+  outline: 2px solid var(--neon);
+  outline-offset: 6px;
+}
+.example {
+  width: fit-content;
+  border-bottom-color: currentColor;
+  font-size: clamp(15px, 1.1vw, 19px);
+  line-height: 1.4;
+  padding: 12px 0 9px;
+  font-weight: 560;
+  margin-top: 9px;
+}
+@media (max-width: 740px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .options a {
+    padding: 16px 0;
+  }
+  .options small {
+    font-size: 15px;
+  }
+  .price {
+    scroll-margin-top: calc(74px + env(safe-area-inset-top));
+  }
+}

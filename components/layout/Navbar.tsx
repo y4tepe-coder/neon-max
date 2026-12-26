@@ -3,14 +3,13 @@ import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
+import WhiteContactOrbitButton from '@/components/ui/microkit-white-contact-orbit-button'
 import s from './Chrome.module.css'
 import ServiceMenu from './ServiceMenu'
 
 const links = [
-  ['/#projekte', 'Projekte'],
-  ['/#leistungen', 'Leistungen'],
-  ['/webdesign', 'Webdesign'],
-  ['/#ueber-neon', 'Über NEON BW'],
+  ['/leistungen', 'Leistungen'],
+  ['/projekte', 'Projekte'],
 ]
 export function Wordmark() {
   return (
@@ -21,18 +20,20 @@ export function Wordmark() {
 }
 export default function Navbar() {
   const path = usePathname()
-  const contact = [
+  const inline = [
     '/',
+    '/leistungen',
+    '/projekte',
     '/architekturvisualisierung',
-    '/3d-visualisierung',
     '/webdesign',
+    '/ueber-neon-bw',
     '/kontakt',
-    '/faq',
+    '/3d-visualisierung',
     '/westpark',
     '/doppelhaus',
+    '/faq',
   ].includes(path)
-    ? '#kontakt'
-    : '/kontakt'
+  const contact = inline ? '#kontakt-formular' : path === '/galerie' ? '/kontakt?thema=3d' : '/kontakt'
   const [open, show] = useState(false)
   const [compact, set] = useState(false)
   const opener = useRef<HTMLButtonElement>(null)
@@ -70,7 +71,7 @@ export default function Navbar() {
   const nav = (mobile = false) =>
     links.map(([href, title]) =>
       title === 'Leistungen' ? (
-        <ServiceMenu key={href} mobile={mobile} follow={close} />
+        <ServiceMenu key={href} mobile={mobile} dialogOpen={mobile && open} follow={close} path={path} />
       ) : (
         <a key={href} href={href} onClick={close} aria-current={path === href ? 'page' : undefined}>
           {title}
@@ -90,9 +91,7 @@ export default function Navbar() {
           {nav()}
         </nav>
         <div className={s.right}>
-          <a className={s.contact} href={contact}>
-            Kontakt <ArrowUpRight size={16} aria-hidden />
-          </a>
+          <WhiteContactOrbitButton href={contact} className={s.orbit} />
           <button
             ref={opener}
             className={s.burger}

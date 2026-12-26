@@ -2,6 +2,7 @@
 
 import { useRef, useState, type ReactNode } from 'react'
 import { ArrowRight, ArrowUpRight, Play, X } from 'lucide-react'
+import { LumaSpin } from '@/components/ui/luma-spin'
 import { villa } from '@/lib/bereiche'
 import { filme } from '@/lib/filme'
 import { namen, type Projekt } from '@/components/rundgang/typen'
@@ -33,12 +34,14 @@ export default function Launchfilm({
   const returning = useRef(true)
   const film = useRef<HTMLVideoElement>(null)
   const [unavailable, setUnavailable] = useState(false)
+  const [buffering, setBuffering] = useState(false)
   const [session, setSession] = useState(0)
 
   function start() {
     const video = film.current
     if (!video || !box.current) return
     setUnavailable(false)
+    setBuffering(true)
     returning.current = true
     box.current.showModal()
     onView?.(true)
@@ -47,7 +50,8 @@ export default function Launchfilm({
     video.src = path + '.mp4'
     // Keep playback in the user's click event, including on iOS.
     video.play().catch(() => {
-      /* Native controls remain usable if playback needs a second tap. */
+      // A second tap may be required by the device's playback policy.
+      if (video === film.current) setBuffering(false)
     })
   }
 
@@ -60,6 +64,7 @@ export default function Launchfilm({
     video.load()
     // WebKit can stall on the first frame if a detached source is reused with captions.
     setSession((previous) => previous + 1)
+    setBuffering(false)
     setUnavailable(false)
     if (returning.current) opener.current?.focus({ preventScroll: true })
   }
@@ -113,20 +118,35 @@ export default function Launchfilm({
               <X size={21} aria-hidden />
             </button>
           </div>
-          <video
-            key={session}
-            ref={film}
-            playsInline
-            controls
-            preload="none"
-            aria-label="Projektfilm"
-            onError={() => {
-              if (box.current?.open) setUnavailable(true)
-            }}
-            hidden={unavailable}
-          >
-            {captions && <track kind="captions" srcLang="de" label="Deutsch" />}
-          </video>
+          <div className={s.frame}>
+            <video
+              key={session}
+              ref={film}
+              playsInline
+              controls
+              preload="none"
+              aria-label="Projektfilm"
+              onWaiting={(event) => {
+                if (box.current?.open && !event.currentTarget.paused) setBuffering(true)
+              }}
+              onCanPlay={() => setBuffering(false)}
+              onPlaying={() => setBuffering(false)}
+              onPause={() => setBuffering(false)}
+              onError={() => {
+                setBuffering(false)
+                if (box.current?.open) setUnavailable(true)
+              }}
+              hidden={unavailable}
+            >
+              {captions && <track kind="captions" srcLang="de" label="Deutsch" />}
+            </video>
+            {buffering && !unavailable && (
+              <span role="status" className={s.buffering}>
+                <LumaSpin />
+                <span className="sr-only">Film wird geladen</span>
+              </span>
+            )}
+          </div>
           {unavailable && (
             <p role="status">Der Film ist gerade nicht verfügbar. Sie können das Modell direkt erkunden.</p>
           )}

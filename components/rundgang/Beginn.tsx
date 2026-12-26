@@ -3,15 +3,16 @@
 import { useEffect, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { createPortal } from 'react-dom'
-import { ArrowUpRight, CircleHelp, X, LoaderCircle, Hand } from 'lucide-react'
+import { ArrowUpRight, CircleHelp, X, Hand } from 'lucide-react'
 import { szenen } from '@/components/raum/szenen'
 import { namen, type Projekt } from './typen'
 import s from './Beginn.module.css'
+import { LumaSpin } from '@/components/ui/luma-spin'
 
 function Vorbereitung() {
   return (
     <p className={s.wait} role="status">
-      <LoaderCircle aria-hidden size={22} /> Simulation wird vorbereitet
+      <LumaSpin /> Simulation wird vorbereitet
     </p>
   )
 }
@@ -236,6 +237,7 @@ function Villa({ exit }: { exit: () => void }) {
         // The house offers a usable floor plan when WebGL is not available.
         if (doc.querySelector('#grundriss:not([hidden]), #haus .fehler')) {
           clearTimeout(timer)
+          done(true)
           fail(false)
           guide(false)
           return
@@ -287,6 +289,12 @@ function Villa({ exit }: { exit: () => void }) {
         src={szenen.raum.href.replace('/villa#', '/villa?embed=1#')}
       />
       {!embedded && !failed && <Vorbereitung />}
+      {embedded && !loaded && !failed && (
+        // The embedded viewer provides its own progress bar and status text.
+        <div className={s.villaSpin}>
+          <LumaSpin />
+        </div>
+      )}
       {failed && (
         <div role="alert" className={s.notice}>
           <strong>Die Villa braucht länger zum Laden.</strong>

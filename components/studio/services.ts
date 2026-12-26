@@ -1,42 +1,28 @@
 export const services = [
   {
-    title: 'Architekturvisualisierung',
-    short: '3D-Renderings',
-    image: 'vo-wohnen',
-    href: '/galerie',
-    label: 'Bilder ansehen',
-    text: 'Auf Basis Ihrer Pläne gestalte ich Innen- und Außenansichten. So sehen Sie schon vor dem Bau, wie Tageslicht, Materialien und Möbel zusammenwirken.',
-  },
-  {
-    title: 'Virtuelle Rundgänge',
-    short: '3D-Rundgänge',
+    title: '3D-Visualisierung',
     image: 'rem-essen',
-    href: '/3d-visualisierung',
-    label: 'Villa erkunden',
-    text: 'Gehen Sie im Browser von Raum zu Raum und vergleichen Sie den Lichteinfall. Für ausgewählte Standorte erstelle ich auch 360°-Panoramen.',
+    href: '/architekturvisualisierung',
+    intro:
+      'Aus Ihren Bauplänen entstehen Bilder, Filme und virtuelle Rundgänge. So können Ihre Kunden die Räume schon vor Baubeginn im Browser erkunden.',
+    detail:
+      'Wie fällt das Licht ins Wohnzimmer? Ist am Esstisch genug Platz? Ich modelliere das Gebäude nach Ihren Plänen und richte die Räume ein. So können Sie und Ihre Kunden den Entwurf direkt im Browser prüfen.',
+    example: 'Zum Beispiel eine begehbare Wohnung',
+    options: ['Innen- und Außenbilder', 'Architekturfilme', 'Begehbare 3D-Modelle und 360°-Touren'],
   },
   {
-    title: 'Projektfilm',
-    short: 'Projektfilm',
-    image: 'wp-licht',
-    href: '/westpark/wohnen#film',
-    label: 'Westpark-Film ansehen',
-    text: 'Eine kurze Kamerafahrt führt vom Garten bis ins Wohnzimmer. Der Film mit Musik eignet sich für die Projektwebsite und das Beratungsgespräch.',
-  },
-  {
-    title: 'Projektwebsite mit Wohnungsfinder',
-    short: 'Wohnungsfinder',
-    image: 'wp-hof',
-    href: '/westpark/wohnen#wohnungen',
-    label: 'Wohnung auswählen',
-    text: 'Interessenten finden freie Wohnungen am Gebäude, vergleichen Grundrisse und besichtigen ihre Auswahl direkt auf der Projektwebsite.',
-  },
-  {
-    title: 'Webdesign für Unternehmen',
-    short: 'Webdesign',
+    title: 'Webdesign',
     image: 'envt-desktop',
     href: '/webdesign',
-    label: 'Mehr zum Webdesign',
-    text: 'Ich gestalte und entwickle Ihre Unternehmenswebsite. Auf Wunsch integriere ich ein Anfrageformular und eine Terminbuchung.',
+    intro:
+      'Ich gestalte Websites für Unternehmen und Bauprojekte. Besucher lernen Ihr Angebot kennen, wählen eine Wohnung aus oder fragen direkt an.',
+    detail:
+      'Ich plane die Seitenstruktur und entwickle Ihre Website für Smartphone und Desktop. Für Wohnprojekte verbinde ich Grundrisse, freie Wohnungen und den passenden 3D-Rundgang.',
+    example: 'Zum Beispiel das Redesign Ihrer Website',
+    options: [
+      'Firmenwebsites und Redesigns',
+      'Projektwebsites mit Wohnungsfinder',
+      'Kontaktformulare und Terminbuchung',
+    ],
   },
 ] as const

@@ -67,22 +67,29 @@ const nextConfig: NextConfig = {
     // Keep legacy forms, existing customer links, API calls and file downloads
     // on their original host. Only the public pages need a canonical redirect.
     const pages = [
-      '/', '/architekturvisualisierung', '/3d-visualisierung', '/westpark', '/westpark/wohnen',
+      '/', '/projekte', '/leistungen', '/ueber-neon-bw', '/architekturvisualisierung', '/3d-visualisierung', '/villa-am-obstgarten', '/westpark', '/westpark/wohnen',
       '/doppelhaus', '/galerie', '/webdesign', '/faq', '/termin', '/kontakt', '/impressum', '/datenschutz',
     ]
-    const canonical = pages.map((path) => ({
-      source: path,
+    const legacy = [
+      { source: '/preise', destination: '/leistungen#preise' },
+      { source: '/ueber', destination: '/ueber-neon-bw' },
+      { source: '/ueber-uns', destination: '/ueber-neon-bw' },
+      { source: '/cases', destination: '/projekte' },
+      { source: '/hofgaerten', destination: '/westpark' },
+      { source: '/casa-vista', destination: '/doppelhaus' },
+      { source: '/fuer-wen', destination: '/webdesign#fuer-wen' },
+      { source: '/prozess', destination: '/webdesign#ablauf' },
+      { source: '/portfolio', destination: '/galerie' },
+    ]
+    const canonical = [...pages.map((source) => ({ source, destination: source })), ...legacy].map(({ source, destination }) => ({
+      source,
       has: [{ type: 'host' as const, value: 'www\\.neon-bw\\.de' }],
-      destination: 'https://neon-bw.de' + path,
+      destination: 'https://neon-bw.de' + destination,
       permanent: true,
     }))
     return [
       ...canonical,
-      { source: '/hofgaerten', destination: '/westpark', permanent: true },
-      { source: '/casa-vista', destination: '/doppelhaus', permanent: true },
-      { source: '/leistungen', destination: '/#leistungen', permanent: true },
-      { source: '/fuer-wen', destination: '/webdesign#fuer-wen', permanent: true },
-      { source: '/ueber-uns', destination: '/#ueber-neon', permanent: true },
+      ...legacy.map((rule) => ({ ...rule, permanent: true })),
       {
         source: '/kundenportal',
         destination: '/kunden/website-d7f40a39bf624a5c',
@@ -111,11 +118,6 @@ const nextConfig: NextConfig = {
       // Old removed routes → home, so existing inbound links don't 404
       { source: '/branchen', destination: '/', permanent: true },
       { source: '/branchen/:slug*', destination: '/', permanent: true },
-      { source: '/preise', destination: '/#leistungen', permanent: true },
-      { source: '/prozess', destination: '/webdesign#ablauf', permanent: true },
-      { source: '/portfolio', destination: '/galerie', permanent: true },
-      { source: '/cases', destination: '/#projekte', permanent: true },
-      { source: '/ueber', destination: '/#ueber-neon', permanent: true },
     ]
   },
 }

@@ -106,13 +106,12 @@
   gap: 12px;
   white-space: nowrap;
 }
-.wait svg {
-  animation: spin 1s linear infinite;
-}
-@keyframes spin {
-  to {
-    transform: rotate(1turn);
-  }
+.wait {
+  flex-direction: column;
+  pointer-events: none;
+  padding: 24px 28px;
+  gap: 18px;
+  border-radius: 20px;
 }
 .error {
   max-width: min(370px, 90vw);
@@ -320,9 +319,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wait svg {
-    animation: none;
-  }
   .dialog button,
   .scene,
   .start {

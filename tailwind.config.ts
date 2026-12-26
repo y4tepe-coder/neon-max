@@ -11,7 +11,7 @@ const config: Config = {
     '!./components/automation/**/*',
     '!./components/nfc/NfcConfigurator.tsx',
     '!./components/home/{ContactForm,Hero,ProblemSection,ProcessSection,ServicesOverview,SiteBuilderMockup,StatsSection,StudioHero,VillaExample,WebsiteCheck,ZeitSparen}.tsx',
-    '!./components/ui/!(booking-calendar-embed).tsx',
+    '!./components/ui/!(booking-calendar-embed|orbit-cta|microkit-white-contact-orbit-button|luma-spin).tsx',
   ],
   theme: {
     extend: {

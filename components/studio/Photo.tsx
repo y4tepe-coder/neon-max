@@ -18,8 +18,9 @@ export default function Photo({
   ...props
 }: Props) {
   const single = name.startsWith('raum/')
-  const source = single ? '/' + name + '.webp' : '/atelier/' + name + '-1920.webp'
   const record = frames[name as keyof typeof frames]
+  const fallback = record ? Object.values(record.sources).at(-1) : 1920
+  const source = single ? '/' + name + '.webp' : '/atelier/' + name + '-' + fallback + '.webp'
   const srcSet = record
     ? Object.entries(record.sources)
         .map(([w, v]) => '/atelier/' + name + '-' + v + '.webp ' + w + 'w')

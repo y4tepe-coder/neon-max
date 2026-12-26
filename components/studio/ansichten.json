@@ -209,7 +209,8 @@
       "960": 960,
       "1440": 1440,
       "1920": 1920
-    }
+    },
+    "avif": true
   },
   "rem-mittag": {
     "width": 2336,
@@ -355,6 +356,46 @@
     "sources": {
       "480": 480,
       "936": 1920
+    },
+    "avif": true
+  },
+  "seite-west-desktop": {
+    "width": 1440,
+    "height": 900,
+    "sources": {
+      "480": 480,
+      "960": 960,
+      "1440": 1440
+    },
+    "avif": true
+  },
+  "seite-west-mobil": {
+    "width": 780,
+    "height": 1688,
+    "sources": {
+      "310": 310,
+      "550": 550,
+      "780": 780
+    },
+    "avif": true
+  },
+  "seite-obst-desktop": {
+    "width": 1440,
+    "height": 900,
+    "sources": {
+      "480": 480,
+      "960": 960,
+      "1440": 1440
+    },
+    "avif": true
+  },
+  "seite-obst-mobil": {
+    "width": 780,
+    "height": 1688,
+    "sources": {
+      "310": 310,
+      "550": 550,
+      "780": 780
     },
     "avif": true
   }
